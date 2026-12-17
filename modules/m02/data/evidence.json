@@ -1,0 +1,37 @@
+[
+  {
+    "id": "L1",
+    "source": "client.jsonl:1",
+    "text": "10:00:01. Клиент отправил r1 и не дождался ответа."
+  },
+  {
+    "id": "L2",
+    "source": "server.jsonl:1",
+    "text": "10:00:01. На POST /orders с меткой r1 сервис вернул 201 и номер заказа 41."
+  },
+  {
+    "id": "L3",
+    "source": "orders.json#41",
+    "text": "Заказ 41. BOOK, 2 шт., totalMinor = 2500 копеек, статус NEW."
+  },
+  {
+    "id": "L4",
+    "source": "client.jsonl:2",
+    "text": "10:00:08. На r2 клиент получил 201 и номер заказа 42."
+  },
+  {
+    "id": "L5",
+    "source": "server.jsonl:2",
+    "text": "10:00:08. На POST /orders с меткой r2 сервис вернул 201 и номер заказа 42."
+  },
+  {
+    "id": "L6",
+    "source": "orders.json#42",
+    "text": "Заказ 42. BOOK, 2 шт., totalMinor = 2500 копеек, статус NEW."
+  },
+  {
+    "id": "L7",
+    "source": "other-session.json#14",
+    "text": "Другая сессия. Заказ 14. BOOK, 2 шт., totalMinor = 2500 копеек, статус NEW."
+  }
+]

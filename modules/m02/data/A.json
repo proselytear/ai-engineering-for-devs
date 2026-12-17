@@ -1,0 +1,8 @@
+{
+  "claim": "Сервис создал заказ 41.",
+  "evidenceIds": [
+    "L2",
+    "L3"
+  ],
+  "nextStep": "check_payment"
+}

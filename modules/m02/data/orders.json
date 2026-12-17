@@ -1,0 +1,16 @@
+[
+  {
+    "id": 41,
+    "sku": "BOOK",
+    "quantity": 2,
+    "totalMinor": 2500,
+    "status": "NEW"
+  },
+  {
+    "id": 42,
+    "sku": "BOOK",
+    "quantity": 2,
+    "totalMinor": 2500,
+    "status": "NEW"
+  }
+]
