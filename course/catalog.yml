@@ -1,0 +1,1940 @@
+{
+  "title": "ИИ в разработке глазами инженера",
+  "edition": 3,
+  "sources": {
+    "course.md": "c69d0f84cfd6b43a8cf4fcfd1a15b261be0e2f8bb49fe318548586d443cd4375",
+    "education-map.csv": "53118a7ea180e446e3667202a394065b5bc0bf95e1a8ed4d9152d8c754d3da85",
+    "questions.csv": "097479023fee793b40c368c94ba8abc16548f66f3bf24db87f3402a9e8a2ad1f",
+    "keys.csv": "0c6f8fdfbfcaba7338df907ac5c0b566a0b097f0431a227d35e0beb8c0d0f1dc"
+  },
+  "modules": [
+    {
+      "id": "m01",
+      "title": "Два заказа или одна покупка?",
+      "block": 1,
+      "theme": "Основы LLM и агентной разработки",
+      "status": "ready",
+      "version": "m01-v1.0.0",
+      "previous": null,
+      "lessons": [
+        {
+          "id": "m01-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Потерянный ответ",
+          "source": "modules/m01/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m01-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Что предсказывает LLM",
+          "source": "modules/m01/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m01-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "От сообщения до действия",
+          "source": "modules/m01/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m01-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Один запрос в незнакомом проекте",
+          "source": "modules/m01/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m01-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Что поручить агенту",
+          "source": "modules/m01/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m01-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Куда делся первый ответ?",
+          "source": "modules/m01/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m01-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М01",
+          "source": "modules/m01/check.md",
+          "questions": [
+            "m01-q01",
+            "m01-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Что можно узнать из ответа модели",
+      "block": 1,
+      "theme": "Основы LLM и агентной разработки",
+      "status": "planned",
+      "version": null,
+      "previous": "m01",
+      "lessons": [
+        {
+          "id": "m02-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Как получается ответ",
+          "source": "modules/m02/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m02-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Что меняется при обучении и при запросе",
+          "source": "modules/m02/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m02-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Как сформулировать вопрос",
+          "source": "modules/m02/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m02-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Структурированный ответ",
+          "source": "modules/m02/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m02-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Повторяемость и разброс",
+          "source": "modules/m02/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m02-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Может ли поддержка обещать возврат денег?",
+          "source": "modules/m02/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m02-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М02",
+          "source": "modules/m02/check.md",
+          "questions": [
+            "m02-q01",
+            "m02-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "title": "Агент в рабочей копии",
+      "block": 1,
+      "theme": "Основы LLM и агентной разработки",
+      "status": "planned",
+      "version": null,
+      "previous": "m02",
+      "lessons": [
+        {
+          "id": "m03-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Рабочий цикл агента в репозитории",
+          "source": "modules/m03/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m03-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Первый запрос на изменение кода",
+          "source": "modules/m03/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m03-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Инструменты и полномочия",
+          "source": "modules/m03/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m03-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Сессия в CLI и её воспроизведение",
+          "source": "modules/m03/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m03-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Ревью списка заказов",
+          "source": "modules/m03/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m03-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Почему заказ 1 оказался первым?",
+          "source": "modules/m03/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m03-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М03",
+          "source": "modules/m03/check.md",
+          "questions": [
+            "m03-q01",
+            "m03-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "title": "Контекст для работы с чужим кодом",
+      "block": 2,
+      "theme": "Context Engineering и инструкции",
+      "status": "planned",
+      "version": null,
+      "previous": "m03",
+      "lessons": [
+        {
+          "id": "m04-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Цена лишнего файла",
+          "source": "modules/m04/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m04-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Навигация по незнакомому репозиторию",
+          "source": "modules/m04/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m04-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Короткий запрос и большой контекст",
+          "source": "modules/m04/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m04-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Границы контекста",
+          "source": "modules/m04/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m04-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Когда надо остановить генерацию",
+          "source": "modules/m04/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m04-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Почему заказ из двух единиц стоит как одна?",
+          "source": "modules/m04/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m04-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М04",
+          "source": "modules/m04/check.md",
+          "questions": [
+            "m04-q01",
+            "m04-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "title": "Инструкции, которые можно проверить",
+      "block": 2,
+      "theme": "Context Engineering и инструкции",
+      "status": "planned",
+      "version": null,
+      "previous": "m04",
+      "lessons": [
+        {
+          "id": "m05-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Что писать в AGENTS.md",
+          "source": "modules/m05/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m05-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Конфликт указаний",
+          "source": "modules/m05/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m05-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Зона допустимых изменений",
+          "source": "modules/m05/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m05-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Переходы состояния заказа",
+          "source": "modules/m05/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m05-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Проверка пользы инструкции",
+          "source": "modules/m05/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m05-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Добавить отмену заказа",
+          "source": "modules/m05/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m05-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М05",
+          "source": "modules/m05/check.md",
+          "questions": [
+            "m05-q01",
+            "m05-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "title": "Выбор модели, бюджет и передача контекста",
+      "block": 2,
+      "theme": "Context Engineering и инструкции",
+      "status": "planned",
+      "version": null,
+      "previous": "m05",
+      "lessons": [
+        {
+          "id": "m06-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Что помещается в длинную сессию",
+          "source": "modules/m06/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m06-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Сжатие истории",
+          "source": "modules/m06/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m06-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Как выбирать модель и инструменты",
+          "source": "modules/m06/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m06-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Бюджет задачи",
+          "source": "modules/m06/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m06-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Возобновление работы",
+          "source": "modules/m06/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m06-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Передать задачу по отмене другому исполнителю",
+          "source": "modules/m06/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m06-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М06",
+          "source": "modules/m06/check.md",
+          "questions": [
+            "m06-q01",
+            "m06-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "title": "SDD с GitHub Spec Kit. Контракт повтора",
+      "block": 3,
+      "theme": "Spec-Driven Development с GitHub Spec Kit",
+      "status": "planned",
+      "version": null,
+      "previous": "m06",
+      "lessons": [
+        {
+          "id": "m07-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Spec-Driven Development в существующем проекте",
+          "source": "modules/m07/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m07-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Принципы проекта",
+          "source": "modules/m07/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m07-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "От инцидента к spec.md",
+          "source": "modules/m07/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m07-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Какие вопросы обязан решить человек",
+          "source": "modules/m07/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m07-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Проверка двусмысленности",
+          "source": "modules/m07/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m07-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Договориться о семантике Idempotency-Key",
+          "source": "modules/m07/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m07-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М07",
+          "source": "modules/m07/check.md",
+          "questions": [
+            "m07-q01",
+            "m07-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "title": "Spec Kit. От плана до первого изменения",
+      "block": 3,
+      "theme": "Spec-Driven Development с GitHub Spec Kit",
+      "status": "planned",
+      "version": null,
+      "previous": "m07",
+      "lessons": [
+        {
+          "id": "m08-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "План реализации",
+          "source": "modules/m08/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m08-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Рецензия требований",
+          "source": "modules/m08/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m08-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Зависимости задач",
+          "source": "modules/m08/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m08-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Анализ до правки",
+          "source": "modules/m08/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m08-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Реализация по частям",
+          "source": "modules/m08/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m08-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Вернуть первый ответ после отмены",
+          "source": "modules/m08/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m08-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М08",
+          "source": "modules/m08/check.md",
+          "questions": [
+            "m08-q01",
+            "m08-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09",
+      "title": "Идемпотентность в PostgreSQL и завершение SDD",
+      "block": 4,
+      "theme": "Harness Engineering",
+      "status": "planned",
+      "version": null,
+      "previous": "m08",
+      "lessons": [
+        {
+          "id": "m09-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Что поручить агенту при миграции",
+          "source": "modules/m09/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m09-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Постоянное хранилище",
+          "source": "modules/m09/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m09-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Ключ и граница транзакции",
+          "source": "modules/m09/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m09-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Два одновременных запроса",
+          "source": "modules/m09/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m09-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Ревью миграции",
+          "source": "modules/m09/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m09-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Пережить потерю ответа и перезапуск",
+          "source": "modules/m09/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m09-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М09",
+          "source": "modules/m09/check.md",
+          "questions": [
+            "m09-q01",
+            "m09-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Собственный Harness для запуска изменений",
+      "block": 4,
+      "theme": "Harness Engineering",
+      "status": "planned",
+      "version": null,
+      "previous": "m09",
+      "lessons": [
+        {
+          "id": "m10-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Кто за что отвечает",
+          "source": "modules/m10/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m10-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Единица запуска",
+          "source": "modules/m10/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m10-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Два исполнителя одного задания",
+          "source": "modules/m10/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m10-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Изоляция кода и данных",
+          "source": "modules/m10/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m10-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Сбой посреди попытки",
+          "source": "modules/m10/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m10-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Одна команда для трёх исходов",
+          "source": "modules/m10/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m10-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М10",
+          "source": "modules/m10/check.md",
+          "questions": [
+            "m10-q01",
+            "m10-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "Управление сбоями. Заказ принят, склад недоступен",
+      "block": 4,
+      "theme": "Harness Engineering",
+      "status": "planned",
+      "version": null,
+      "previous": "m10",
+      "lessons": [
+        {
+          "id": "m11-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Что обещает клиенту ответ 201",
+          "source": "modules/m11/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m11-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Контракт события OrderCreated",
+          "source": "modules/m11/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m11-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Transactional Outbox",
+          "source": "modules/m11/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m11-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Фоновый обработчик",
+          "source": "modules/m11/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m11-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Где наблюдать сбой",
+          "source": "modules/m11/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m11-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Доставить факт создания после восстановления склада",
+          "source": "modules/m11/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m11-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М11",
+          "source": "modules/m11/check.md",
+          "questions": [
+            "m11-q01",
+            "m11-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "Policy as Code. Правила на YAML и Rego",
+      "block": 5,
+      "theme": "Policy as Code и безопасность",
+      "status": "planned",
+      "version": null,
+      "previous": "m11",
+      "lessons": [
+        {
+          "id": "m12-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Где проходит граница доверия",
+          "source": "modules/m12/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m12-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Контракт политики",
+          "source": "modules/m12/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m12-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Решение в Open Policy Agent",
+          "source": "modules/m12/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m12-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Патч из нескольких файлов",
+          "source": "modules/m12/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m12-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Отказоустойчивость проверки",
+          "source": "modules/m12/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m12-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Пропустить правку сервиса и остановить подмену правил",
+          "source": "modules/m12/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m12-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М12",
+          "source": "modules/m12/check.md",
+          "questions": [
+            "m12-q01",
+            "m12-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "title": "Согласование действий и проверка полномочий",
+      "block": 5,
+      "theme": "Policy as Code и безопасность",
+      "status": "planned",
+      "version": null,
+      "previous": "m12",
+      "lessons": [
+        {
+          "id": "m13-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Инструкция внутри данных",
+          "source": "modules/m13/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m13-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Минимальный набор действий",
+          "source": "modules/m13/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m13-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Что именно подтверждает человек",
+          "source": "modules/m13/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m13-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Однократное согласие и повтор после сбоя",
+          "source": "modules/m13/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m13-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Проверяемый журнал",
+          "source": "modules/m13/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m13-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Подготовить обращение без самовольной отправки",
+          "source": "modules/m13/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m13-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М13",
+          "source": "modules/m13/check.md",
+          "questions": [
+            "m13-q01",
+            "m13-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "title": "Agent Skills для повторяющейся работы",
+      "block": 6,
+      "theme": "Skills, MCP, память и RAG",
+      "status": "planned",
+      "version": null,
+      "previous": "m13",
+      "lessons": [
+        {
+          "id": "m14-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Выбор задачи для автоматизации",
+          "source": "modules/m14/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m14-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Устройство навыка",
+          "source": "modules/m14/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m14-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Когда достаточно скрипта",
+          "source": "modules/m14/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m14-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Совместимость клиентов",
+          "source": "modules/m14/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m14-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Оценка выбора навыка",
+          "source": "modules/m14/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m14-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Добавить фильтр и проверить собственный Skill",
+          "source": "modules/m14/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m14-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М14",
+          "source": "modules/m14/check.md",
+          "questions": [
+            "m14-q01",
+            "m14-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m15",
+      "title": "MCP и доступ к фактам о заказе",
+      "block": 6,
+      "theme": "Skills, MCP, память и RAG",
+      "status": "planned",
+      "version": null,
+      "previous": "m14",
+      "lessons": [
+        {
+          "id": "m15-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Когда репозитория мало",
+          "source": "modules/m15/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m15-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Клиент и сервер MCP",
+          "source": "modules/m15/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m15-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Контракт инструмента",
+          "source": "modules/m15/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m15-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Локальный сервер и тестовый клиент",
+          "source": "modules/m15/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m15-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Как обосновать ответ поддержки",
+          "source": "modules/m15/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m15-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Найти заказ после потери ответа",
+          "source": "modules/m15/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m15-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М15",
+          "source": "modules/m15/check.md",
+          "questions": [
+            "m15-q01",
+            "m15-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m16",
+      "title": "Долговременная память и смена сессии",
+      "block": 6,
+      "theme": "Skills, MCP, память и RAG",
+      "status": "planned",
+      "version": null,
+      "previous": "m15",
+      "lessons": [
+        {
+          "id": "m16-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Что переживает сессию",
+          "source": "modules/m16/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m16-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Что можно запоминать",
+          "source": "modules/m16/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m16-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Запись и чтение",
+          "source": "modules/m16/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m16-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Как устаревает решение",
+          "source": "modules/m16/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m16-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Память и смена прав",
+          "source": "modules/m16/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m16-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Разобраться с двумя версиями правила повтора",
+          "source": "modules/m16/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m16-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М16",
+          "source": "modules/m16/check.md",
+          "questions": [
+            "m16-q01",
+            "m16-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m17",
+      "title": "RAG по коду и решениям проекта",
+      "block": 6,
+      "theme": "Skills, MCP, память и RAG",
+      "status": "planned",
+      "version": null,
+      "previous": "m16",
+      "lessons": [
+        {
+          "id": "m17-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Корпус для одной версии Orders",
+          "source": "modules/m17/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m17-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Поиск по тексту и по смыслу",
+          "source": "modules/m17/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m17-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Сборка контекста для RAG",
+          "source": "modules/m17/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m17-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Эталон для поиска",
+          "source": "modules/m17/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m17-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Проверка итогового ответа",
+          "source": "modules/m17/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m17-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Что покажет клиенту повторный POST?",
+          "source": "modules/m17/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m17-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М17",
+          "source": "modules/m17/check.md",
+          "questions": [
+            "m17-q01",
+            "m17-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m18",
+      "title": "Hermes Agent. Профиль, память и делегирование",
+      "block": 7,
+      "theme": "Hermes Agent, Orca и оркестрация",
+      "status": "planned",
+      "version": null,
+      "previous": "m17",
+      "lessons": [
+        {
+          "id": "m18-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Где заканчивается клиент и начинается Harness",
+          "source": "modules/m18/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m18-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Два профиля",
+          "source": "modules/m18/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m18-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Поведение между сессиями",
+          "source": "modules/m18/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m18-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Skills и инструменты",
+          "source": "modules/m18/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m18-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Делегирование проверки",
+          "source": "modules/m18/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m18-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Найти устаревшее правило в памяти Hermes",
+          "source": "modules/m18/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m18-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М18",
+          "source": "modules/m18/check.md",
+          "questions": [
+            "m18-q01",
+            "m18-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m19",
+      "title": "Orca. Сравнение двух патчей на одной задаче",
+      "block": 7,
+      "theme": "Hermes Agent, Orca и оркестрация",
+      "status": "planned",
+      "version": null,
+      "previous": "m18",
+      "lessons": [
+        {
+          "id": "m19-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Рабочие деревья в Orca",
+          "source": "modules/m19/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m19-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Что остаётся общим",
+          "source": "modules/m19/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m19-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Два исполнителя",
+          "source": "modules/m19/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m19-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Приёмка вслепую",
+          "source": "modules/m19/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m19-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Как закончить опыт",
+          "source": "modules/m19/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m19-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Можно ли принять оба решения?",
+          "source": "modules/m19/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m19-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М19",
+          "source": "modules/m19/check.md",
+          "questions": [
+            "m19-q01",
+            "m19-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m20",
+      "title": "Оркестрация. Два исполнителя и один контракт",
+      "block": 7,
+      "theme": "Hermes Agent, Orca и оркестрация",
+      "status": "planned",
+      "version": null,
+      "previous": "m19",
+      "lessons": [
+        {
+          "id": "m20-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Когда второй агент оправдан",
+          "source": "modules/m20/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m20-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Контракт до разделения работы",
+          "source": "modules/m20/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m20-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Кто вправе менять каждый файл",
+          "source": "modules/m20/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m20-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Независимые рабочие среды",
+          "source": "modules/m20/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m20-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Ревью объединённого изменения",
+          "source": "modules/m20/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m20-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Склад принял событие, но подтверждение потерялось",
+          "source": "modules/m20/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m20-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М20",
+          "source": "modules/m20/check.md",
+          "questions": [
+            "m20-q01",
+            "m20-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m21",
+      "title": "Evals и качество регрессионных тестов",
+      "block": 8,
+      "theme": "Evals и верификация",
+      "status": "planned",
+      "version": null,
+      "previous": "m20",
+      "lessons": [
+        {
+          "id": "m21-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Из требования в набор проверок",
+          "source": "modules/m21/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m21-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Кто определяет правильный ответ",
+          "source": "modules/m21/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m21-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Один тест на трёх реализациях",
+          "source": "modules/m21/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m21-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Когда красный тест ничего не доказывает",
+          "source": "modules/m21/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m21-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Как проверить проверяющего",
+          "source": "modules/m21/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m21-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Поймать скрытую вторую запись",
+          "source": "modules/m21/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m21-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М21",
+          "source": "modules/m21/check.md",
+          "questions": [
+            "m21-q01",
+            "m21-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m22",
+      "title": "Расследование сбоя и возврат агенту",
+      "block": 8,
+      "theme": "Evals и верификация",
+      "status": "planned",
+      "version": null,
+      "previous": "m21",
+      "lessons": [
+        {
+          "id": "m22-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Журнал агента и трасса заказа",
+          "source": "modules/m22/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m22-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Проверка действий агента",
+          "source": "modules/m22/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m22-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Минимальный пример для возврата",
+          "source": "modules/m22/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m22-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Как провести вторую попытку",
+          "source": "modules/m22/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m22-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Как отличить исправление от подгонки",
+          "source": "modules/m22/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m22-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Почему у склада две записи об одной покупке?",
+          "source": "modules/m22/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m22-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М22",
+          "source": "modules/m22/check.md",
+          "questions": [
+            "m22-q01",
+            "m22-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m23",
+      "title": "Как проверить оценку модели и человека",
+      "block": 8,
+      "theme": "Evals и верификация",
+      "status": "planned",
+      "version": null,
+      "previous": "m22",
+      "lessons": [
+        {
+          "id": "m23-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Что отдавать на оценку",
+          "source": "modules/m23/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m23-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Независимая разметка",
+          "source": "modules/m23/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m23-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "LLM as a Judge",
+          "source": "modules/m23/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m23-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Ошибки судьи",
+          "source": "modules/m23/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m23-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Когда нужен человек",
+          "source": "modules/m23/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m23-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Пропустит ли судья ложное объяснение?",
+          "source": "modules/m23/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m23-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М23",
+          "source": "modules/m23/check.md",
+          "questions": [
+            "m23-q01",
+            "m23-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m24",
+      "title": "OpenTelemetry и сравнение двух вариантов контекста",
+      "block": 9,
+      "theme": "Наблюдаемость и CI/CD",
+      "status": "planned",
+      "version": null,
+      "previous": "m23",
+      "lessons": [
+        {
+          "id": "m24-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Две трассы одного эксперимента",
+          "source": "modules/m24/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m24-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Что писать в OpenTelemetry",
+          "source": "modules/m24/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m24-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Гипотеза и контроль",
+          "source": "modules/m24/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m24-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Парный запуск",
+          "source": "modules/m24/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m24-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Неполная серия",
+          "source": "modules/m24/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m24-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Нужны ли агенту исходники тестов?",
+          "source": "modules/m24/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m24-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М24",
+          "source": "modules/m24/check.md",
+          "questions": [
+            "m24-q01",
+            "m24-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m25",
+      "title": "Ревью, CI и выпуск без потери событий",
+      "block": 9,
+      "theme": "Наблюдаемость и CI/CD",
+      "status": "planned",
+      "version": null,
+      "previous": "m24",
+      "lessons": [
+        {
+          "id": "m25-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Кому доверить ревью",
+          "source": "modules/m25/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m25-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Как меняется событие",
+          "source": "modules/m25/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m25-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "В каком порядке выпускать компоненты",
+          "source": "modules/m25/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m25-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Доверенная проверка в CI",
+          "source": "modules/m25/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m25-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Репетиция отката",
+          "source": "modules/m25/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m25-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Перейти на вторую версию OrderCreated",
+          "source": "modules/m25/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m25-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М25",
+          "source": "modules/m25/check.md",
+          "questions": [
+            "m25-q01",
+            "m25-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m26",
+      "title": "Производительность и цена принятого изменения",
+      "block": 10,
+      "theme": "Экономика разработки с ИИ",
+      "status": "planned",
+      "version": null,
+      "previous": "m25",
+      "lessons": [
+        {
+          "id": "m26-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Где заканчивается работа",
+          "source": "modules/m26/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m26-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Сколько стоит принятый результат",
+          "source": "modules/m26/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m26-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "С чем сравнивать",
+          "source": "modules/m26/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m26-l04",
+          "position": 4,
+          "kind": "Лекция",
+          "title": "Изменение допущений",
+          "source": "modules/m26/lectures/l04.md",
+          "questions": []
+        },
+        {
+          "id": "m26-l05",
+          "position": 5,
+          "kind": "Лекция",
+          "title": "Решение на одной странице",
+          "source": "modules/m26/lectures/l05.md",
+          "questions": []
+        },
+        {
+          "id": "m26-lab",
+          "position": 6,
+          "kind": "Практикум",
+          "title": "Оплатит ли экономия токенов второе ревью?",
+          "source": "modules/m26/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m26-check",
+          "position": 7,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М26",
+          "source": "modules/m26/check.md",
+          "questions": [
+            "m26-q01",
+            "m26-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m27",
+      "title": "Проект. Передача отмены на склад",
+      "block": 11,
+      "theme": "Самостоятельный итоговый проект",
+      "status": "planned",
+      "version": null,
+      "previous": "m26",
+      "lessons": [
+        {
+          "id": "m27-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "Новое требование в Spec Kit",
+          "source": "modules/m27/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m27-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Проектирование проверки до реализации",
+          "source": "modules/m27/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m27-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Как распределить работу",
+          "source": "modules/m27/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m27-lab",
+          "position": 4,
+          "kind": "Этап проекта",
+          "title": "Часть 1. Передать отмену на склад",
+          "source": "modules/m27/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m27-check",
+          "position": 5,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М27",
+          "source": "modules/m27/check.md",
+          "questions": [
+            "m27-q01",
+            "m27-q02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m28",
+      "title": "Проект. События пришли в обратном порядке",
+      "block": 11,
+      "theme": "Самостоятельный итоговый проект",
+      "status": "planned",
+      "version": null,
+      "previous": "m27",
+      "lessons": [
+        {
+          "id": "m28-l01",
+          "position": 1,
+          "kind": "Лекция",
+          "title": "События пришли в обратном порядке",
+          "source": "modules/m28/lectures/l01.md",
+          "questions": []
+        },
+        {
+          "id": "m28-l02",
+          "position": 2,
+          "kind": "Лекция",
+          "title": "Вторая версия и аргументы для ревью",
+          "source": "modules/m28/lectures/l02.md",
+          "questions": []
+        },
+        {
+          "id": "m28-l03",
+          "position": 3,
+          "kind": "Лекция",
+          "title": "Как повторить собственный эксперимент",
+          "source": "modules/m28/lectures/l03.md",
+          "questions": []
+        },
+        {
+          "id": "m28-lab",
+          "position": 4,
+          "kind": "Этап проекта",
+          "title": "Часть 2. Отмена пришла первой",
+          "source": "modules/m28/lab.md",
+          "questions": []
+        },
+        {
+          "id": "m28-check",
+          "position": 5,
+          "kind": "Самопроверка",
+          "title": "Самопроверка. М28",
+          "source": "modules/m28/check.md",
+          "questions": [
+            "m28-q01",
+            "m28-q02"
+          ]
+        }
+      ]
+    }
+  ]
+}
