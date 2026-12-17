@@ -1,0 +1,38 @@
+{
+  "id": "000000000002",
+  "task": "m02",
+  "version": "m02-v1.0.0",
+  "sourceSha256": "049a25b4c870312ec89077cb95b1ae5cefe8960ce094ed8690ea8814f6b4138d",
+  "mode": "start",
+  "records": [
+    "A",
+    "B",
+    "C"
+  ],
+  "files": {
+    "response.schema.json": "f530117409986c8145121560339561dd7927e4af1eed3748f907e282ac5b4c73",
+    "evidence.json": "1a832ae66aa28380f437fab77f0e1e4d36c93b58695ffabb73f4bd6efa0247cf",
+    "A.json": "d209fc9af5eee0d7dc8c03365d458b2ac129060a8fb7ccbbbf8ef9dc43d1dbd5",
+    "B.json": "bd5c05650c01a3fb20617852e646f7b95fb59378c3f172965a7c4d0bc1742ba8",
+    "C.json": "7e820b9a3410ff2532d7462782ceeadc01fd09577fdc94ebef2c95de1f00b80e"
+  },
+  "reviewSha256": {
+    "A": "d209fc9af5eee0d7dc8c03365d458b2ac129060a8fb7ccbbbf8ef9dc43d1dbd5",
+    "B": "bd5c05650c01a3fb20617852e646f7b95fb59378c3f172965a7c4d0bc1742ba8",
+    "C": "7e820b9a3410ff2532d7462782ceeadc01fd09577fdc94ebef2c95de1f00b80e"
+  },
+  "reviews": {
+    "A": {
+      "decision": "",
+      "reason": ""
+    },
+    "B": {
+      "decision": "unsupported",
+      "reason": "L2 подтверждает создание 41, L3 показывает его стоимость. Данных о списании нет."
+    },
+    "C": {
+      "decision": "supported",
+      "reason": "В L2 сервис вернул 201 и номер 41. В L3 виден заказ 41."
+    }
+  }
+}

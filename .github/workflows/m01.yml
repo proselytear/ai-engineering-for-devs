@@ -1,4 +1,4 @@
-name: Проверка М01
+name: Проверка М01 и М02
 on:
   push:
     branches: [main]
@@ -22,6 +22,9 @@ jobs:
       - run: sh ./mvnw -q clean package
         working-directory: orders
       - run: M01_LIVE=1 python3 -m unittest discover -s tests -v
-      - run: python3 scripts/package.py
+      - run: python3 scripts/package.py m02
+      - run: sha256sum -c SHA256SUMS
+        working-directory: dist/m02
+      - run: python3 scripts/package.py m01
       - run: sha256sum -c SHA256SUMS
         working-directory: dist
