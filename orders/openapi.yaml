@@ -1,0 +1,134 @@
+openapi: 3.0.3
+info:
+  title: Orders
+  version: 0.1.0
+  description: |
+    Учебная сессия одного магазина. Заказы хранятся до остановки процесса.
+    Каждый успешный POST создаёт заказ. Денежные суммы указаны в копейках.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /orders:
+    post:
+      operationId: createOrder
+      summary: Создать один заказ на книги
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: true
+          description: Идентификатор HTTP-запроса. Повтор значения не объединяет заказы.
+          schema:
+            $ref: '#/components/schemas/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrder'
+            example:
+              sku: BOOK
+              quantity: 2
+      responses:
+        '201':
+          description: Новый заказ записан в память
+          headers:
+            Location:
+              description: Относительный адрес заказа
+              schema:
+                type: string
+                example: /orders/41
+            X-Request-Id:
+              description: Значение из входного запроса
+              schema:
+                $ref: '#/components/schemas/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Неверный запрос, заказ не создан
+        '415':
+          description: Неподдерживаемый тип содержимого
+    get:
+      operationId: listOrders
+      summary: Получить снимок всех заказов по возрастанию ID
+      responses:
+        '200':
+          description: Массив заказов, в начале сессии пустой
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+  /orders/{id}:
+    get:
+      operationId: findOrder
+      summary: Получить заказ по ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/OrderId'
+      responses:
+        '200':
+          description: Заказ из текущей сессии
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Номер заказа должен быть целым положительным числом
+        '404':
+          description: В текущей сессии такого заказа нет
+components:
+  schemas:
+    RequestId:
+      type: string
+      pattern: '^[A-Za-z0-9._-]{1,64}$'
+      example: r1
+    OrderId:
+      type: integer
+      format: int64
+      minimum: 1
+      example: 41
+    Sku:
+      type: string
+      enum: [BOOK]
+    Quantity:
+      type: integer
+      format: int32
+      minimum: 1
+      maximum: 2147483647
+      description: Положительное целое число в JSON без кавычек и десятичной точки
+      example: 2
+    CreateOrder:
+      type: object
+      additionalProperties: false
+      required: [sku, quantity]
+      properties:
+        sku:
+          $ref: '#/components/schemas/Sku'
+        quantity:
+          $ref: '#/components/schemas/Quantity'
+    Order:
+      type: object
+      additionalProperties: false
+      required: [id, sku, quantity, totalMinor, status]
+      properties:
+        id:
+          $ref: '#/components/schemas/OrderId'
+        sku:
+          $ref: '#/components/schemas/Sku'
+        quantity:
+          $ref: '#/components/schemas/Quantity'
+        totalMinor:
+          type: integer
+          format: int64
+          description: Сумма за весь заказ в копейках при цене книги 1 250 копеек
+          minimum: 1250
+          example: 2500
+        status:
+          type: string
+          enum: [NEW]
