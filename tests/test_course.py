@@ -171,11 +171,22 @@ class CourseCLI(unittest.TestCase):
 
     def test_bad_arguments_do_not_start_a_run(self):
         for args in (("replay", "m01", "B"), ("start", "m01", "--scenario", "bad"),
-                     ("start", "m02"), ("check", "m01", "abcdef012345"), ("stop", "m01", "..")):
+                     ("start", "m03"), ("start", "m02", "--scenario", "two-purchases"),
+                     ("check", "m01", "abcdef012345"), ("stop", "m01", "..")):
             with self.subTest(args=args):
                 self.cli(*args, expected=2)
         self.assertFalse(self.runs.exists())
         self.assertFalse((self.runs.parent / "closed.json").exists())
+
+    def test_m01_does_not_replace_a_report_or_close_an_attempt_of_m02(self):
+        run = self.runs / "abcdef012345"
+        run.mkdir(parents=True)
+        write_json(run / "attempt.json", {"task": "m02", "id": run.name})
+        write_json(run / "report.json", {"task": "m02"})
+        for action in ("stop", "check"):
+            self.cli(action, "m01", run.name, expected=2)
+        self.assertFalse((run / "closed.json").exists())
+        self.assertEqual(read_json(run / "report.json"), {"task": "m02"})
 
     def test_doctor_without_java_points_to_manual_exercise(self):
         with patch.object(sys, "version_info", (3, 11, 0)), patch.object(live, "_java_homes", return_value=[]):
