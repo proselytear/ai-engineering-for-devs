@@ -1,5 +1,6 @@
 // Для сборки запустите node scripts/offline.mjs из корня проекта с пакетом marked.
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { posix as path } from 'node:path';
 
@@ -8,16 +9,20 @@ const read = file => readFileSync(file, 'utf8');
 const json = file => JSON.parse(read(file));
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const base = 'modules/m01/';
+const moduleId = process.argv[2] ?? 'm01';
+if (!['m01','m02'].includes(moduleId)) throw Error('Нет сборки ' + moduleId);
+const moduleLabel = 'М' + moduleId.slice(1);
+const dest = moduleId === 'm01' ? 'dist' : 'dist/' + moduleId;
+const base = 'modules/' + moduleId + '/';
 const lectures = ['l01', 'l02', 'l03', 'l04', 'l05'];
 const sections = [...lectures, 'lab', 'check', 'review'];
 const pages = new Map(sections.map(id => [
   base + (lectures.includes(id) ? 'lectures/' : '') + id + '.md', id
 ]));
 const resources = new Map();
-const questions = json('course/questions.json').filter(q => q.lesson === 'm01-check');
+const questions = json('course/questions.json').filter(q => q.lesson === moduleId + '-check');
 const answers = json('course/answers.json');
-if (questions.length !== 2) throw Error('В М01 ожидаются два вопроса');
+if (questions.length !== 2) throw Error('В ' + moduleLabel + ' ожидаются два вопроса');
 
 function render(text, source) {
   const renderer = new marked.Renderer();
@@ -59,11 +64,38 @@ function quiz(source) {
       '<p><strong>' + escape(q.question) + '</strong></p>' + choices +
       '<div class="feedback" hidden><strong></strong><p>' + escape(key.why) + '</p></div></fieldset>';
   });
+  const extra = source.match(/^## Дополнительно[\s\S]*?(?=^\[Сверить решение)/m)?.[0];
   return render(parts[0], base + 'check.md') + '<form id="quiz">' + blocks.join('') +
     '<p role="status" id="score"></p><div class="actions"><button type="submit">Проверить ответы</button>' +
     '<button type="reset" class="outline">Пройти ещё раз</button></div></form>' +
+    (extra ? render(extra, base + 'check.md') : '') +
     '<p><a href="#review">Сверить решение и ответы с разбором</a></p>' +
     '<p><a href="#lab">Вернуться к практикуму</a></p>';
+}
+
+// Для каждого примера берём результат того же проверяющего кода, что и у CLI.
+function evidenceExercise() {
+  const cases = JSON.parse(execFileSync(process.env.PYTHON || 'python3',
+    ['scripts/m02_cases.py'], {encoding:'utf8'}));
+  const options = cases.map((row,i) => '<option value="' + i + '">' + escape(row.name) + '</option>').join('');
+  const views = cases.map((row,i) => {
+    const result = row.result;
+    const lines = (result.sources ?? []).map(line =>
+      '<li><code>' + escape(line.id) + '</code> ' + escape(line.text) + '</li>').join('');
+    return '<div class="case" ' + (i ? 'hidden' : '') + '><pre>' +
+      escape(JSON.stringify(row.answer,null,2)) + '</pre><details><summary>Сверить с проверкой Harness</summary>' +
+      '<p><b>' + escape(result.status) + '</b> · Схема ' + result.schema + ' · Ссылки ' +
+      result.references + '</p><p>' + escape(result.issues.join(' ')) + '</p>' +
+      (lines ? '<ul>' + lines + '</ul><p>Найдите в каждой строке номер заказа и действие. ' +
+        'Какое слово в claim вы можете подтвердить?</p>' : '') + '</details>' +
+      '<label>Ваш вывод и основание<textarea rows="3" aria-label="Ваш вывод. ' + escape(row.name) + '"></textarea></label></div>';
+  }).join('');
+  return '<section id="evidence"><h2>Проверка по журналу</h2>' +
+    '<p>Выберите ответ. Сначала предскажите результат. Затем откройте отчёт для этой версии. ' +
+    'Для двух последних вариантов изменено только поле evidenceIds.</p>' +
+    '<label>Вариант <select id="sample">' + options + '</select></label>' + views +
+    '<p>Заметки хранятся до закрытия страницы. Сохраните их для М03.</p>' +
+    '<button type="button" id="notes">Скачать заметки</button></section>';
 }
 
 function video(id) {
@@ -90,7 +122,12 @@ for (const [file, id] of pages) {
   const name = ({lab: 'Практикум', check: 'Самопроверка', review: 'Разбор'})[id] || title;
   const label = lectures.includes(id) ? 'Лекция ' + number + ' из 5' : name;
   nav.push('<a href="#' + id + '"><span>0' + number + '</span>' + escape(name) + '</a>');
-  const main = id === 'check' ? quiz(body) : render(body, file);
+  let main = id === 'check' ? quiz(body) : render(body, file);
+  if (moduleId === 'm02' && id === 'lab') {
+    const marker = main.indexOf('<h2>4.');
+    if (marker === -1) throw Error('В практикуме не найден четвёртый шаг');
+    main = main.slice(0,marker) + evidenceExercise() + main.slice(marker);
+  }
   const intro = id === 'lab' ? '<aside>В архиве можно пройти практикум по готовым журналам. ' +
     'Нажимайте на имена файлов, чтобы читать их здесь. Команды выполняйте из папки с файлом course.py.</aside>' : '';
   articles.push('<article hidden id="' + id + '"><div class="eyebrow">' + label + '</div>' +
@@ -167,6 +204,10 @@ video { display:block; width:100%; aspect-ratio:16/9; border-radius:7px; backgro
 figcaption { font-size:14px; color:#486267; margin:9px 0 }
 aside,details { background:#ebf1ed; border-left:3px solid var(--sea); padding:14px 20px; margin-bottom:30px }
 summary { color:var(--sea); font-weight:640; cursor:pointer }
+#evidence { padding:0 20px 20px; margin:24px 0; border:1px solid var(--sea); border-radius:9px }
+#evidence pre { white-space:pre-wrap; overflow-wrap:anywhere }
+#evidence textarea,#sample { font:inherit; border:1px solid #6b8179; background:#fff; border-radius:5px; padding:7px; max-width:100% }
+#evidence textarea { display:block; width:100%; resize:vertical }
 button { border:1px solid var(--sea); border-radius:6px; background:var(--sea); padding:11px 18px; color:white; font:600 16px system-ui; cursor:pointer }
 button:hover { filter:brightness(.93) }
 button.outline { background:var(--bg); color:var(--sea) }
@@ -242,7 +283,7 @@ function init() {
     if (dialog.open) dialog.close();
     openMenu(false);
     const title = page.querySelector('h1');
-    document.title = title.textContent + ' · М01';
+    document.title = title.textContent + ' · ' + document.body.dataset.module;
     title.focus({preventScroll:true});
     window.scrollTo(0,0);
   }
@@ -316,6 +357,25 @@ function init() {
       groups[0].scrollIntoView({block:'start'});
     }
   });
+  const select = one('#sample');
+  if (select) {
+    const variants = all('.case');
+    select.addEventListener('change', () => {
+      variants.forEach((v,i) => { v.hidden = i !== select.selectedIndex; });
+    });
+    one('#notes').addEventListener('click', () => {
+      const notes = variants.map((v,i) => ({
+        variant: select.options[i].text, answer: JSON.parse(v.querySelector('pre').textContent),
+        note: v.querySelector('textarea').value
+      }));
+      const file = new Blob([JSON.stringify(notes,null,2)], {type:'application/json'});
+      const download = document.createElement('a');
+      download.href = URL.createObjectURL(file);
+      download.download = 'm02-notes.json';
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(download.href), 2000);
+    });
+  }
   route();
 }
 
@@ -325,20 +385,20 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: data:; img-src data:; base-uri 'none'">
-<title>М01 · ИИ в разработке глазами инженера</title>
+<title>${moduleLabel} · ИИ в разработке глазами инженера</title>
 <style>${css}</style>
 </head>
-<body>
+<body data-module="${moduleLabel}">
 <div class="layout">
 <header>
 <button id="menu" aria-expanded="false" aria-controls="pages">Разделы</button>
 <a class="brand" href="#l01">ИИ в разработке глазами инженера</a>
-<p>Модуль 01 · Orders</p>
+<p>Модуль ${moduleId.slice(1)} · Orders</p>
 <nav id="pages" aria-label="Содержание модуля">${nav.join('\n')}</nav>
 <small>Офлайн-версия<br>Для ссылок со знаком ↗ нужен интернет.</small>
 </header>
 <main>
-<noscript>Включите JavaScript для перехода между лекциями и самопроверки. Для чтения без JavaScript откройте файлы в modules/m01.</noscript>
+<noscript>Включите JavaScript для перехода между лекциями и самопроверки. Для чтения без JavaScript откройте файлы в ${base}.</noscript>
 ${articles.join('\n')}
 </main>
 </div>
@@ -355,6 +415,6 @@ ${files}
 </body>
 </html>
 `;
-mkdirSync('dist', { recursive: true });
-writeFileSync('dist/index.html', html);
-console.log('dist/index.html · Разделов ' + articles.length + ' · Встроенных файлов ' + resources.size);
+mkdirSync(dest, { recursive: true });
+writeFileSync(dest + '/index.html', html);
+console.log(dest + '/index.html · Разделов ' + articles.length + ' · Встроенных файлов ' + resources.size);

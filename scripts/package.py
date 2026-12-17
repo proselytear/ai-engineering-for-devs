@@ -1,4 +1,4 @@
-"""Собирает автономные архивы М01 по явному списку файлов. Git не нужен."""
+"""Собирает автономные архивы М01 и М02 по явному списку файлов. Git не нужен."""
 
 import argparse
 import hashlib
@@ -18,7 +18,9 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from evals.m01 import differences
+from evals.m02 import classify, decode, index_evidence
 from harness.attempt import VERSION
+from harness.m02 import VERSION as M02_VERSION
 
 
 MODULE = "modules/m01"
@@ -45,6 +47,34 @@ LESSONS = [
     *(f"{MODULE}/data/{case}/{file}" for case in SCENARIOS for file in DATA),
 ]
 REVIEW = [f"{MODULE}/review.md", f"{MODULE}/example.json"]
+M02_CODE = ["course.py", "harness/m02.py", "evals/m02.py"]
+M02_LESSONS = [
+    "modules/m02/README.md", "modules/m02/lab.md", "modules/m02/check.md",
+    "modules/m02/response.schema.json",
+    *(f"modules/m02/lectures/{n}.md" for n in LECTURES),
+    *(f"modules/m02/media/{n}.{ext}" for n in LECTURES for ext in ("md", "vtt")),
+    *("modules/m02/data/" + n for n in (
+        "A.json", "B.json", "C.json", "evidence.json", "orders.json",
+        "server.jsonl", "client.jsonl", "other-session.json")),
+]
+M02_REVIEW = ["modules/m02/review.md", "modules/m02/example.json"]
+
+
+def responses(files):
+    directory = "modules/m02/data"
+    schema = decode(files["modules/m02/response.schema.json"])
+    evidence = index_evidence(decode(files[directory + "/evidence.json"]))
+    expected = {"A": "SCHEMA_ERROR", "B": "REVIEW", "C": "REVIEW"}
+    for name, status in expected.items():
+        result = classify(files[f"{directory}/{name}.json"], schema, evidence)
+        if result["status"] != status or (
+                name == "A" and not any("unknowns" in issue for issue in result["issues"])):
+            raise ValueError(f"{name}.json не воспроизводит ожидаемый результат {status}")
+    return {"lost-response": {
+        "path": directory, "sha256": directory_sha(files, directory),
+        "expected": expected, "sourceVersion": "m01-v1.0.0",
+        "schemaSha256": hashlib.sha256(files["modules/m02/response.schema.json"]).hexdigest(),
+    }}
 
 
 def read_text(path):
@@ -99,7 +129,20 @@ def datasets(files):
     return result
 
 
-def readme(kind, has_html, has_media):
+def readme(kind, has_html, has_media, module="m01"):
+    if module == "m02":
+        links = ["# М02. Что можно узнать из ответа модели", M02_VERSION]
+        if has_html:
+            links.append("[Пройти модуль без сети](index.html)")
+        links.append("[Лекции и практикум](modules/m02/README.md) · "
+                     "[Самопроверка](modules/m02/check.md)")
+        if kind != "review":
+            links.append("Для запуска из этой папки достаточно Python 3.11+. "
+                         "Выполните `python3 course.py start m02`. "
+                         "Все записи уже в комплекте.")
+        if kind != "start":
+            links.append("[Разбор](modules/m02/review.md) · [Пример решений](modules/m02/example.json)")
+        return ("\n\n".join(links) + "\n").encode()
     links = [f"# ИИ в разработке глазами инженера. М01\n\n{VERSION}"]
     if has_html:
         links.append("[Открыть модуль в браузере](index.html)")
@@ -134,8 +177,9 @@ def local_links(name, files):
         path = posixpath.normpath(posixpath.join(posixpath.dirname(name), url.path))
         if path in files or any(key.startswith(path + "/") for key in files):
             return match.group()
-        if path in REVIEW:
-            return f"{label} (в архиве m01-review.zip)"
+        if path in REVIEW or path in M02_REVIEW:
+            module = "m02" if path in M02_REVIEW else "m01"
+            return f"{label} (в архиве {module}-review.zip)"
         if path in CODE:
             return f"{label} (в архиве m01-start.zip)"
         if path in {"course.md", "routes.md", "continue.md", "CONTRIBUTING.md"}:
@@ -162,7 +206,7 @@ class OfflineHTML(HTMLParser):
                 raise ValueError(f"Недоступный ресурс в index.html ({tag} {attr})")
 
 
-def extras(files, media, html):
+def extras(files, media, html, module="m01"):
     additions = {}
     if media:
         for n in LECTURES:
@@ -173,9 +217,11 @@ def extras(files, media, html):
                 if stream.read(8)[4:] != b"ftyp":
                     raise ValueError(f"Файл {video.name} не похож на MP4")
             additions[f"media/{n}.mp4"] = video
-            additions[f"media/{n}.vtt"] = files[f"{MODULE}/media/{n}.vtt"]
+            additions[f"media/{n}.vtt"] = files[f"modules/{module}/media/{n}.vtt"]
     if html:
         additions["index.html"] = read_text(html)
+        if module == "m02" and "М02 · ИИ в разработке" not in additions["index.html"].decode():
+            raise ValueError("Ожидается HTML модуля М02")
         parser = OfflineHTML(set(files) | set(additions) | {"README.md"})
         parser.feed(additions["index.html"].decode())
         parser.close()
@@ -204,47 +250,56 @@ def archive(path, files):
         return {"sha256": digest(output), "files": hashes}
 
 
-def build(root, media=None, html=None):
+def build(root, media=None, html=None, module="m01"):
     root = root.resolve()
+    if module == "m01":
+        code, lessons, review, version = CODE, LESSONS, REVIEW, VERSION
+    elif module == "m02":
+        code, lessons, review, version = M02_CODE, M02_LESSONS, M02_REVIEW, M02_VERSION
+    else:
+        raise ValueError(f"Модуль {module} пока не поддерживается")
     files = {}
-    for name in CODE + LESSONS + REVIEW:
+    for name in code + lessons + review:
         path = root / name
         if path.resolve() != path:
             raise ValueError(f"Вместо {name} обнаружена ссылка")
         files[name] = read_text(path)
-    if not isinstance(json.loads(files[f"{MODULE}/example.json"]), dict):
+    if not isinstance(json.loads(files[f"modules/{module}/example.json"]), dict):
         raise ValueError("Неверный формат примера карточки")
     manifest = {
-        "module": "m01", "version": VERSION,
+        "module": module, "version": version,
         "directorySha256": "SHA256 of UTF-8 lines sorted by relative POSIX path: <file sha256>  <path>\\n",
-        "sources": {name: directory_sha(files, name) for name in ("orders", "harness")},
-        "checks": {"version": VERSION, "path": "evals", "sha256": directory_sha(files, "evals")},
-        "datasets": datasets(files),
+        "sources": {"orders": directory_sha(files, "orders") if module == "m01" else None,
+                    "harness": directory_sha(files, "harness")},
+        "checks": {"version": version, "path": "evals", "sha256": directory_sha(files, "evals")},
+        "datasets": datasets(files) if module == "m01" else responses(files),
         "runtime": {
-            "jdk": 21, "python": ">=3.11", "pythonDependencies": {}, "images": [],
-            "reset": ["python3 course.py stop m01 ID", "python3 course.py start m01"],
+            "jdk": 21 if module == "m01" else None, "python": ">=3.11", "pythonDependencies": {}, "images": [],
+            "reset": [f"python3 course.py stop {module} ID", f"python3 course.py start {module}"],
         },
         "archives": {},
     }
     manifest["sources"]["warehouse"] = None
     manifest["sources"]["course.py"] = hashlib.sha256(files["course.py"]).hexdigest()
-    optional = extras(files, media, html)
+    optional = extras(files, media, html, module)
     dist = root / "dist"
-    if dist.is_symlink():
+    if dist.is_symlink() or (dist / module).is_symlink():
         raise ValueError("Каталог dist не должен быть ссылкой")
-    dist.mkdir(exist_ok=True)
+    if module != "m01":
+        dist = dist / module
+    dist.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=dist) as temp:
         stage = Path(temp)
-        for kind, selection in [("start", CODE + LESSONS), ("review", LESSONS + REVIEW),
-                                ("offline", CODE + LESSONS + REVIEW)]:
+        for kind, selection in [("start", code + lessons), ("review", lessons + review),
+                                ("offline", code + lessons + review)]:
             selected = {name: files[name] for name in selection}
             if kind == "offline":
                 selected.update(optional)
-            selected["README.md"] = readme(kind, "index.html" in selected, "media/l01.mp4" in selected)
+            selected["README.md"] = readme(kind, "index.html" in selected, "media/l01.mp4" in selected, module)
             for name in selected:
                 if name.endswith(".md"):
                     selected[name] = local_links(name, selected)
-            filename = f"m01-{kind}.zip"
+            filename = f"{module}-{kind}.zip"
             manifest["archives"][filename] = archive(stage / filename, selected)
 
         raw = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
@@ -259,11 +314,13 @@ def build(root, media=None, html=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("module", choices=["m01", "m02"], default="m01", nargs="?")
     cli.add_argument("--media", type=Path, help="Каталог с l01.mp4 ... l05.mp4")
     cli.add_argument("--html", type=Path, help="Автономная страница index.html")
     args = cli.parse_args()
     try:
-        build(ROOT, args.media, args.html)
+        build(ROOT, args.media, args.html, args.module)
     except (OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile) as error:
         cli.error(str(error))
-    print(f"{VERSION} собран в dist/. Контрольные суммы в dist/SHA256SUMS.")
+    dest = "dist" if args.module == "m01" else "dist/m02"
+    print(f"Архивы в {dest}/. Контрольные суммы в {dest}/SHA256SUMS.")
