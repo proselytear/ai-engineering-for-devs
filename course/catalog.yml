@@ -83,8 +83,8 @@
       "title": "Что можно узнать из ответа модели",
       "block": 1,
       "theme": "Основы LLM и агентной разработки",
-      "status": "planned",
-      "version": null,
+      "status": "ready",
+      "version": "m02-v1.0.0",
       "previous": "m01",
       "lessons": [
         {
