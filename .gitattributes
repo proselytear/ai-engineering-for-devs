@@ -1,0 +1,3 @@
+* text=auto eol=lf
+orders/mvnw.cmd -text whitespace=cr-at-eol
+*.vtt whitespace=-blank-at-eof

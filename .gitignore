@@ -1,0 +1,11 @@
+.runs/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+.env*
+*.iml
+target/
+node_modules/
