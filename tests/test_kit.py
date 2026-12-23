@@ -16,16 +16,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Kit(unittest.TestCase):
     def test_links(self):
-        pages = [ROOT / f for f in ("README.md", "GIT.md", "reference/README.md")]
+        pages = [ROOT / f for f in ("README.md", "GIT.md", "reference/README.md", "lab/README.md")]
         pages.extend((ROOT / "tasks").glob("*.md"))
+        pages.extend((ROOT / "lab").rglob("*.html"))
         for page in pages:
-            prose = re.sub(r"```.*?```", "", page.read_text(), flags=re.S)
-            for url in re.findall(r"\]\(([^)\s]+)\)", prose):
+            if page.suffix == ".html":
+                urls = re.findall(r'(?:src|href)="([^"]+)"', page.read_text())
+            else:
+                prose = re.sub(r"```.*?```", "", page.read_text(), flags=re.S)
+                urls = re.findall(r"\]\(([^)\s]+)\)", prose)
+            for url in urls:
                 target = urlsplit(url)
                 if target.scheme or not target.path:
                     continue
                 path = (page.parent / unquote(target.path)).resolve()
                 self.assertTrue(path.is_relative_to(ROOT) and path.exists(), (page, url))
+
+    def test_handbook_sections(self):
+        for module, anchor in (("08", "m08-spec-kit"), ("16", "m16-client")):
+            with self.subTest(module=module):
+                md = (ROOT / f"tasks/{module}.md").read_text()
+                offline = (ROOT / f"lab/guide/{module}.html").read_text()
+                self.assertIn(f"](../lab/README.md#{anchor})", md)
+                self.assertIn(f'href="../reference.html#{anchor}"', offline)
+                online_section = f'<a name="{anchor}"></a>\n\n## М{module}.'
+                offline_section = f'<h2 id="{anchor}">М{module}.'
+                self.assertEqual((ROOT / "lab/README.md").read_text().count(online_section), 1)
+                self.assertEqual((ROOT / "lab/reference.html").read_text().count(offline_section), 1)
 
     def test_modules(self):
         titles = json.loads((ROOT / "lab/titles.json").read_text())
