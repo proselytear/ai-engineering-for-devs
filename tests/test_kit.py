@@ -1,5 +1,6 @@
 """Check the downloadable kit without model accounts or personal progress."""
 from hashlib import sha256
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -37,6 +38,27 @@ class Kit(unittest.TestCase):
             self.assertTrue((ROOT / f"lab/guide/{i:02}.html").is_file())
             if i:
                 self.assertTrue((ROOT / f"reference/m{i:02}.py").is_file())
+
+    def test_offline_examples_match_tasks(self):
+        for task in sorted((ROOT / "tasks").glob("*.md")):
+            with self.subTest(task=task.name):
+                offline = ROOT / "lab/guide" / task.with_suffix(".html").name
+                blocks = re.findall(r"^```[^\n]*\n(.*?)^```", task.read_text(), re.M | re.S)
+                copies = re.findall(r"<pre><code>(.*?)</code></pre>", offline.read_text(), re.S)
+                self.assertEqual([s.strip() for s in blocks], [unescape(s).strip() for s in copies])
+
+    def test_final_assignment_references(self):
+        for page in (ROOT / "tasks/23.md", ROOT / "lab/guide/23.html"):
+            with self.subTest(page=page.name):
+                text = page.read_text()
+                pattern = r'href="([^"]+)"' if page.suffix == ".html" else r"\]\(([^)]+)\)"
+                targets = {(page.parent / url).resolve() for url in re.findall(pattern, text)}
+                for path in ("specs/002-pause", "m23.py", "delivery/change_test.py"):
+                    example = ROOT / "reference" / path
+                    self.assertIn(example, targets)
+                    self.assertTrue(example.exists(), example)
+                for name in ("spec.md", "plan.md", "tasks.md"):
+                    self.assertTrue((ROOT / "reference/specs/002-pause" / name).is_file())
 
     def test_fresh_repository(self):
         with tempfile.TemporaryDirectory() as temp:
