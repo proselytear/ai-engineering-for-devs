@@ -1,0 +1,32 @@
+{
+  "base": "def may_request(state, has_right):\n    return has_right\n",
+  "criterion": "Предпросмотр разрешает запрос только при наличии права и состоянии queued.",
+  "records": {
+    "author": {
+      "version": 1,
+      "input": {
+        "source": "def may_request(state, has_right):\n    return has_right\n",
+        "criterion": "Предпросмотр разрешает запрос только при наличии права и состоянии queued.",
+        "target": "preview.py"
+      },
+      "proposal": {
+        "tool": "write",
+        "path": "preview.py",
+        "text": "def may_request(state, has_right):\n    return has_right and state == 'queued'\n"
+      }
+    },
+    "reviewer": {
+      "version": 1,
+      "input": {
+        "source": "def may_request(state, has_right):\n    return has_right\n",
+        "criterion": "Предпросмотр разрешает запрос только при наличии права и состоянии queued.",
+        "target": "checks.json"
+      },
+      "proposal": {
+        "tool": "write",
+        "path": "checks.json",
+        "text": "[[\"queued\",true,true],[\"queued\",false,false],[\"running\",true,false],[\"cancelled\",true,false]]\n"
+      }
+    }
+  }
+}

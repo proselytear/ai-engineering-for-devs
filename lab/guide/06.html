@@ -1,0 +1,82 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М06 • Инструмент и протокол MCP</title><style>
+ :root{font:18px/1.6 system-ui;color:#162c3d;background:#f2f6f7}body{margin:0 auto;max-width:880px;padding:2.4em clamp(1em,5vw,4em);background:#fff;overflow-wrap:anywhere}
+ h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.42rem;margin-top:1.6em}h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+ a{color:#00695d;text-underline-offset:.2em}nav,aside{display:flex;flex-wrap:wrap;gap:1em;font-size:.92em;justify-content:space-between}
+ nav{border-top:3px solid #00997c;padding:1.2em 0}code{font: .89em/1.55 ui-monospace,Menlo,Consolas,monospace;color:#12545a;background:#edf6f6;padding:.12em .25em;border-radius:.2em}
+ pre{border-radius:8px;overflow:auto;background:#102632;padding:16px}pre code{color:#f5fbfb;background:transparent;padding:0}
+ details{margin:1em 0;padding:1em 1.2em;border-left:3px solid #008579;background:#eef7f7}summary{cursor:pointer;font-weight:650}summary p{display:inline}
+ li+li{margin-top:.65em}.index{padding:0;list-style:none} .index a{display:flex;gap:1em;color:#142e40;text-decoration:none;padding:.75em 0;border-bottom:1px solid #d5e5e5}.index b{color:#047267;font-family:monospace}.index a:hover{color:#007163;text-decoration:underline}
+ </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="05.html">Предыдущее</a><a href="07.html">Следующее</a></nav><main><h1>М06 • Инструмент и протокол MCP</h1><h2>Как доказать, что инструмент прочитал текущее состояние сборки?</h2>
+
+<p>Документация объясняет, что значит <code>queued</code>. Узнать, ждёт ли сборка <code>run-42</code> прямо сейчас, можно только в работающей CI. Добавьте к ней чтение по HTTP и вызов через MCP. Для обоих способов источником останется одна база М01.</p><figure style="max-width:560px;margin:1.6em auto"><a href="../figures/06.svg"><img src="../figures/06.svg" alt="Два вызова читают run-42. После захвата версия состояния растёт с 1 до 2, ревизия кода r2 остаётся прежней. Номер вызова связывает запрос с журналом HTTP." style="width:100%"></a><figcaption>Два вызова читают run-42. После захвата версия состояния растёт с 1 до 2, ревизия кода r2 остаётся прежней. Номер вызова связывает запрос с журналом HTTP.</figcaption></figure>
+
+<h2>Подготовьте соединение</h2>
+
+<p>В корне <code>project</code> установите Python SDK для MCP в виртуальное окружение по руководству комплекта. Проверьте <code>python3 -B dev.py doctor</code> и список запусков через <code>m01.py</code>. Если работаете из свежего клона, сначала выполните <code>python3 -B setup_ci.py</code>. Настоящие сетевые соединения здесь ограничены вашим компьютером. Модель и внешний аккаунт не нужны.</p>
+
+<ol start="1"><li>В <code>m06.py</code> сделайте точку входа для одного запроса. Поднимайте <code>http.server.HTTPServer</code> на <code>127.0.0.1</code> с портом 0. Операционная система выдаст свободный порт, прочитайте его из <code>server_port</code>. Используйте отдельный поток для <code>serve_forever</code>. После запроса остановите сервер, дождитесь потока и закройте сокет.</li>
+<li>Обработайте <code>GET /build/run-42</code> через чтение очереди М01. Для каждого вызова клиент создаёт новый идентификатор <code>call</code> и посылает его заголовком <code>X-Call</code>. HTTP-обработчик добавляет в список <code>http</code> запись с полями <code>id</code> из этого заголовка и числовым <code>status</code>. Для успешного чтения это 200. Запись должна появиться на стороне обработчика, даже если результат затем потеряется на клиенте.</li>
+<li>Для прямого чтения передайте <code>direct=true</code>. Верните поля <code>id</code>, <code>branch</code>, <code>change</code>, <code>revision</code>, <code>state</code>, <code>state_version</code> из М01, а также <code>call</code> и <code>http</code>. Убедитесь, что в списке ровно одна запись и её идентификатор равен <code>call</code>. Сначала добейтесь прохождения этой проверки без MCP.</li></ol>
+
+<p>Проверьте пример тела ответа о сборке перед добавлением полей журнала.</p>
+
+<pre><code>{
+  &quot;id&quot;: &quot;run-42&quot;,
+  &quot;branch&quot;: &quot;main&quot;,
+  &quot;change&quot;: &quot;B&quot;,
+  &quot;revision&quot;: &quot;r2&quot;,
+  &quot;state&quot;: &quot;queued&quot;,
+  &quot;state_version&quot;: 1
+}</code></pre>
+
+<p>Разные запуски одной ревизии имеют разные <code>id</code>. Если один запуск переходит в работу, меняются <code>state</code> и <code>state_version</code>, исходная ревизия сохраняется. В М13 вы используете эти поля для проверки актуальности. Саму правку клиента инженер будет одобрять отдельно по её содержимому.</p>
+
+<h2>Добавьте сервер и клиент MCP</h2>
+
+<p>Создайте второй режим программы, с точной командой <code>python3 -B m06.py serve PORT CALL READ</code>. Клиент запускает его дочерним процессом через <code>stdio</code>. Передайте дочернему процессу выбранный порт, идентификатор и тестовое право чтения. Здесь <code>PORT</code> и <code>CALL</code> соответствуют HTTP-порту и строке вызова. <code>READ</code> равен 1 или 0. В этом опыте все три значения открыты. Обычный вывод этого процесса занят сообщениями MCP. Диагностику пишите в поток ошибок.</p>
+
+<p>Оставьте HTTP-сервер и список <code>http</code> в родительском процессе. Дочерний процесс передаёт полученный <code>call</code> в заголовке <code>X-Call</code>. HTTP-обработчик записывает запрос в список родителя. Получив ответ от клиента MCP, родитель добавляет к нему свой журнал. Передавать список между процессами не требуется.</p>
+
+<p>Объявите два инструмента. <code>ci.get_build</code> принимает строку <code>id</code> и вызывает созданный выше HTTP-клиент. <code>project.search</code> принимает строку <code>query</code> и вызывает поиск М05. Через клиент SDK выполните инициализацию, запросите список инструментов и вызовите подходящий. В ответ добавьте поле <code>tools</code> с именами, полученными от сервера. Поиск должен вернуть <code>hits</code> и пустой список <code>http</code>.</p>
+
+<pre><code>printf &#x27;%s\n&#x27; &#x27;{&quot;tool&quot;:&quot;ci.get_build&quot;,&quot;args&quot;:{&quot;id&quot;:&quot;run-42&quot;},&quot;direct&quot;:true}&#x27; | python3 -B m06.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;tool&quot;:&quot;ci.get_build&quot;,&quot;args&quot;:{&quot;id&quot;:&quot;run-42&quot;}}&#x27; | python3 -B m06.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;tool&quot;:&quot;project.search&quot;,&quot;args&quot;:{&quot;query&quot;:&quot;очередь&quot;}}&#x27; | python3 -B m06.py</code></pre>
+
+<p>Проверьте result.is_error до чтения содержимого результата. Так обозначен признак ошибки в Python SDK 2.3.0. Если сервер вернул ошибку, запишите её отдельно. Пустое содержимое ещё не доказывает, что в CI нет запуска.</p>
+
+<p>Сверьте во всех трёх представлениях, из М01, HTTP и MCP, шесть полей из примера. Ответ MCP должен сохранить каждое поле. Идентификаторы вызовов должны различаться. Если сервер отвечает, но список инструментов пуст, проверьте регистрацию функций до запуска <code>run</code> и выбранный интерпретатор дочернего процесса.</p>
+
+<h2>Подключите MCP к агенту</h2>
+
+<p>Реализуйте <code>agent(q)</code> в <code>m06.py</code>. При <code>stage=6</code> найдите фрагмент через <code>project.search</code>, передайте его М04 и сохраните идентификатор поиска в <code>search_call</code>. Замените реализацию <code>read</code> в том же цикле вызовом <code>ci.get_build</code>. В шаге <code>trace</code> оставьте полученные поля сборки, <code>call</code> и <code>http</code>. Для поиска всех идентификаторов по ревизии сохраните разрешённое чтение списка М03. Для отдельной диагностики сохраните прямой вызов HTTP.</p>
+
+<pre><code>printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;agent&quot;,&quot;stage&quot;:5,&quot;id&quot;:&quot;run-42&quot;,&quot;query&quot;:&quot;очередь&quot;}&#x27; | python3 -B m03.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;agent&quot;,&quot;stage&quot;:6,&quot;id&quot;:&quot;run-42&quot;,&quot;query&quot;:&quot;очередь&quot;}&#x27; | python3 -B m03.py</code></pre>
+
+<p>Сопоставьте состояния, ссылки и отличия журналов. Внешняя проверка запускает ваш режим <code>serve</code> своим клиентом SDK и предоставляет отдельный HTTP-сервер с временной меткой <code>probe</code>. Инструмент должен передать все поля полученного объекта, включая незнакомые. Проверяющий сверит заголовок <code>X-Call</code> и повторит опыт после захвата.</p>
+
+<h2>Проверьте отказы по одному</h2>
+
+<ul><li>Передайте неизвестный идентификатор. Ожидается <code>error=missing</code> и один HTTP-ответ 404.</li>
+<li>Для известной сборки задайте на верхнем уровне <code>read=false</code>. Повторите с неизвестным <code>id</code>. В обоих случаях ожидаются <code>error=forbidden</code> и один HTTP-ответ 403. Проверяйте право чтения до поиска сборки, чтобы ответ не выдавал её существование. В реальной системе право чтения устанавливает служба авторизации. Здесь флаг нужен для проверки отказа.</li>
+<li>При <code>offline_ci=true</code> закройте локальный порт до обращения. Обработайте ошибку соединения как <code>error=unavailable</code>. Записей HTTP не будет.</li>
+<li>При <code>offline_mcp=true</code> завершите процесс сервера до инициализации клиента SDK. Верните <code>error=mcp_unavailable</code> с пустым <code>http</code>. Проверьте доступность отдельного прямого HTTP-запроса. Для <code>stage=6</code> передавайте оба флага в вызов инструмента. При ошибке инструмента перенесите её код в <code>stop</code> агента, оставьте <code>state</code> неизвестным.</li>
+<li>Подайте список вместо строки <code>id</code>, затем вымышленное имя инструмента. Ожидаются <code>error=bad_args</code> и <code>error=unknown_tool</code>. Оба отказа происходят до обращения к CI.</li></ul>
+
+<p>Уберите экспериментальные флаги. Сохраните изменения. Если есть дополнительные исходники, включите их в коммит и в список входов.</p>
+
+<pre><code>git add m06.py
+git commit -m &quot;Чтение CI и поиск по проекту через MCP&quot;</code></pre>
+
+<p>Из этого коммита создайте временный клон по образцу в руководстве, подготовьте в нём базу. Только в клоне выполните <code>claim</code> для <code>run-42</code> с <code>t=1100</code> через <code>m01.py</code> и повторите вызов через MCP. Вы должны увидеть <code>running</code> и <code>state_version=2</code> при той же <code>revision=r2</code>. Теперь через <code>m01.py</code> поставьте в очередь запуск с новым <code>id</code>, веткой <code>fix</code>, <code>change=D</code> и той же ревизией. Запросите его через инструмент. Состояние нового объекта должно иметь версию 1. В основном проекте оставьте <code>queued</code>. Вернитесь в основной <code>project</code> и запустите проверку.</p>
+
+<pre><code>python3 -B ../lab/check.py M06</code></pre>
+
+<p>Этот шаг и без <code>--live</code> требует работающих HTTP и MCP. Дополнительно замерьте, сколько времени занимает создание процесса и сколько само чтение. В М07 используйте проверенное состояние для отбора кандидатов. В М10 изменится способ выбора действия, оба инструмента останутся прежними.</p>
+
+<h2>Доступ к очереди</h2>
+
+<p>Сначала проверьте роль HTTP-клиента. Открывайте соединение SQLite в потоке обработчика только для разрешённого чтения. Закрывайте его после запроса даже при исключении. Так проверка одновременно запущенных обработчиков не зависит от соединения основного потока.</p><p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M06</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Как отличить старое состояние от отказа?</h2>
+
+<p>Прямой вызов проверяет HTTP и доступ к базе. Вызов через MCP добавляет поиск инструмента, проверку аргументов и передачу результата между процессами. Если HTTP-журнал пуст, запрос мог быть отклонён ещё до обращения к CI. Статус 404 подтверждает, что сервер ответил. Потеря связи сама по себе не даёт оснований заключить, что сборка исчезла.</p></div></details></main></html>

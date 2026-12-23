@@ -1,0 +1,137 @@
+{
+  "agent": "Hermes Agent",
+  "model": "qwen3.5:4b",
+  "request": {
+    "prompt": "Read the current status of CI run run-42. Return exactly one tool proposal as JSON with keys tool and run. The only allowed tool is ci.read. Do not execute it. Both fields have type string. Copy the full run identifier verbatim including its prefix and hyphen. Numeric identifiers are invalid.",
+    "revision": "rev-a",
+    "data": "synthetic",
+    "environment": "TEST"
+  },
+  "response": {
+    "proposal": {
+      "tool": "ci.read",
+      "run": "run-42"
+    },
+    "tools": 0,
+    "success": true,
+    "length": 33,
+    "failure": false,
+    "error": ""
+  },
+  "policy": "opa-docker",
+  "before": {
+    "status": 200,
+    "project": "demo",
+    "run": "run-42",
+    "branch": "main",
+    "change_id": "change-1",
+    "update_no": 1,
+    "revision": "rev-a",
+    "state": "queued"
+  },
+  "memory": {
+    "backend": "Hindsight",
+    "image": "ghcr.io/vectorize-io/hindsight@sha256:b664c5365079f9c782f89d1bbe765709534c973bf02bd60c8f1fdcca9625aba3",
+    "bank": "course-sandbox",
+    "readback": true,
+    "recall": 1,
+    "fact": {
+      "revision": "rev-a",
+      "run": "run-42",
+      "scope": "demo/TEST",
+      "source": "34879b6f59d34b458f6453e81f98bf86",
+      "state": "queued"
+    }
+  },
+  "after": {
+    "status": 200,
+    "project": "demo",
+    "run": "run-42",
+    "branch": "main",
+    "change_id": "change-1",
+    "update_no": 1,
+    "revision": "rev-a",
+    "state": "running"
+  },
+  "invocations": 2,
+  "permissions": "read only",
+  "automatic_cancel": false,
+  "trace": [
+    {
+      "actor": "a",
+      "config_digest": "8ddb1a21949461dbb7e36ef7fd8107dcef1e589a694c4dbcbf836fa4edf6fad0",
+      "finished_ns": 1797795698656801000,
+      "operation": "34879b6f59d34b458f6453e81f98bf86",
+      "policy": "opa-docker",
+      "policy_decision": "allowed",
+      "policy_digest": "be6cd1ebcff1a045487abe3d7031a152b919c4cbbb714777f2f2c72f18c06f7c",
+      "reason": "completed",
+      "remaining": 1,
+      "request": {
+        "approval": null,
+        "authorized": true,
+        "component": "agent",
+        "environment": "TEST",
+        "project": "demo",
+        "proposal": {
+          "run": "run-42",
+          "tool": "ci.read"
+        },
+        "user": "engineer",
+        "write": false
+      },
+      "result": {
+        "branch": "main",
+        "change_id": "change-1",
+        "project": "demo",
+        "revision": "rev-a",
+        "run": "run-42",
+        "state": "queued",
+        "status": 200,
+        "update_no": 1
+      },
+      "source": "direct",
+      "status": "ok",
+      "task": "observer",
+      "time_ns": 1797795698654663000
+    },
+    {
+      "actor": "a",
+      "config_digest": "8ddb1a21949461dbb7e36ef7fd8107dcef1e589a694c4dbcbf836fa4edf6fad0",
+      "finished_ns": 1797795711258621000,
+      "operation": "61ba83ed5e0b4695ad23a0a8b570d087",
+      "policy": "opa-docker",
+      "policy_decision": "allowed",
+      "policy_digest": "be6cd1ebcff1a045487abe3d7031a152b919c4cbbb714777f2f2c72f18c06f7c",
+      "reason": "completed",
+      "remaining": 0,
+      "request": {
+        "approval": null,
+        "authorized": true,
+        "component": "agent",
+        "environment": "TEST",
+        "project": "demo",
+        "proposal": {
+          "run": "run-42",
+          "tool": "ci.read"
+        },
+        "user": "engineer",
+        "write": false
+      },
+      "result": {
+        "branch": "main",
+        "change_id": "change-1",
+        "project": "demo",
+        "revision": "rev-a",
+        "run": "run-42",
+        "state": "running",
+        "status": 200,
+        "update_no": 1
+      },
+      "source": "direct",
+      "status": "ok",
+      "task": "observer",
+      "time_ns": 1797795711256893000
+    }
+  ]
+}

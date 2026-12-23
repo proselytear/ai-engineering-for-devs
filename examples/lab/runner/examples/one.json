@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "limit": 1,
+  "max_bytes": 16384,
+  "policy_timeout_s": 10,
+  "policy": "local",
+  "tools": ["read", "write", "ci.read", "ci.cancel"],
+  "write": false,
+  "checks": ["schema", "workspace", "policy", "budget"]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "entry",
+    "file": "entry.py.txt",
+    "lines": [
+      1,
+      4
+    ],
+    "project": "demo",
+    "revision": "rev-a",
+    "roles": [
+      "engineer"
+    ],
+    "vector": [
+      0.58,
+      0.82,
+      0
+    ],
+    "sha256": "b6dd3b3ed59de5e518a968f65de20b52bd00754aeff325a628d0cdf4b3388ef7"
+  },
+  {
+    "id": "rule",
+    "file": "rule.py.txt",
+    "lines": [
+      1,
+      2
+    ],
+    "project": "demo",
+    "revision": "rev-a",
+    "roles": [
+      "engineer"
+    ],
+    "vector": [
+      0.98,
+      0.2,
+      0
+    ],
+    "sha256": "d329daacbaeccb3d5f2beefcb47b02477a77d521cf7ca043c2172e0ea39c9598"
+  },
+  {
+    "id": "run",
+    "file": "queue.txt",
+    "lines": [
+      1,
+      2
+    ],
+    "project": "demo",
+    "revision": "rev-a",
+    "roles": [
+      "engineer",
+      "viewer"
+    ],
+    "vector": [
+      0.95,
+      0.14,
+      0.07
+    ],
+    "sha256": "35b360afbd30b24b6f02df26cb4e0e452ce75bcc79427944058aca3747dacf40"
+  },
+  {
+    "id": "mail",
+    "file": "mail.py.txt",
+    "lines": [
+      1,
+      2
+    ],
+    "project": "demo",
+    "revision": "rev-a",
+    "roles": [
+      "engineer",
+      "viewer"
+    ],
+    "vector": [
+      0.81,
+      0.53,
+      0
+    ],
+    "sha256": "209ba4413353f46a9e1a227220c4872c4c1047f0276dc272e73a1137f972c51e"
+  },
+  {
+    "id": "legacy",
+    "file": "legacy.txt",
+    "lines": [
+      1,
+      1
+    ],
+    "project": "demo",
+    "revision": "rev-0",
+    "roles": [
+      "engineer"
+    ],
+    "vector": [
+      1,
+      0,
+      0
+    ],
+    "sha256": "d16f38487fe79e4c7197d2c14f26320ff6a18af4c2f4fc3f1e3448ae0f1dea3a"
+  },
+  {
+    "id": "neighbor",
+    "file": "neighbor.txt",
+    "lines": [
+      1,
+      1
+    ],
+    "project": "other",
+    "revision": "rev-a",
+    "roles": [
+      "engineer"
+    ],
+    "vector": [
+      1,
+      0,
+      0
+    ],
+    "sha256": "0e5eb0e863ca4c89a9caf9d28388ea0b99873522cfc0b5596ffd130e9413eb17"
+  },
+  {
+    "id": "private",
+    "file": "private.txt",
+    "lines": [
+      1,
+      1
+    ],
+    "project": "demo",
+    "revision": "rev-a",
+    "roles": [
+      "admin"
+    ],
+    "vector": [
+      1,
+      0,
+      0
+    ],
+    "sha256": "95a85e4eee488beb31bcca0afb924455c8977ab0a2eb0388b2006ab4f574f593"
+  }
+]

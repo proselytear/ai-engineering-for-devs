@@ -1,0 +1,77 @@
+"""Check the downloadable kit without model accounts or personal progress."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Kit(unittest.TestCase):
+    def test_links(self):
+        pages = [ROOT / f for f in ("README.md", "GIT.md", "reference/README.md")]
+        pages.extend((ROOT / "tasks").glob("*.md"))
+        for page in pages:
+            prose = re.sub(r"```.*?```", "", page.read_text(), flags=re.S)
+            for url in re.findall(r"\]\(([^)\s]+)\)", prose):
+                target = urlsplit(url)
+                if target.scheme or not target.path:
+                    continue
+                path = (page.parent / unquote(target.path)).resolve()
+                self.assertTrue(path.is_relative_to(ROOT) and path.exists(), (page, url))
+
+    def test_modules(self):
+        titles = json.loads((ROOT / "lab/titles.json").read_text())
+        self.assertEqual(len(titles), 24)
+        readme = (ROOT / "README.md").read_text()
+        for i, title in enumerate(titles):
+            task = f"tasks/{i:02}.md"
+            self.assertIn(f"]({task})", readme)
+            self.assertIn(title, (ROOT / task).read_text().splitlines()[0])
+            self.assertTrue((ROOT / f"lab/guide/{i:02}.html").is_file())
+            if i:
+                self.assertTrue((ROOT / f"reference/m{i:02}.py").is_file())
+
+    def test_fresh_repository(self):
+        with tempfile.TemporaryDirectory() as temp:
+            kit = Path(temp) / "course with spaces"
+            project = kit / "project"
+            shutil.copytree(ROOT / "lab", kit / "lab")
+            shutil.copytree(ROOT / "reference", project, ignore=shutil.ignore_patterns(
+                ".git", "var", ".env*", ".venv", "__pycache__", "team.json"))
+            shutil.copyfile(ROOT / ".gitignore", kit / ".gitignore")
+
+            def command(*args, cwd=project):
+                result = subprocess.run(args, cwd=cwd, text=True, capture_output=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                return result.stdout.strip()
+
+            command("git", "init", "-q", "-b", "main", cwd=kit)
+            command("git", "init", "-q", "-b", "main")
+            command("git", "add", ".")
+            command("git", "-c", "user.name=Demo", "-c", "user.email=demo@example.invalid",
+                    "-c", "commit.gpgsign=false", "commit", "-qm", "Initial queue")
+            check = [sys.executable, "-B", "../lab/check.py"]
+            command(*check, "M00")
+            command(sys.executable, "-B", "setup_ci.py")
+            source = "measure/flow.json"
+            note = dict(id="M01", source=source, version=sha256((project / source).read_bytes()).hexdigest(),
+                        fact="Два запуска могут соответствовать одной ревизии.")
+            (project / "var/knowledge.jsonl").write_text(json.dumps(note) + "\n")
+            command(*check, "M01")
+            command(*check, "M02")
+            report = Path(command(*check, "report")).with_suffix(".json")
+            self.assertEqual(json.loads(report.read_text())["current"], [0, 1, 2])
+            self.assertEqual(command("git", "status", "--porcelain"), "")
+            command("git", "check-ignore", "project/", "state/", cwd=kit)
+            self.assertEqual(command("git", "status", "--porcelain", "--", "project", "state", cwd=kit), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

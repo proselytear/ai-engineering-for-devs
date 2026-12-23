@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М11 • Harness as Code</title><style>
+ :root{font:18px/1.6 system-ui;color:#162c3d;background:#f2f6f7}body{margin:0 auto;max-width:880px;padding:2.4em clamp(1em,5vw,4em);background:#fff;overflow-wrap:anywhere}
+ h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.42rem;margin-top:1.6em}h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+ a{color:#00695d;text-underline-offset:.2em}nav,aside{display:flex;flex-wrap:wrap;gap:1em;font-size:.92em;justify-content:space-between}
+ nav{border-top:3px solid #00997c;padding:1.2em 0}code{font: .89em/1.55 ui-monospace,Menlo,Consolas,monospace;color:#12545a;background:#edf6f6;padding:.12em .25em;border-radius:.2em}
+ pre{border-radius:8px;overflow:auto;background:#102632;padding:16px}pre code{color:#f5fbfb;background:transparent;padding:0}
+ details{margin:1em 0;padding:1em 1.2em;border-left:3px solid #008579;background:#eef7f7}summary{cursor:pointer;font-weight:650}summary p{display:inline}
+ li+li{margin-top:.65em}.index{padding:0;list-style:none} .index a{display:flex;gap:1em;color:#142e40;text-decoration:none;padding:.75em 0;border-bottom:1px solid #d5e5e5}.index b{color:#047267;font-family:monospace}.index a:hover{color:#007163;text-decoration:underline}
+ </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="10.html">Предыдущее</a><a href="12.html">Следующее</a></nav><main><h1>М11 • Harness as Code</h1><h2>Как запретить агенту чтение и убедиться, что запрет сработал?</h2>
+
+<p>На одной машине агент проверяет сборки, на другой ему разрешён только поиск. Чтобы воспроизвести оба запуска, нужно знать, какие инструкции он получил, какие инструменты мог вызвать и сколько попыток ему дали. Соберите эти решения в одном Harness, храните их вместе с кодом и проверяйте после изменения. Так выглядит Harness as Code в этом проекте.</p><figure style="max-width:560px;margin:1.6em auto"><a href="../figures/11.svg"><img src="../figures/11.svg" alt="В М16 сходятся две ветви. М12, М13 и М15 отвечают за источник решения, разрешение на запись и исполнение. М14 определяет, сколько задач можно запустить одновременно." style="width:100%"></a><figcaption>В М16 сходятся две ветви. М12, М13 и М15 отвечают за источник решения, разрешение на запись и исполнение. М14 определяет, сколько задач можно запустить одновременно.</figcaption></figure>
+
+<h2>Реализация</h2>
+
+<ol start="1"><li>Откройте сохранённое предложение М10 для run-42. Назовите источник правила, версию состояния и инструмент проверки. Сохраните тот же цикл выбора и чтения М03. Через harness/runner.py свяжите их в одном запуске. Входом будет m11.py. М10 должен по-прежнему работать.</li>
+<li>Запишите в AGENTS.md общие ограничения проекта. В harness/skills/inspect-build/SKILL.md опишите, как проверять сборку, что делать при совпадении двух id и как поступить без ответа CI. Загрузите оба файла при запуске. Навык можно выбрать по имени, произвольный путь принимать опасно.</li>
+<li>Подготовьте четыре файла в harness/profiles. В README комплекта для М11 указаны их поля. short ограничивает шаги, tools обнуляет бюджет инструментов, disabled оставляет только поиск, restored возвращает чтение. Проверьте числа и список действий при загрузке.</li>
+<li>На каждом шаге сначала сохраните попытку, затем отдельно отметьте исполнение. Считайте реальные запросы модели, попытки инструментов и вызовы. Если ответ CI потерян, оставьте вызов в счётчике и пометьте наблюдение как неизвестное. Не подставляйте queued из примера.</li></ol>
+
+<h2>Как расширить Harness</h2>
+
+<p>Сразу выделите место для новых ролей. В М13 между предложением и исполнением появится проверка политики. В М16 автор клиента и тестировщик будут предлагать содержимое файлов. В М21 новый навык займётся версией исполнителя. Подключайте их отдельными файлами. Не выдавайте разрешений по умолчанию новой роли, даже когда у неё есть текст инструкции.</p>
+
+<p>Присвойте запуску уникальный <code>attempt</code>. В журнале одной попытки свяжите запрос, выбранный профиль, действия и причину остановки. Пройдите один вопрос от получения поручения до номера вызова <code>ci.get_build</code>. Если модель повторяет команду или завершает работу до обращения к CI, найдите последнее подтверждённое наблюдение.</p>
+
+<h2>Что проверить</h2>
+
+<p>До экспериментов сохраните в Git исходный навык и все четыре профиля. Из корня project выполните команды ниже. Перед коммитом убедитесь по списку файлов, что там только нужные изменения.</p>
+
+<pre><code>git add AGENTS.md m11.py harness/runner.py harness/skills/inspect-build/SKILL.md
+git add harness/profiles/short.json harness/profiles/tools.json harness/profiles/disabled.json harness/profiles/restored.json
+git diff --cached --name-only
+git commit -m &quot;Добавить навык проверки сборки и четыре профиля&quot;
+printf &#x27;%s\n&#x27; &#x27;{&quot;id&quot;:&quot;run-42&quot;,&quot;profile&quot;:&quot;tools&quot;}&#x27; | python3 -B m11.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;id&quot;:&quot;run-42&quot;,&quot;profile&quot;:&quot;short&quot;}&#x27; | python3 -B m11.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;id&quot;:&quot;run-42&quot;,&quot;profile&quot;:&quot;disabled&quot;,&quot;script&quot;:[&quot;read&quot;]}&#x27; | python3 -B m11.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;id&quot;:&quot;run-42&quot;,&quot;profile&quot;:&quot;restored&quot;,&quot;script&quot;:[&quot;read&quot;]}&#x27; | python3 -B m11.py</code></pre>
+
+<p>В двух последних командах используется одно и то же предложение без ключей API. В каждой трассе должна быть одна попытка чтения. Для disabled ожидается ноль фактических вызовов, для restored один. Уберите read из restored и повторите последнюю команду. Теперь ожидается ноль вызовов. Если вызов всё равно уходит, проверьте, где закодировано решение.</p>
+
+<p>Сверьте git diff. Если в restored.json только ваша пробная правка, верните файл командой <code>git restore -- harness/profiles/restored.json</code>. Повторите вызов с restored. Убедитесь, что снова выполнено одно чтение, и запишите хеш rules.</p>
+
+<p>Теперь измените один пункт навыка и снова запустите restored. Сравните хеш инструкций. Проверьте разницу и верните только свою пробную правку командой <code>git restore -- harness/skills/inspect-build/SKILL.md</code>. При повторной проверке должны восстановиться исходный хеш и результат.</p>
+
+<p>Добавьте в var/knowledge.jsonl запись M11. Опишите наблюдаемое ограничение, укажите AGENTS.md и хеш файла. Из корня project выполните проверку, для Hermes добавьте --live.</p>
+
+<pre><code>python3 -B ../lab/check.py M11</code></pre>
+
+<h2>Куда идёт результат</h2>
+
+<p>Верните в <code>applied</code> фактические <code>steps</code>, <code>tools</code> и <code>allow</code>. После восстановления сравните предложение по run-42 с М10. Идентификатор попытки должен измениться, а основание на неизменной очереди сохраниться. Если нет модели, выполните опыты с правилами. Вернитесь к <code>restored</code> с <code>live=true</code>, когда доступ к модели восстановлен.</p>
+
+<p>От одного Harness идут две ветви. М12 проверяет источник решения, М13 разрешает конкретную запись, М15 испытывает исполнителя. М14 независимо измеряет, сколько поручений можно запустить. Обе ветви сходятся в М16. Предскажите, что сделает координатор при свободном слоте и отказе политики. Затем рассмотрите два разрешённых поручения при одном слоте.</p>
+
+<h2>Дополнительно. Одинаковый запуск из редактора и терминала</h2>
+
+<p>Откройте свежий клон без lab. Восстановите очередь М01. Из корня проекта сохраните поручение и выполните его один раз.</p>
+
+<pre><code>printf &#x27;%s\n&#x27; &#x27;{&quot;id&quot;:&quot;run-42&quot;,&quot;profile&quot;:&quot;disabled&quot;,&quot;script&quot;:[&quot;read&quot;]}&#x27; &gt; var/query.json
+python3 -B m11.py &lt; var/query.json</code></pre>
+
+<p>В VS Code откройте корень этого клона и создайте <code>.vscode/tasks.json</code>. Если файл уже есть, добавьте только объект задачи в его массив tasks.</p>
+
+<pre><code>{
+  &quot;version&quot;: &quot;2.0.0&quot;,
+  &quot;tasks&quot;: [{
+    &quot;label&quot;: &quot;Проверка доступа CI&quot;,
+    &quot;type&quot;: &quot;process&quot;,
+    &quot;command&quot;: &quot;sh&quot;,
+    &quot;args&quot;: [&quot;-c&quot;, &quot;python3 -B m11.py &lt; var/query.json&quot;],
+    &quot;options&quot;: {&quot;cwd&quot;: &quot;${workspaceFolder}&quot;},
+    &quot;problemMatcher&quot;: []
+  }]
+}</code></pre>
+
+<p>Выберите в меню Terminal пункт Run Task и задачу «Проверка доступа CI». Сравните две последние строки var/actions.jsonl. Укажите профиль из входного файла и оба идентификатора попыток. Для каждого запуска ожидайте attempts=1 и calls=0. Поменяйте в файле только disabled на restored и повторите оба запуска. Теперь обращение должно дойти до CI. Укажите версию редактора и способ запуска.</p>
+
+<h2>Одинаковое поручение</h2>
+
+<p>Для воспроизводимого опыта без модели задайте последовательность предложений list, read через поле script. Подайте её с тем же поручением профилям с разными ограничениями. Сопоставьте в журнале число предложений, фактических чтений и запросов к модели. При воспроизведении из script обращений к модели быть не должно.</p><p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M11</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Почему нужны четыре опыта</h2>
+
+<p>При одном шаге агент успеет выполнить первое разрешённое действие. Для <code>script=[&quot;list&quot;,&quot;read&quot;]</code> он получит только список. Для <code>script=[&quot;read&quot;]</code> с указанным <code>id</code> он прочитает состояние. На отдельное действие <code>finish</code> шага уже не останется. При нулевом бюджете инструментов он успеет только предложить действие. В disabled важна пара событий «запросил read» и «получил отказ». Пустой журнал возможен и в случае, когда модель сама решила ничего не делать.</p>
+
+<p>В restored тот же вызов должен дойти до CI. Если в журнале нет чтения, верните рабочий профиль, проверьте доступность М06 и только затем меняйте инструкции. В М12 вы перенесёте в память вывод из этого опыта вместе со ссылкой на версию правил.</p></div></details></main></html>

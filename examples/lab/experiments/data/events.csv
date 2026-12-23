@@ -1,0 +1,11 @@
+seq,project,revision,run,event,attempt,instance,key,rows,event_id
+9,demo,rev-a,run-42,started,a72,node-2,,,
+5,demo,rev-a,run-43,cancel.refused,,,cancel-8,,
+7,demo,rev-a,run-42,claim,a72,node-2,,0,
+3,demo,rev-a,run-43,claim,a71,node-1,,1,
+10,demo,rev-a,run-42,received,,,,,e42
+2,demo,rev-a,run-42,queue.read,a72,node-2,,,
+1,demo,rev-a,run-43,queue.read,a71,node-1,,,
+6,demo,rev-a,run-42,cancel.accepted,,,cancel-7,,e42
+4,demo,rev-a,run-43,started,a71,node-1,,,
+8,demo,rev-a,run-42,received,,,,,e42

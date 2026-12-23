@@ -1,0 +1,137 @@
+{
+  "utc": "2026-12-20T19:36:34.732363+00:00",
+  "version": "0.31.1",
+  "machine": "arm64",
+  "os": "Darwin",
+  "hw": {
+    "hw.memsize": "51539607552",
+    "machdep.cpu.brand_string": "Apple M4 Max"
+  },
+  "model": "qwen2.5-coder:7b",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "size_file": 4683087561,
+  "quantization": "Q4_K_M",
+  "loaded_before": false,
+  "loaded_size": 4638040390,
+  "size_vram": 4638040390,
+  "context_limit": 4096,
+  "prompt": "Read the current status of CI run run-42. Return exactly one tool proposal as JSON with keys tool and run. The only allowed tool is ci.read. Do not execute it.",
+  "runs": [
+    {
+      "repeats": 0,
+      "prompt_tokens": 67,
+      "generated": 21,
+      "first_ms": 3623.21,
+      "client_ms": 3881.3,
+      "load_ms": 3465.49,
+      "prefill_ms": 152.38,
+      "decode_ms": 258.0,
+      "tokens_per_second": 81.4,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    },
+    {
+      "repeats": 0,
+      "prompt_tokens": 67,
+      "generated": 21,
+      "first_ms": 137.67,
+      "client_ms": 390.29,
+      "load_ms": 107.68,
+      "prefill_ms": 27.58,
+      "decode_ms": 252.34,
+      "tokens_per_second": 83.22,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    },
+    {
+      "repeats": 180,
+      "prompt_tokens": 1147,
+      "generated": 21,
+      "first_ms": 1370.54,
+      "client_ms": 1626.6,
+      "load_ms": 99.47,
+      "prefill_ms": 1264.39,
+      "decode_ms": 254.01,
+      "tokens_per_second": 82.67,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    },
+    {
+      "repeats": 0,
+      "prompt_tokens": 67,
+      "generated": 21,
+      "first_ms": 134.74,
+      "client_ms": 382.15,
+      "load_ms": 98.5,
+      "prefill_ms": 31.35,
+      "decode_ms": 247.02,
+      "tokens_per_second": 85.01,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    },
+    {
+      "repeats": 180,
+      "prompt_tokens": 1147,
+      "generated": 21,
+      "first_ms": 148.76,
+      "client_ms": 405.2,
+      "load_ms": 112.12,
+      "prefill_ms": 29.99,
+      "decode_ms": 254.51,
+      "tokens_per_second": 82.51,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    },
+    {
+      "repeats": 0,
+      "prompt_tokens": 67,
+      "generated": 21,
+      "first_ms": 134.88,
+      "client_ms": 397.76,
+      "load_ms": 103.35,
+      "prefill_ms": 28.36,
+      "decode_ms": 262.46,
+      "tokens_per_second": 80.01,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    },
+    {
+      "repeats": 180,
+      "prompt_tokens": 1147,
+      "generated": 21,
+      "first_ms": 161.01,
+      "client_ms": 435.53,
+      "load_ms": 124.2,
+      "prefill_ms": 30.66,
+      "decode_ms": 269.51,
+      "tokens_per_second": 77.92,
+      "proposal": {
+        "tool": "ci.read",
+        "run": "run-42"
+      },
+      "correct": true
+    }
+  ],
+  "median_first_ms": {
+    "0": 134.88,
+    "180": 161.01
+  }
+}

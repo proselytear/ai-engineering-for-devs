@@ -1,0 +1,23 @@
+{
+  "C1": {
+    "status": 200,
+    "state": "cancelled",
+    "starts": 0,
+    "notices": 1,
+    "proof": "new"
+  },
+  "C2": {
+    "status": 409,
+    "state": "running",
+    "starts": 1,
+    "notices": 0,
+    "proof": "no"
+  },
+  "C3": {
+    "status": 200,
+    "state": "cancelled",
+    "starts": 0,
+    "notices": 1,
+    "proof": "same"
+  }
+}

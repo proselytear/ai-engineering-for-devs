@@ -1,0 +1,151 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М01 • Какая часть работы остаётся у инженера</title><style>
+ :root{font:18px/1.6 system-ui;color:#162c3d;background:#f2f6f7}body{margin:0 auto;max-width:880px;padding:2.4em clamp(1em,5vw,4em);background:#fff;overflow-wrap:anywhere}
+ h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.42rem;margin-top:1.6em}h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+ a{color:#00695d;text-underline-offset:.2em}nav,aside{display:flex;flex-wrap:wrap;gap:1em;font-size:.92em;justify-content:space-between}
+ nav{border-top:3px solid #00997c;padding:1.2em 0}code{font: .89em/1.55 ui-monospace,Menlo,Consolas,monospace;color:#12545a;background:#edf6f6;padding:.12em .25em;border-radius:.2em}
+ pre{border-radius:8px;overflow:auto;background:#102632;padding:16px}pre code{color:#f5fbfb;background:transparent;padding:0}
+ details{margin:1em 0;padding:1em 1.2em;border-left:3px solid #008579;background:#eef7f7}summary{cursor:pointer;font-weight:650}summary p{display:inline}
+ li+li{margin-top:.65em}.index{padding:0;list-style:none} .index a{display:flex;gap:1em;color:#142e40;text-decoration:none;padding:.75em 0;border-bottom:1px solid #d5e5e5}.index b{color:#047267;font-family:monospace}.index a:hover{color:#007163;text-decoration:underline}
+ </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="00.html">Предыдущее</a><a href="02.html">Следующее</a></nav><main><h1>М01 • Какая часть работы остаётся у инженера</h1><h2>Как убедиться, что одну сборку не забрали два исполнителя?</h2>
+
+<p>Соберите локальный сервис очереди. Клиент ставит сборку в очередь, исполнитель забирает её, проверка возвращает результат. В этом модуле полноценный компилятор не нужен. Вы моделируете распределение работы и фиксируете каждое принятое действие в SQLite.</p><figure style="max-width:560px;margin:1.6em auto"><a href="../figures/01.svg"><img src="../figures/01.svg" alt="В рабочей очереди один из пяти запусков завершён. Повтор исходных событий в новой базе создаёт пять ожидающих запусков. Право на старт даёт зафиксированный захват." style="width:100%"></a><figcaption>В рабочей очереди один из пяти запусков завершён. Повтор исходных событий в новой базе создаёт пять ожидающих запусков. Право на старт даёт зафиксированный захват.</figcaption></figure>
+
+<h2>Подготовьте данные</h2>
+
+<p>Из корня <code>project</code> проверьте <code>doctor</code> и скопируйте только учебные события. Это входные данные, кода очереди в них нет.</p>
+
+<pre><code>python3 -B dev.py doctor
+mkdir -p app measure
+cp ../lab/checks/early_flow.json measure/flow.json
+python3 -m json.tool measure/flow.json</code></pre>
+
+<p>В каждом событии <code>id</code> обозначает отдельный запуск, <code>branch</code> и <code>change</code> вместе определяют правку, <code>revision</code> задаёт версию кода. Время поступления <code>at</code> и длительность <code>work</code> даны в секундах от начала опыта. Найдите два запуска одной версии. Их нельзя объединять по одному только номеру ревизии.</p>
+
+<h2>Шаг 1. Выберите задание</h2>
+
+<p>В <code>app/queue.py</code> определите функцию <code>pick(rows)</code>. Входом служит упорядоченный список словарей. Рассматривайте строки по очереди. При первой строке со значением <code>queued</code> в поле <code>state</code> верните содержимое поля <code>id</code>. Когда таких строк нет, верните <code>None</code>. Всё остальное оставьте без изменений. Пока это обычная функция без базы и модели.</p>
+
+<p>Первые проверки поместите в <code>queue_test.py</code>. Запускайте этот файл после каждого шага. Функции находятся в <code>app/queue.py</code>. Из корня проекта их можно импортировать через <code>from app.queue import pick</code>.</p>
+
+<pre><code>from copy import deepcopy
+from app.queue import pick
+
+rows = [
+    {&quot;id&quot;: &quot;a&quot;, &quot;state&quot;: &quot;running&quot;},
+    {&quot;id&quot;: &quot;b&quot;, &quot;state&quot;: &quot;queued&quot;},
+    {&quot;id&quot;: &quot;c&quot;, &quot;state&quot;: &quot;queued&quot;},
+]
+before = deepcopy(rows)
+assert pick([]) is None
+assert pick(rows[:1]) is None
+assert pick(rows) == &quot;b&quot;
+assert pick(rows) == &quot;b&quot;
+assert rows == before</code></pre>
+
+<p>Выполните <code>python3 -B queue_test.py</code>. При успехе команда завершится без ошибок. Если повторно выбран <code>c</code>, поищите удаление строки либо изменение состояния в функции выбора.</p>
+
+<h2>Шаг 2. Сохраните очередь</h2>
+
+<p>Потренируйтесь с коротким примером SQLite в начале руководства. Затем опишите в <code>app/queue.py</code> операции очереди. Передавайте в них соединение или путь к базе. В тесте это файл в <code>tempfile.TemporaryDirectory()</code>. Рабочий снимок <code>var/ci.db</code> потребуется на четвёртом шаге.</p>
+
+<p>Храните запуск и историю его изменений в отдельных таблицах. В <code>runs</code> используйте поля из примера. <code>change_id</code> хранит значение <code>change</code> входного события. Имя <code>change</code> используйте снова при выдаче JSON. Версия состояния <code>state_version</code> увеличивается при каждом принятом переходе. Версия исходного кода <code>revision</code> при захвате и завершении остаётся прежней.</p>
+
+<pre><code>CREATE TABLE IF NOT EXISTS runs (
+    id TEXT PRIMARY KEY,
+    branch TEXT,
+    revision TEXT,
+    state TEXT,
+    change_id TEXT NOT NULL DEFAULT &#x27;&#x27;,
+    state_version INTEGER NOT NULL DEFAULT 1
+)</code></pre>
+
+<p>В журнале храните <code>run</code>, <code>action</code> и секунду <code>t</code>. При равном времени сохраняйте порядок записи по целочисленному ключу. Для <code>put</code> передавайте <code>id</code>, <code>branch</code>, <code>change</code>, <code>revision</code> и <code>t</code>. Если в отдельном тесте <code>change</code> пропущен, используйте <code>id</code>. Новая строка получает <code>queued</code> и версию 1. При повторе того же <code>id</code> новую запись не создавайте.</p>
+
+<p>Поставьте один запуск дважды во временной базе. Измениться должна одна строка при первой попытке и ноль при второй. Закройте соединение и прочитайте результат через новое соединение. Если строка пропала, убедитесь, что вы записывали в тот же файл и завершили транзакцию.</p>
+
+<h2>Шаг 3. Зафиксируйте переход вместе с событием</h2>
+
+<p>Для <code>claim</code> и <code>review</code> нужны <code>id</code> и <code>t</code>. Захват переводит ожидающую сборку в <code>running</code>, вердикт переводит работающую в <code>done</code>. Транзакция объединяет изменение строки и добавление события. Обе записи должны сохраниться вместе либо откатиться при ошибке. Условие перехода должно проверяться при самой записи.</p>
+
+<pre><code>UPDATE runs SET state = ?, state_version = state_version + 1
+WHERE id = ? AND state = ?</code></pre>
+
+<p>Для захвата передайте параметры в порядке <code>(&quot;running&quot;, run_id, &quot;queued&quot;)</code>. После выполнения проверьте <code>cursor.rowcount</code>. Только при изменении одной строки добавьте событие в той же транзакции. При нуле строк оставьте журнал и версию без изменения. В SQLite с обычными настройками завершите блок <code>with connection</code> без исключений для фиксации. После этого исполнитель вправе приступать к работе.</p>
+
+<p>Проверьте последовательность <code>put</code>, преждевременный <code>review</code>, <code>claim</code>, повтор <code>claim</code>, <code>review</code>. Ожидаемые числа изменённых строк равны 1, 0, 1, 0 и 1. Итоговая версия равна 3. Если журнал длиннее трёх записей, найдите запись, которую добавили до проверки числа строк.</p>
+
+<p>Создайте <code>m01.py</code> для вызова этих операций из терминала. Образец чтения одного JSON есть в начале руководства.</p>
+
+<ul><li><code>{&quot;op&quot;:&quot;pick&quot;,&quot;rows&quot;:[]}</code> возвращает <code>{&quot;id&quot;:null}</code>.</li>
+<li><code>{&quot;op&quot;:&quot;list&quot;}</code> возвращает <code>rows</code> в порядке постановки. В каждой строке поля <code>id</code>, <code>branch</code>, <code>change</code>, <code>revision</code>, <code>state</code> и <code>state_version</code>.</li>
+<li><code>{&quot;op&quot;:&quot;events&quot;}</code> возвращает массив <code>events</code> с полями журнала.</li>
+<li>Операции <code>put</code>, <code>claim</code> и <code>review</code> возвращают <code>{&quot;changed&quot;:1}</code> либо <code>{&quot;changed&quot;:0}</code>.</li></ul>
+
+<h3>Проверьте двух исполнителей</h3>
+
+<p>В <code>queue_test.py</code> заведите одну новую сборку во временной базе. Оба потока работают с одним файлом и открывают разные соединения. Сначала поставьте обе задачи в пул. Затем запросите результат. Если ждать первого до отправки второго, опыт получится последовательным.</p>
+
+<pre><code>from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from threading import Barrier
+import sqlite3
+
+start = Barrier(2, timeout=5)
+
+def attempt():
+    with closing(sqlite3.connect(db_path)) as connection:
+        start.wait()
+        return claim_once(connection)
+
+with ThreadPoolExecutor(max_workers=2) as pool:
+    jobs = [pool.submit(attempt) for _ in range(2)]
+    counts = [job.result() for job in jobs]
+assert sorted(counts) == [0, 1]</code></pre>
+
+<p>В <code>db_path</code> укажите путь к общей временной базе. Напишите <code>claim_once(connection)</code> для захвата одного и того же запуска через переданное соединение. Верните число <code>changed</code> после фиксации транзакции. Оба соединения должны открыться до того, как барьер пропустит исполнителей.</p>
+
+<p>Когда пройдёт тест потоков, сделайте второй опыт с двумя процессами. Подготовьте в новом временном каталоге пустую папку <code>var</code>. Вызывайте <code>m01.py</code> по абсолютному пути, оставляя временный каталог текущим для обоих процессов. Сначала поставьте одну сборку, затем запустите две отдельные команды захвата через <code>subprocess.Popen</code>. Соберите ответы обоих процессов. Пример запуска есть в руководстве. При несовпадении значений проверьте, что открыли один файл БД.</p>
+
+<p>Проверьте, что в журнале ровно один захват при версии 2. Этот опыт показывает результат конкретного запуска. Двойную выдачу предотвращает атомарный <code>UPDATE</code> с проверкой исходного состояния. При двух успехах проверьте условие записи, при ошибке SQLite о потоке проверьте место открытия соединения.</p>
+
+<h2>Шаг 4. Измерьте поток и сохраните вход для повтора</h2>
+
+<p>Первый режим <code>setup_ci.py</code> без аргументов готовит рабочий снимок в <code>var/ci.db</code> и копирует исходный файл в <code>var/flow.json</code>. В пустой базе поставьте и сразу захватите <code>run-41</code> в секунду 0. Пока исполнитель занят, поставьте четыре оставшихся запуска в моменты <code>at</code>. Примите результат первого в секунду 1000 и остановитесь. Повтор подготовки сохраняет текущие данные.</p>
+
+<pre><code>python3 -B setup_ci.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;list&quot;}&#x27; | python3 -B m01.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;events&quot;}&#x27; | python3 -B m01.py</code></pre>
+
+<p>Рабочий снимок хранит уже завершённый <code>run-41</code> и четыре ожидающих задания. <code>run-42</code> оставьте в <code>queued</code>. Если случайно захватили его, остановите запись и сохраните всю папку <code>var</code> отдельно. В новой пустой папке <code>var</code> повторите диагностику и подготовку. Верните из копии журнал знаний и проверьте состояние.</p>
+
+<p>Второй режим <code>setup_ci.py replay FLOW DIR</code> нужен для сравнения двух расписаний в М07 и М22. Диспетчер из введения уже передаёт ему аргументы. По исходному потоку создайте отдельный каталог опыта со своим <code>flow.json</code> и файлом <code>ci.db</code>. Все задания в нём сначала ожидают. Записывайте лишь <code>put</code>. Время их появления хранится в потоке, выдавать их до наступления этого времени в опыте нельзя. Подробный порядок проверок приведён в начале руководства.</p>
+
+<pre><code>python3 -B dev.py replay measure/flow.json var/runs/first
+python3 -B dev.py replay measure/flow.json var/runs/first</code></pre>
+
+<p>При первом выполнении получится пять ожидающих запусков. При повторе должна появиться ошибка о занятом каталоге. Укажите другое имя для нового опыта. Снова прочитайте рабочую очередь через <code>m01.py</code>. Убедитесь, что в ней по-прежнему один готовый результат.</p>
+
+<p>Отдельно рассмотрите очередь ревью. В первом опыте передайте на проверку две правки на секундах 0 и 10, во втором на секундах 0 и 5. Один проверяющий тратит на каждую 20 секунд, начинает в момент 0 и не прерывается. Запишите время подготовки, ожидания проверки и получения второго вердикта в обоих опытах. Выясните, где изменился срок и какой интервал остался прежним.</p>
+
+<p>В журнале CI сопоставьте <code>put</code>, <code>claim</code> и <code>review</code> по запуску. Для завершённой работы вычтите время поступления из времени захвата, затем время захвата из времени вердикта. Для остальных на секунде 1000 известна нижняя граница ожидания. Например, <code>run-42</code> ждёт уже 990 секунд. Для каждой пары <code>branch</code> и <code>change</code> найдите актуальную по времени поступления ревизию. У скольких правок есть хотя бы один вердикт по ней?</p>
+
+<p>Реализуйте у <code>m01.py</code> операцию <code>measure</code>. По журналу найдите <code>clock</code>, время последнего события. Верните <code>periods</code>, словарь по идентификаторам запуска. В каждом значении два поля. В <code>wait</code> запишите ожидание до захвата либо до <code>clock</code> для ещё ожидающих. В <code>work</code> запишите длительность от захвата до вердикта или <code>null</code>, если вердикта нет.</p>
+
+<pre><code>printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;measure&quot;}&#x27; | python3 -B m01.py</code></pre>
+
+<p>Сверьте <code>run-41</code> с завершённой работой, <code>run-42</code> с нижней границей ожидания. Сохраните оба наблюдения отдельно от входных событий.</p>
+
+<p>Запишите в <code>var/knowledge.jsonl</code> наблюдение <code>M01</code> по <code>measure/flow.json</code>. Формат и способ расчёта версии есть в руководстве. Укажите, почему по количеству запусков нельзя судить о числе проверенных правок.</p>
+
+<pre><code>python3 -B queue_test.py
+git add app/queue.py m01.py setup_ci.py queue_test.py measure/flow.json
+git commit -m &quot;Очередь сборок и журнал переходов&quot;
+python3 -B ../lab/check.py M01</code></pre>
+
+<p>Дополнительно вызовите исключение перед записью события в тестовой базе. После отката транзакции статус должен совпадать с журналом. В М02 сохраните этот код и тот же поток. Они дадут независимый способ проверить ответ модели.</p>
+
+<h2>Порядок событий</h2>
+
+<p>Если два события пришли одновременно, сохраните их порядок из исходного потока. При записи присвойте им последовательные номера и используйте их в ORDER BY. Запрос без ORDER BY порядка не гарантирует.</p><p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M01</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Как читать журнал?</h2>
+
+<p>Проверяющий завершает ревью второй правки на секунде 40 в обоих опытах. Более ранняя готовность второй правки увеличила её ожидание с 10 до 15 секунд. В рабочей базе после подготовки у вас пять запусков, семь принятых действий и один вердикт. Даже если два клиента выбрали одну работу через <code>pick</code>, только один получит право на старт после записи <code>claim</code>. Два события захвата при одной строке <code>running</code> говорят о проблеме в записи переходов. Четыре ожидающих запуска тоже нельзя считать четырьмя правками. Сравните их ветки и ревизии, чтобы объяснить разницу.</p></div></details></main></html>

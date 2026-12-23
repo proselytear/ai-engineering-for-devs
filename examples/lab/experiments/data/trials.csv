@@ -1,0 +1,9 @@
+team,person,set,mode,minutes,confirmed,wrong_causes,false_alarms
+1,p1,A,assistant,6,1,1,0
+1,p1,B,solo,8,1,0,1
+1,p2,A,assistant,15,0,2,1
+1,p2,B,solo,10,1,1,0
+2,p3,A,solo,11,1,0,0
+2,p3,B,assistant,7,1,0,1
+2,p4,A,solo,15,0,1,0
+2,p4,B,assistant,5,1,0,0

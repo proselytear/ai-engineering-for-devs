@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1160" viewBox="0 0 720 1160" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">От вопроса до выпуска</title><desc id="d">Агент получает задачу, контекст и предложение модели. Чтение даёт ответ из очереди. Для правки нужны разрешение, проверки и решение инженера о выпуске.</desc>
+<rect x="0" y="0" width="720" height="1160" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">РАБОТА С АГЕНТОМ</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">ВВЕДЕНИЕ</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">От вопроса до выпуска</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="170" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="216" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Инженер в редакторе</text>
+<text x="360.0" y="254" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Задаёт вопрос или ставит задачу</text>
+<path d="M192 303 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 303 V323 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 303 V323 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 278 V303" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="303" r="5" fill="#006c55"/>
+<rect x="32" y="328" width="320" height="108" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="374" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Память проекта</text>
+<text x="192.0" y="412" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">История решений</text>
+<rect x="368" y="328" width="320" height="108" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528.0" y="374" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Модель</text>
+<text x="528.0" y="412" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">План действий</text>
+<path d="M192 462 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 436 V462" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 436 V462" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 462 V483 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="462" r="5" fill="#006c55"/>
+<rect x="32" y="488" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="534" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Агент запрашивает инструмент</text>
+<text x="360.0" y="572" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Harness проверяет права и параметры</text>
+<path d="M192 621 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 621 V641 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 621 V641 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 596 V621" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="621" r="5" fill="#006c55"/>
+<rect x="32" y="646" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="692" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Чтение</text>
+<text x="192.0" y="730" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Кто взял</text>
+<text x="192.0" y="766" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">сборку?</text>
+<rect x="368" y="646" width="320" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528.0" y="692" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Запись</text>
+<text x="528.0" y="730" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Можно изменить</text>
+<text x="528.0" y="766" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">обработчик?</text>
+<path d="M192 790 V827 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 790 V827 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="832" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="878" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Журнал очереди</text>
+<text x="192.0" y="916" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Даёт ответ</text>
+<text x="192.0" y="952" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">по номеру запуска</text>
+<rect x="368" y="832" width="320" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528.0" y="878" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Рабочая копия</text>
+<text x="528.0" y="916" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Сохраняет правку</text>
+<text x="528.0" y="952" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">после разрешения</text>
+<path d="M528 976 V1013 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="1018" width="656" height="108" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="360.0" y="1064" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Инженер решает, выпускать ли правку</text>
+<text x="360.0" y="1102" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Сверяет тесты сборки и проверку агента</text>
+</svg>

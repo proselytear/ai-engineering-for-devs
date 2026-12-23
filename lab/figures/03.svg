@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1112" viewBox="0 0 720 1112" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">Когда нужно уточнение?</title><desc id="d">По ревизии r3 агент находит один запуск и читает его состояние. Для r2 найдены run-42 и run-43. Агент просит уточнить номер, как и при пустом списке.</desc>
+<rect x="0" y="0" width="720" height="1112" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">АГЕНТ И ОЧЕРЕДЬ</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">М03</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">Когда нужно уточнение?</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="170" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="216" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Известна только ревизия</text>
+<text x="360.0" y="254" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Агент запрашивает список запусков через list</text>
+<path d="M192 306 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 306 V329 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 306 V329 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 278 V306" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="306" r="5" fill="#006c55"/>
+<rect x="32" y="334" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="380" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Ревизия r3</text>
+<text x="192.0" y="418" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Один запуск</text>
+<text x="192.0" y="454" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">run-44</text>
+<rect x="368" y="334" width="320" height="144" rx="18" fill="#fff1df" stroke="none" stroke-width="2"/>
+<text x="528.0" y="380" text-anchor="middle" font-size="31" font-weight="700" fill="#934017">Ревизия r2</text>
+<text x="528.0" y="418" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Два запуска</text>
+<text x="528.0" y="454" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">run-42 и run-43</text>
+<path d="M192 478 V517 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 478 V517 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="522" width="320" height="144" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="192.0" y="568" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">read</text>
+<text x="192.0" y="606" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Агент читает</text>
+<text x="192.0" y="642" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">состояние run-44</text>
+<rect x="368" y="522" width="320" height="144" rx="18" fill="#fff1df" stroke="none" stroke-width="2"/>
+<text x="528.0" y="568" text-anchor="middle" font-size="31" font-weight="700" fill="#934017">clarify</text>
+<text x="528.0" y="606" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Какой запуск</text>
+<text x="528.0" y="642" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">вас интересует?</text>
+<path d="M192 666 V705 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="710" width="320" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="192.0" y="756" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">finish</text>
+<text x="192.0" y="794" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Ответ из очереди</text>
+<text x="192.0" y="830" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">queued</text>
+<text x="528" y="757" text-anchor="middle" font-size="26" font-weight="700" fill="#934017">Если список пуст,</text>
+<text x="528" y="795" text-anchor="middle" font-size="26" font-weight="400" fill="#274e6b">агент тоже просит</text>
+<text x="528" y="831" text-anchor="middle" font-size="26" font-weight="400" fill="#274e6b">уточнить номер.</text>
+<text x="32" y="916" text-anchor="start" font-size="28" font-weight="700" fill="#006c55">Если номер известен сразу</text>
+<rect x="32" y="942" width="656" height="144" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="988" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Для run-42 достаточно одного read</text>
+<text x="360.0" y="1026" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Перед вызовом программа проверяет</text>
+<text x="360.0" y="1062" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">действие, номер и лимит обращений.</text>
+</svg>

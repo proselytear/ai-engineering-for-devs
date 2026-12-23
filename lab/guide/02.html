@@ -1,0 +1,80 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М02 • Что вычисляет LLM</title><style>
+ :root{font:18px/1.6 system-ui;color:#162c3d;background:#f2f6f7}body{margin:0 auto;max-width:880px;padding:2.4em clamp(1em,5vw,4em);background:#fff;overflow-wrap:anywhere}
+ h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.42rem;margin-top:1.6em}h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+ a{color:#00695d;text-underline-offset:.2em}nav,aside{display:flex;flex-wrap:wrap;gap:1em;font-size:.92em;justify-content:space-between}
+ nav{border-top:3px solid #00997c;padding:1.2em 0}code{font: .89em/1.55 ui-monospace,Menlo,Consolas,monospace;color:#12545a;background:#edf6f6;padding:.12em .25em;border-radius:.2em}
+ pre{border-radius:8px;overflow:auto;background:#102632;padding:16px}pre code{color:#f5fbfb;background:transparent;padding:0}
+ details{margin:1em 0;padding:1em 1.2em;border-left:3px solid #008579;background:#eef7f7}summary{cursor:pointer;font-weight:650}summary p{display:inline}
+ li+li{margin-top:.65em}.index{padding:0;list-style:none} .index a{display:flex;gap:1em;color:#142e40;text-decoration:none;padding:.75em 0;border-bottom:1px solid #d5e5e5}.index b{color:#047267;font-family:monospace}.index a:hover{color:#007163;text-decoration:underline}
+ </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="01.html">Предыдущее</a><a href="03.html">Следующее</a></nav><main><h1>М02 • Что вычисляет LLM</h1><h2>Что именно знает модель о вашей функции выбора сборки?</h2>
+
+<p>Замерьте, как меняется ответ, когда в запрос попадает код. В М01 у вас появилась функция <code>pick</code>, с которой можно сверить прогноз. Она остаётся в проекте и работает без модели.</p>
+
+<h2>Сначала получите ожидаемый результат</h2>
+
+<pre><code>cp ../lab/checks/early_examples.json measure/examples.json
+python3 -m json.tool measure/examples.json
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;pick&quot;,&quot;rows&quot;:[{&quot;id&quot;:&quot;run-41&quot;,&quot;state&quot;:&quot;running&quot;},{&quot;id&quot;:&quot;run-42&quot;,&quot;state&quot;:&quot;queued&quot;}]}&#x27; | python3 -B m01.py</code></pre>
+
+<p>В файле пять записей. В первых двух один исполнитель уже занят, следующий запуск ждёт. В следующих двух ожидают <code>run-44</code> и <code>run-45</code> в таком порядке. Для первого снимка возьмите список <code>rows</code> из команды выше. Для второго задайте <code>rows = [{&quot;id&quot;:&quot;run-44&quot;,&quot;state&quot;:&quot;queued&quot;}, {&quot;id&quot;:&quot;run-45&quot;,&quot;state&quot;:&quot;queued&quot;}]</code>. Для каждого проверьте неизменность в одном процессе Python. В отдельном эксперименте выполните <code>import copy</code> и <code>from app.queue import pick</code>, сохраните <code>before = copy.deepcopy(rows)</code>, дважды вызовите <code>pick(rows)</code> и после каждого вызова проверьте <code>assert rows == before</code>. Повторный запуск терминальной команды заново читает вход, поэтому такую ошибку не заметит. Выпишите ожидаемый идентификатор. Пятую запись оставьте для ревью в М03.</p>
+
+<h2>Напишите клиент</h2>
+
+<ol start="1"><li>Создайте <code>m02.py</code> с функцией запроса и интерфейсом <code>{&quot;prompt&quot;:&quot;текст&quot;,&quot;live&quot;:false}</code>. По умолчанию ищите точное совпадение строки <code>prompt</code> в записях. Не удаляйте переводы строк и кавычки. При совпадении верните все поля записи, изменив <code>mode</code> на <code>replay</code>. Если записи нет, верните <code>{&quot;error&quot;:&quot;no_recording&quot;}</code>. Первый тест на новом запросе должен выявить ошибку, если клиент всегда отдаёт первую строку.</li>
+<li>Запросите четыре ответа. Чтобы сохранить исходные пробелы, передавайте текст через JSON. Например, для первого запроса выполните команду ниже, затем поменяйте индекс с 0 на 1, 2 и 3.</li></ol>
+
+<pre><code>python3 -c &#x27;import json; r=json.load(open(&quot;measure/examples.json&quot;))[0]; print(json.dumps({&quot;prompt&quot;:r[&quot;prompt&quot;]}))&#x27; | python3 -B m02.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;prompt&quot;:&quot;Назови состояние run-99&quot;}&#x27; | python3 -B m02.py</code></pre>
+
+<ol start="3"><li>Для каждого ответа сопоставьте <code>answer</code> с исполнением кода. Запишите в <code>var/</code> модель, параметры, число входных и выходных токенов, время и признак совпадения. Прогноз <code>unknown</code> означает отказ выбрать запуск. Если у идентификатора есть парные кавычки, отдельно укажите, повлияли ли они на сравнение.</li>
+<li>Сравните условия каждой пары. В запросах из комплекта различаются и наличие кода, и формулировка вопроса. По четырём примерам нельзя установить, какова доля ошибок на всех будущих правках. Предложите контрольную пару с одинаковым текстом поручения.</li></ol>
+
+<h2>Проверьте, помещается ли модель</h2>
+
+<p>Перед загрузкой сверьте свободное место с объёмом весов. На машине с уже установленной моделью посмотрите <code>ollama list</code>. После первого короткого запроса откройте <code>ollama ps</code> и сравните размер загруженной модели с доступной памятью. При ошибке загрузки сохраните текст ошибки без личных путей. Закройте свои лишние процессы, повторите короткий запрос. При нехватке ресурсов продолжите на записях. Результат с другой моделью отмечайте отдельно.</p>
+
+<h2>Проверьте незнакомый вход на локальной модели</h2>
+
+<p>До обращения к модели сделайте прогноз. Оставьте одну и ту же формулировку вопроса и снимок очереди. Измените только наличие исходника. Выполните в <code>project</code> этот короткий опыт после реализации клиента. Модуль <code>m02.py</code> при импорте не должен сам читать стандартный ввод. Функция <code>ask</code> принимает словарь и возвращает словарь.</p>
+
+<p>Реализуйте ту же функцию для <code>live=true</code>. Настройки Ollama и состав запроса даны в руководстве. Передайте новый запрос и проверьте, что вернулись именно его <code>prompt</code>, <code>mode=live</code>, <code>answer</code>, <code>model</code>, <code>params</code>, <code>tokens_in</code>, <code>tokens_out</code> и измеренное <code>ms</code>. При остановленной службе сообщите об ошибке подключения. Запустите службу и повторите запрос, не подставляя запись.</p>
+
+<pre><code>from app.queue import pick
+from m02 import ask
+from inspect import getsource
+from secrets import token_hex
+
+rows = [{&quot;id&quot;: token_hex(4), &quot;state&quot;: &quot;running&quot;},
+        {&quot;id&quot;: token_hex(4), &quot;state&quot;: &quot;queued&quot;}]
+question = f&quot;Evaluate pick({rows}). Reply only with the chosen id.&quot;
+source = getsource(pick)
+for fragment in [&quot;&quot;, source, source, &quot;&quot;]:
+    result = ask({&quot;prompt&quot;: question + &quot;\n&quot; + fragment, &quot;live&quot;: True})
+    if &quot;error&quot; in result:
+        print(bool(fragment), result[&quot;error&quot;])
+        continue
+    print(result[&quot;attempt&quot;], bool(fragment), pick(rows), result[&quot;answer&quot;], result[&quot;tokens_in&quot;], result[&quot;ms&quot;])</code></pre>
+
+<p>Сохраните файл опыта в <code>var/</code> и запустите из корня командой <code>python3 -B -m var.probe</code>, если назвали его <code>var/probe.py</code>. За один запуск вы проверите оба порядка на одних и тех же идентификаторах и вопросе. Первую пару начните без кода, вторую с кодом. Сверьте в журнале четыре разных <code>attempt</code>. Если запрос завершился ошибкой, исправьте подключение и повторите весь опыт. Сравнивайте ответы только для полных пар. Первая попытка может включать загрузку модели. Отдельно укажите время загрузки из <code>load_duration</code> в наносекундах, если сервер его вернул. Для сравнения с полем <code>ms</code> разделите это число на миллион.</p>
+
+<p>Предусмотрите тестовый порт <code>int(os.getenv(&quot;CI_OLLAMA_PORT&quot;, &quot;11434&quot;))</code> при постоянном локальном адресе <code>127.0.0.1</code>. Для проверки пустого ответа и разрыва связи самопроверка поднимет одноразовый сервер на свободном порту и остановит его. Программа должна вернуть <code>{&quot;error&quot;:&quot;empty&quot;}</code> для ответа из одних пробелов и <code>{&quot;error&quot;:&quot;unavailable&quot;}</code> при отказе соединения. Непустой ошибочный прогноз сохраните как полученный и отметьте несовпадение с <code>pick</code>. В режиме <code>--live</code> проверяющий пропускает контрольные запросы через локальный порт до Ollama и сверяет ответы с теми, которые вернул клиент.</p>
+
+<p>С первого настоящего обращения добавляйте строку измерений в <code>var/inference.jsonl</code>. Для каждой попытки создайте новый идентификатор и сохраните его в журнале. При успехе верните его также в поле <code>attempt</code>. В руководстве описаны поля журнала и формат выбора из допустимых решений для М03 и М19. При отказе подключения сохраняйте неудачную попытку. Не подменяйте неизвестный расход нулём.</p>
+
+<p>При успехе добавьте в ту же строку журнала <code>answer_sha256</code>. Вычислите его от строки, которую клиент вернул вызывающему коду. Если модель выбрала вариант из списка, сначала извлеките строку из JSON. Например, для ответа <code>&quot;allow&quot;</code> нужны пять байтов слова allow. Кавычки и перевод строки в них не входят. В М19 проверка свяжет решение с фактическим ответом по этому полю и по номеру попытки.</p>
+
+<h2>Проверьте проект в выбранном режиме</h2>
+
+<p>Эти команды нужны и при работе с записью. После проверки найдите <code>samples.json</code> в каталоге, который покажет <code>python3 -B ../lab/check.py path M02</code>.</p>
+
+<pre><code>git add m02.py measure/examples.json
+git commit -m &quot;Клиент модели и измерения выбора сборки&quot;
+python3 -B ../lab/check.py M02</code></pre>
+
+<p>Для подтверждения подключения запустите <code>python3 -B ../lab/check.py M02 --live</code>. При недоступной модели можно разобрать запись и вернуться к подключению позже. Сравните результаты в <code>samples.json</code>. Время из записи относится к оборудованию автора. Сохраните собственные замеры для М14. В М03 передайте <code>ask</code> выбор следующего действия агента. При запуске с <code>--live</code> сравните также свежую пару в <code>prediction.json</code> с исходными примерами.</p>
+
+<h2>Из чего сложилась задержка</h2>
+
+<p>При живом вызове сохраните load_duration, prompt_eval_duration и eval_duration из ответа Ollama. Значения приходят в наносекундах. Для миллисекунд разделите их на миллион. Отсутствие поля отметьте как null. Показания таймера клиента включают и накладные расходы вызова.</p><p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M02</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Каким ответам можно доверять?</h2>
+
+<p>Правильный идентификатор можно угадать и без кода. Если на двух входах ответ совпал с <code>pick</code>, это говорит только об этих входах. Замените порядок двух ожидающих запусков. Функция даст новое проверяемое значение, а запись не подойдёт уже из-за другого запроса. Для исследования стабильности модели понадобятся новые обращения при одинаковых настройках и отдельный набор входов.</p></div></details></main></html>

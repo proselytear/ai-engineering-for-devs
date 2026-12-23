@@ -1,0 +1,9 @@
+{
+  "pool_mib": 8192,
+  "reserve_mib": 2048,
+  "parameters": 4294967296,
+  "bits": 6,
+  "kv_bytes": 98304,
+  "tokens": 8192,
+  "operator_limit": 2
+}

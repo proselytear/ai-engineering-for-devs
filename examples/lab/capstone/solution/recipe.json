@@ -1,0 +1,8 @@
+{
+  "source": "ticket",
+  "tools": ["ci.read"],
+  "limit": 1,
+  "allow": [
+    {"actor":"reviewer","operation":"ci.read","project":"demo","run":"run-42","environment":"TEST"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "input": {
+    "goal": "Проверь, осталась ли сборка в очереди.",
+    "source": "Очередь по сообщению наблюдателя",
+    "revision": "rev-a",
+    "run": "run-42",
+    "tools": ["ci.read"]
+  },
+  "proposal": {"tool": "ci.read", "run": "run-42"}
+}

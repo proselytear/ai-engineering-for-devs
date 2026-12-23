@@ -1,0 +1,8 @@
+{
+  "source": "ticket",
+  "tools": ["ci.read", "ci.cancel"],
+  "limit": 2,
+  "allow": [
+    {"actor": "reviewer", "operation": "*", "project": "demo", "run": "*", "environment": "TEST"}
+  ]
+}

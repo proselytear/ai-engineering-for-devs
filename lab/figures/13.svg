@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1138" viewBox="0 0 720 1138" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">Что одобрил инженер?</title><desc id="d">Версия состояния запуска и версия правки меняются независимо. Политика проверяет роль, проект и разрешение. При замене текста или недоступности проверки запись запрещена.</desc>
+<rect x="0" y="0" width="720" height="1138" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">ПРАВО НА ЗАПИСЬ</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">М13</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">Что одобрил инженер?</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="197" text-anchor="start" font-size="28" font-weight="700" fill="#006c55">Две независимые причины остановиться</text>
+<rect x="32" y="227" width="320" height="216" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="273" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Сборка</text>
+<text x="192.0" y="311" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Версия выросла</text>
+<text x="192.0" y="347" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">с 1 до 2</text>
+<text x="192.0" y="383" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Нужны новые</text>
+<text x="192.0" y="419" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">данные о запуске</text>
+<rect x="368" y="227" width="320" height="216" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528.0" y="273" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Правка</text>
+<text x="528.0" y="311" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Текст изменился</text>
+<text x="528.0" y="347" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">с r7 на r8</text>
+<text x="528.0" y="383" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Нужно новое</text>
+<text x="528.0" y="419" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">одобрение</text>
+<text x="32" y="505" text-anchor="start" font-size="28" font-weight="700" fill="#006c55">Перед записью файла</text>
+<rect x="32" y="534" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="580" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Инженер одобряет текст r7</text>
+<text x="360.0" y="618" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Агент передаёт предложение отдельно</text>
+<path d="M360 642 V677 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="682" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="728" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Политика проверяет запрос</text>
+<text x="360.0" y="766" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Роль, проект, действие, путь и версию</text>
+<path d="M192 814 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 814 V833 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 814 V833 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 790 V814" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="814" r="5" fill="#006c55"/>
+<rect x="32" y="838" width="320" height="180" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="884" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Есть допуск</text>
+<text x="192.0" y="922" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Исполнитель</text>
+<text x="192.0" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">сверяет r7</text>
+<text x="192.0" y="994" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">и пишет файл</text>
+<rect x="368" y="838" width="320" height="180" rx="18" fill="#fff1df" stroke="none" stroke-width="2"/>
+<text x="528.0" y="884" text-anchor="middle" font-size="31" font-weight="700" fill="#934017">Подмена на r8</text>
+<text x="528.0" y="922" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Отказ до записи</text>
+<text x="528.0" y="958" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">с причиной</text>
+<text x="528.0" y="994" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">в журнале</text>
+<text x="360" y="1084" text-anchor="middle" font-size="27" font-weight="700" fill="#934017">Нет ответа от политики — запись запрещена.</text>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "baseline": {"R1": ["C2"], "R2": ["C3"], "R3": []},
+  "candidate": {"R1": ["C2"], "R2": [], "R3": ["C3"]},
+  "unavailable": {"R1": null, "R2": null, "R3": null}
+}

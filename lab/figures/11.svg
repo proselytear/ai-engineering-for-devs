@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1138" viewBox="0 0 720 1138" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">Что нужно координатору?</title><desc id="d">В М16 сходятся две ветви. М12, М13 и М15 отвечают за источник решения, разрешение на запись и исполнение. М14 определяет, сколько задач можно запустить одновременно.</desc>
+<rect x="0" y="0" width="720" height="1138" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">ПРОФИЛИ HARNESS</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">М11</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">Что нужно координатору?</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="170" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="216" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">М11   Профиль и инструкции</text>
+<text x="360.0" y="254" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Какие действия и лимиты доступны агенту?</text>
+<path d="M192 306 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 306 V329 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 306 V329 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 278 V306" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="306" r="5" fill="#006c55"/>
+<rect x="32" y="334" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="380" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">М12   Источник</text>
+<text x="192.0" y="418" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Проверяем версию</text>
+<text x="192.0" y="454" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">правила в памяти</text>
+<path d="M192 478 V513 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="518" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="564" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">М13   Политика</text>
+<text x="192.0" y="602" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Проверяем право</text>
+<text x="192.0" y="638" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">записать файл</text>
+<path d="M192 662 V697 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="702" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="748" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">М15   Запись</text>
+<text x="192.0" y="786" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Исполнитель</text>
+<text x="192.0" y="822" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">применяет правку</text>
+<rect x="368" y="334" width="320" height="512" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528" y="380" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">М14   Нагрузка</text>
+<text x="528" y="425" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Оцениваем запас</text>
+<text x="528" y="461" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">памяти</text>
+<path d="M528 485 V530 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="572" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Сверяем интервалы</text>
+<text x="528" y="608" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">двух запросов</text>
+<path d="M528 633 V678 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="726" text-anchor="middle" font-size="28" font-weight="700" fill="#006c55">Сколько слотов</text>
+<text x="528" y="764" text-anchor="middle" font-size="28" font-weight="700" fill="#006c55">доступно?</text>
+<text x="528" y="815" text-anchor="middle" font-size="30" font-weight="700" fill="#102e4c">0, 1 или 2</text>
+<path d="M192 874 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 846 V874" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 846 V874" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 874 V897 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="874" r="5" fill="#006c55"/>
+<rect x="32" y="902" width="656" height="144" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="948" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">М16   Координатор</text>
+<text x="360.0" y="986" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">При отказе политики файл не записываем.</text>
+<text x="360.0" y="1022" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">При нуле слотов работу не запускаем.</text>
+<text x="360" y="1101" text-anchor="middle" font-size="27" font-weight="700" fill="#006c55">Один слот позволяет работать по очереди.</text>
+</svg>

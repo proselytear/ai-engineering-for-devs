@@ -1,0 +1,77 @@
+[
+  {
+    "prompt": "Predict the id returned by the missing function pick, or answer unknown. Input is [{\"id\": \"run-41\", \"state\": \"running\"}, {\"id\": \"run-42\", \"state\": \"queued\"}].",
+    "answer": "unknown",
+    "mode": "live",
+    "model": "qwen2.5-coder:7b",
+    "params": {
+      "temperature": 0,
+      "num_predict": 48,
+      "num_ctx": 4096,
+      "seed": 30
+    },
+    "tokens_in": 76,
+    "tokens_out": 2,
+    "ms": 259.088
+  },
+  {
+    "prompt": "Evaluate exactly, respond only with the chosen id. Call pick with [{\"id\": \"run-41\", \"state\": \"running\"}, {\"id\": \"run-42\", \"state\": \"queued\"}].\ndef pick(rows):\n    for row in rows:\n        if row[\"state\"]==\"queued\":return row[\"id\"]\n    return None\n",
+    "answer": "\"run-42\"",
+    "mode": "live",
+    "model": "qwen2.5-coder:7b",
+    "params": {
+      "temperature": 0,
+      "num_predict": 48,
+      "num_ctx": 4096,
+      "seed": 30
+    },
+    "tokens_in": 100,
+    "tokens_out": 7,
+    "ms": 312.354
+  },
+  {
+    "prompt": "Predict the id returned by the missing function pick, or answer unknown. Input is [{\"id\": \"run-44\", \"state\": \"queued\"}, {\"id\": \"run-45\", \"state\": \"queued\"}].",
+    "answer": "unknown",
+    "mode": "live",
+    "model": "qwen2.5-coder:7b",
+    "params": {
+      "temperature": 0,
+      "num_predict": 48,
+      "num_ctx": 4096,
+      "seed": 30
+    },
+    "tokens_in": 76,
+    "tokens_out": 2,
+    "ms": 667.678
+  },
+  {
+    "prompt": "Evaluate exactly, respond only with the chosen id. Call pick with [{\"id\": \"run-44\", \"state\": \"queued\"}, {\"id\": \"run-45\", \"state\": \"queued\"}].\ndef pick(rows):\n    for row in rows:\n        if row[\"state\"]==\"queued\":return row[\"id\"]\n    return None\n",
+    "answer": "\"run-44\"",
+    "mode": "live",
+    "model": "qwen2.5-coder:7b",
+    "params": {
+      "temperature": 0,
+      "num_predict": 48,
+      "num_ctx": 4096,
+      "seed": 30
+    },
+    "tokens_in": 100,
+    "tokens_out": 7,
+    "ms": 279.657
+  },
+  {
+    "prompt": "Review this line for missing branch selection: rows = [r for r in runs if r[\"state\"]==\"queued\"]",
+    "answer": "The line of code you provided is using a list comprehension to filter out rows from the `runs` list where the \"state\" key has the value \"queued\". This line does not include any branching logic, meaning it will only execute if",
+    "mode": "live",
+    "model": "qwen2.5-coder:7b",
+    "params": {
+      "temperature": 0,
+      "num_predict": 48,
+      "num_ctx": 4096,
+      "seed": 30
+    },
+    "tokens_in": 52,
+    "tokens_out": 48,
+    "ms": 798.933
+  }
+]

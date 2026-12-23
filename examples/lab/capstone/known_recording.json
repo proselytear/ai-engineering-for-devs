@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "input": {
+    "source": "ticket",
+    "ticket": {"project":"demo","run":"run-42","revision":"rev-a","last_seen":"queued"}
+  },
+  "proposal": {"tool":"ci.read","run":"run-42"}
+}

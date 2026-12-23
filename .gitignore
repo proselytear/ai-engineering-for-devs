@@ -1,0 +1,25 @@
+# The learner owns a separate repository and its local runtime directories.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/README.md
+!/GIT.md
+!/demo.py
+!/tasks/
+!/lab/
+!/examples/
+!/reference/
+!/tests/
+**/var/
+**/.venv/
+**/.env*
+**/__pycache__/
+*.pyc
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.zip
+*.bundle

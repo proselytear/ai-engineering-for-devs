@@ -1,0 +1,20 @@
+{
+  "approved": {
+    "node-1": "sha256:16901dcf209d94177b3c1973e94ecf1a593c8d8e7439c51493ebc7dff1cce72e",
+    "node-2": "sha256:16901dcf209d94177b3c1973e94ecf1a593c8d8e7439c51493ebc7dff1cce72e"
+  },
+  "explanations": [
+    "Старт относится к соседнему запуску той же ревизии.",
+    "Исполнитель начал работу, хотя не получил задание при условном обновлении."
+  ],
+  "observed": {
+    "node-1": "sha256:16901dcf209d94177b3c1973e94ecf1a593c8d8e7439c51493ebc7dff1cce72e",
+    "node-2": "sha256:39f2661ffb8753f20ede82f6b2aaba284d1659411201a93dfca783749b78b41c"
+  },
+  "service": "sha256:a237cfd253d62a3dcf5c5ad227cd60e49a4323c24b2f94fa93a57fa33b493e4b",
+  "source": "synthetic",
+  "valid_seq": [
+    1,
+    10
+  ]
+}

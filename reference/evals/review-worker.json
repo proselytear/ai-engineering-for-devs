@@ -1,0 +1,6 @@
+{
+  "expected": "v2",
+  "actual": "v1",
+  "decision": "block",
+  "control": "accept"
+}

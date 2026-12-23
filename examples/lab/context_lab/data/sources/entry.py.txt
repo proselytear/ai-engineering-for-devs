@@ -1,0 +1,4 @@
+from rule import can_cancel
+
+def preview(user, run):
+    return can_cancel(user, run.state)

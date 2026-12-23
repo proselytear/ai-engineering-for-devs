@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1120" viewBox="0 0 720 1120" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">Что изменилось в очереди?</title><desc id="d">Два вызова читают run-42. После захвата версия состояния растёт с 1 до 2, ревизия кода r2 остаётся прежней. Номер вызова связывает запрос с журналом HTTP.</desc>
+<rect x="0" y="0" width="720" height="1120" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">ИНСТРУМЕНТЫ</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">М06</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">Что изменилось в очереди?</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="170" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="216" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Клиент MCP находит ci.get_build</text>
+<text x="360.0" y="254" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Для каждого вызова создаёт новый call</text>
+<path d="M360 278 V313 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="318" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="364" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Сервер MCP проверяет параметры</text>
+<text x="360.0" y="402" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Передаёт call в заголовке X-Call</text>
+<path d="M360 426 V461 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="466" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="512" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Сервис CI читает очередь</text>
+<text x="360.0" y="550" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Записывает номер вызова и код HTTP</text>
+<text x="32" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#006c55">Ответы до и после захвата</text>
+<rect x="32" y="664" width="656" height="348" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="178" y="702" text-anchor="middle" font-size="24" font-weight="700" fill="#274e6b">Поле</text>
+<text x="405" y="702" text-anchor="middle" font-size="24" font-weight="700" fill="#274e6b">До</text>
+<text x="588" y="702" text-anchor="middle" font-size="24" font-weight="700" fill="#274e6b">После</text>
+<path d="M50 722 H670" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178" y="760" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">call</text>
+<text x="405" y="760" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">c1</text>
+<text x="588" y="760" text-anchor="middle" font-size="27" font-weight="700" fill="#006c55">c2</text>
+<path d="M50 780 H670" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178" y="818" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">id</text>
+<text x="405" y="818" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">run-42</text>
+<text x="588" y="818" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">run-42</text>
+<path d="M50 838 H670" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178" y="876" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">revision</text>
+<text x="405" y="876" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">r2</text>
+<text x="588" y="876" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">r2</text>
+<path d="M50 896 H670" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178" y="934" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">state</text>
+<text x="405" y="934" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">queued</text>
+<text x="588" y="934" text-anchor="middle" font-size="27" font-weight="700" fill="#006c55">running</text>
+<path d="M50 954 H670" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178" y="992" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">state_version</text>
+<text x="405" y="992" text-anchor="middle" font-size="27" font-weight="400" fill="#102e4c">1</text>
+<text x="588" y="992" text-anchor="middle" font-size="27" font-weight="700" fill="#006c55">2</text>
+<text x="360" y="1070" text-anchor="middle" font-size="28" font-weight="700" fill="#006c55">Версия состояния выросла. Код тот же.</text>
+</svg>

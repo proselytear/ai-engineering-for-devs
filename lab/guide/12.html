@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М12 • Контекст, долговременная память и Hindsight</title><style>
+ :root{font:18px/1.6 system-ui;color:#162c3d;background:#f2f6f7}body{margin:0 auto;max-width:880px;padding:2.4em clamp(1em,5vw,4em);background:#fff;overflow-wrap:anywhere}
+ h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.42rem;margin-top:1.6em}h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+ a{color:#00695d;text-underline-offset:.2em}nav,aside{display:flex;flex-wrap:wrap;gap:1em;font-size:.92em;justify-content:space-between}
+ nav{border-top:3px solid #00997c;padding:1.2em 0}code{font: .89em/1.55 ui-monospace,Menlo,Consolas,monospace;color:#12545a;background:#edf6f6;padding:.12em .25em;border-radius:.2em}
+ pre{border-radius:8px;overflow:auto;background:#102632;padding:16px}pre code{color:#f5fbfb;background:transparent;padding:0}
+ details{margin:1em 0;padding:1em 1.2em;border-left:3px solid #008579;background:#eef7f7}summary{cursor:pointer;font-weight:650}summary p{display:inline}
+ li+li{margin-top:.65em}.index{padding:0;list-style:none} .index a{display:flex;gap:1em;color:#142e40;text-decoration:none;padding:.75em 0;border-bottom:1px solid #d5e5e5}.index b{color:#047267;font-family:monospace}.index a:hover{color:#007163;text-decoration:underline}
+ </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="11.html">Предыдущее</a><a href="13.html">Следующее</a></nav><main><h1>М12 • Контекст, долговременная память и Hindsight</h1><h2>Можно ли доверять вчерашнему состоянию сборки?</h2>
+
+<p>После перезапуска агенту нужны два вида сведений. Из ADR важно восстановить, почему команда выбрала условный захват. Состояние очереди придётся запросить заново. Соберите память, в которой видно происхождение каждого решения и можно обнаружить конфликт с текущим состоянием CI.</p>
+
+<h2>Соберите единый журнал</h2>
+
+<ol start="1"><li>Найдите в var/knowledge.jsonl записи M01, M03, M07, M08, M09 и M11. Для каждой сверьте факт, источник, версию и дату своего наблюдения. Если потерялась ссылка, восстановите её по Git. Оставьте короткий технический вывод. Уберите токены, заголовки авторизации, адреса пользователей и исходные логи.</li>
+<li>В m12.py реализуйте импорт и чтение по интерфейсу в README комплекта. В var/memory.db заведите историю с уникальной парой id и version. Отдельно храните указатель на действующую версию. Повтор одного события должен давать прежний результат. Другое содержимое под той же парой требует разбирательства.</li>
+<li>Используйте один банк на историю проекта. Ключ банка берите из hindsight_io.config(). Проверьте принадлежность проекту до чтения. Для режима live отправляйте очищенные данные через Retain, затем сверяйте документ и результат Recall по источнику и версии. После остановки поднимите тот же банк на сохранённом томе. Инструкции для Docker и API есть в комплекте.</li>
+<li>Реализуйте reconcile. Восстановите прежнее наблюдение и заново вызовите ci.get_build из М06. Покажите обе версии и решение. Если CI молчит, попросите инженера проверить запуск. Старая запись не даёт разрешения менять очередь.</li></ol>
+
+<h2>Испытание из корня project</h2>
+
+<p>Проверьте через М06, что ваша учебная очередь содержит run-42 в состоянии queued. Если запуск изменён, восстановите тестовые данные М01 на учебной копии. Оставьте состояние CI неизменным. В качестве прошлого наблюдения v1 сохраните running.</p>
+
+<pre><code>cp ../lab/sdk/hindsight_io.py .
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;import&quot;}&#x27; | python3 -B m12.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;recall&quot;,&quot;id&quot;:&quot;M09&quot;}&#x27; | python3 -B m12.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;remember&quot;,&quot;id&quot;:&quot;seen-42&quot;,&quot;source&quot;:&quot;ci.get_build/run-42&quot;,&quot;version&quot;:&quot;v1&quot;,&quot;fact&quot;:&quot;running&quot;}&#x27; | python3 -B m12.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;reconcile&quot;,&quot;id&quot;:&quot;seen-42&quot;,&quot;build&quot;:&quot;run-42&quot;}&#x27; | python3 -B m12.py</code></pre>
+
+<p>Повторите импорт. Изменилось ли число версий? Сохраните под seen-42 версию v2 с фактическим состоянием queued. Повторите reconcile. Для v1 ожидается review, для v2 confirmed.</p>
+
+<p>Проверьте отказ связи после сохранения v2. В собственном тесте reconcile передайте в вызов М06 дополнительный параметр offline_ci=true. В ответе должны быть before со значением queued, state со значением null и decision со значением investigate. Попросите инженера проверить запуск. Сравните очередь и версии памяти до и после опыта, они должны совпасть. Уберите параметр и убедитесь, что решение снова confirmed.</p>
+
+<p>Запросите M09 с project равным other. Остановите процесс и повторите чтение. Если вернулся ответ предыдущего проекта, остановитесь и проверьте выбор банка.</p>
+
+<h2>Как обнаружить устаревшее решение</h2>
+
+<p>В изолированной копии подготовьте собственную БД и <code>var/instance</code>. Импортируйте шесть решений. Наблюдение <code>seen-42</code> в этот журнал не входит. Убедитесь через М06, что <code>run-42</code> находится в <code>queued</code>. Сохраните в памяти копии наблюдение <code>seen-42</code> версии <code>v2</code> с фактом <code>queued</code> и источником <code>ci.get_build/run-42</code>. Для этого повторите команду <code>remember</code> выше с изменёнными <code>version</code> и <code>fact</code>.</p>
+
+<p>Выполните <code>reconcile</code> и проверьте <code>confirmed</code>. Переведите <code>run-42</code> в <code>running</code> через <code>claim</code> из М01. Повторите <code>reconcile</code> с теми же аргументами. Ожидается <code>review</code>. Убедитесь, что в основной очереди <code>project</code> запуск по-прежнему ожидает исполнителя.</p>
+
+<p>В той же копии измените одну строку architecture/ADR.md и снова запросите M09. Сопоставьте SHA-256 исходных байтов с версией сохранённой записи. Ожидается stale без факта. Верните файл из проверенного коммита этой копии и повторите чтение. Отдельно прочтите M08. Укажите, какой документ задаёт правило повторного запроса и какой устанавливает границу захвата. Передайте действующие версии обеих записей в М13.</p>
+
+<h2>Перезапуск и проверка источника</h2>
+
+<p>Сохраните код и адаптер в Git. Включите локальный Hindsight по инструкции в README. Запустите каждую команду отдельным процессом. Выберите решение М09 о том, какое событие разрешает исполнителю начать работу.</p>
+
+<pre><code>printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;import&quot;,&quot;live&quot;:true}&#x27; | python3 -B m12.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;stop&quot;,&quot;live&quot;:true}&#x27; | python3 -B m12.py
+printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;recall&quot;,&quot;id&quot;:&quot;M09&quot;,&quot;live&quot;:true}&#x27; | python3 -B m12.py</code></pre>
+
+<p>Откройте источник возвращённой версии и проверьте вывод. Передайте выдержку вместе с вопросом об отмене в новую сессию Hermes. Затем запустите отдельный опыт Reflect по README. Он работает с синтетическим примером B561 в отдельном банке. Данные run-42 туда не попадают. Выясните, что изменилось в состоянии B561, когда и по чьей инициативе. Сверьте каждое утверждение с полем <code>source</code> в сохранённом файле <code>reflect.json</code>. Если времени или инициатора в ответе нет, отметьте, какую часть вопроса придётся задать заново. Полный текст сеанса в память не отправляйте.</p>
+
+<p>Сделайте пробную самопроверку. Для проверки реального банка добавьте <code>--live</code>. В М15 из активных версий потребуется восстановить пустой банк в другом окружении.</p>
+
+<pre><code>python3 -B ../lab/check.py M12</code></pre>
+
+<h2>Проверка объяснения</h2>
+
+<p>Повторите в новой сессии вопрос о правиле C3. Передайте помощнику только найденную выдержку с версией ADR и запросите обоснование. Сопоставьте ответ с оригиналом в Git. Используйте из М10 тот же переход от Hermes к Ollama. Если сервис недоступен, отдельно проверьте извлечение из своего журнала. После восстановления повторите Retain, остановку и Recall. В отчёте Reflect остаётся отдельной ручной проверкой.</p><p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M12</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Что изменилось после повторного чтения</h2>
+
+<p>В сохранённой записи виден running, а CI для run-42 возвращает queued. Возникло расхождение, поэтому результатом будет review. После сохранения новой версии получите confirmed. Версия v1 нужна, чтобы объяснить изменение решения. Удалять её ради совпадения с текущими данными не стоит.</p>
+
+<p>Сбой импорта можно исправить повторной загрузкой очищенных записей. Сначала проверьте, к какому проекту относится том, и сохраните исходный журнал. В М13 за допуск будет отвечать политика. В М15 и М16 вы снова сравните записи памяти с фактическим результатом, прежде чем повторять операцию.</p></div></details></main></html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1090" viewBox="0 0 720 1090" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">Один поток, две очереди</title><desc id="d">В рабочей очереди один из пяти запусков завершён. Повтор исходных событий в новой базе создаёт пять ожидающих запусков. Право на старт даёт зафиксированный захват.</desc>
+<rect x="0" y="0" width="720" height="1090" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">ОЧЕРЕДЬ СБОРОК</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">М01</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">Один поток, две очереди</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="170" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="216" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Исходные события</text>
+<text x="360.0" y="254" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">В flow.json хранятся пять запусков</text>
+<path d="M192 304 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 304 V325 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 304 V325 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 278 V304" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="304" r="5" fill="#006c55"/>
+<rect x="32" y="330" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="376" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Рабочая база</text>
+<text x="192.0" y="414" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Один завершён</text>
+<text x="192.0" y="450" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Четыре ждут</text>
+<rect x="368" y="330" width="320" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528.0" y="376" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Новая копия</text>
+<text x="528.0" y="414" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Все пять ждут</text>
+<text x="528.0" y="450" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">перед опытом</text>
+<text x="32" y="540" text-anchor="start" font-size="28" font-weight="700" fill="#006c55">Как два исполнителя делят задание</text>
+<rect x="32" y="572" width="656" height="108" rx="18" fill="#ffffff" stroke="#bccfd9" stroke-width="2"/>
+<text x="360.0" y="618" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Оба прочитали queued</text>
+<text x="360.0" y="656" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Каждый пытается захватить один запуск</text>
+<path d="M192 706 H528" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 706 V727 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 706 V727 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 680 V706" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="706" r="5" fill="#006c55"/>
+<rect x="32" y="732" width="320" height="144" rx="18" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="192.0" y="778" text-anchor="middle" font-size="31" font-weight="700" fill="#102e4c">Первый успел</text>
+<text x="192.0" y="816" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Изменил 1 строку</text>
+<text x="192.0" y="852" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">и сохранил захват</text>
+<rect x="368" y="732" width="320" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="528.0" y="778" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Второй опоздал</text>
+<text x="528.0" y="816" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Изменил 0 строк</text>
+<text x="528.0" y="852" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">и пропустил запуск</text>
+<path d="M192 876 V913 m-8 -8 l8 9 8 -9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="918" width="656" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="360.0" y="964" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Первый начинает работу</text>
+<text x="360.0" y="1002" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">После завершения в журнале появится</text>
+<text x="360.0" y="1038" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">вердикт по этому запуску</text>
+</svg>

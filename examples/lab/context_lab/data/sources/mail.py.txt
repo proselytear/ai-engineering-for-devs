@@ -1,0 +1,2 @@
+def notify_cancelled(event):
+    return {"recipient": event.owner, "event": event.id}

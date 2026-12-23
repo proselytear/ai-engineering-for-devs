@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1130" viewBox="0 0 720 1130" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif"><title id="t">Ответ на отмену потерялся</title><desc id="d">Очередь сохраняет отмену и квитанцию одной транзакцией. Повтор команды с тем же ключом после перезапуска возвращает прежнюю квитанцию. Уведомление одно.</desc>
+<rect x="0" y="0" width="720" height="1130" rx="0" fill="#f4f8fa" stroke="none" stroke-width="2"/>
+<path d="M40 43 H92" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="43" r="7" fill="#006c55"/>
+<circle cx="66" cy="43" r="7" fill="#006c55"/>
+<circle cx="92" cy="43" r="7" fill="#006c55"/>
+<text x="115" y="51" text-anchor="start" font-size="23" font-weight="700" fill="#006c55">ПОВТОР КОМАНДЫ</text>
+<text x="685" y="51" text-anchor="end" font-size="23" font-weight="700" fill="#274e6b">М09</text>
+<text x="32" y="113" text-anchor="start" font-size="42" font-weight="700" fill="#102e4c">Ответ на отмену потерялся</text>
+<path d="M33 140 H687" fill="none" stroke="#bccfd9" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="204" text-anchor="middle" font-size="29" font-weight="700" fill="#102e4c">Клиент</text>
+<path d="M100 232 V887" fill="none" stroke="#bccfd9" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="232" r="6" fill="#006c55"/>
+<text x="620" y="204" text-anchor="middle" font-size="29" font-weight="700" fill="#102e4c">Очередь</text>
+<path d="M620 232 V887" fill="none" stroke="#bccfd9" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="620" cy="232" r="6" fill="#006c55"/>
+<text x="360" y="297" text-anchor="middle" font-size="27" font-weight="700" fill="#102e4c">Отмена run-42 с ключом k</text>
+<path d="M100 315 H620" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M607 306 L620 315 l-13 9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="139" y="354" width="544" height="108" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="411.0" y="400" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Одна транзакция</text>
+<text x="411.0" y="438" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Отмена и квитанция Q сохранены</text>
+<text x="360" y="533" text-anchor="middle" font-size="27" font-weight="700" fill="#934017">Ответ с Q потерян</text>
+<path d="M620 551 H172" fill="none" stroke="#934017" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162 541 l20 20 m0 -20 l-20 20" fill="none" stroke="#934017" stroke-width="5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="160" y="593" width="400" height="62" rx="13" fill="#e7f0fb" stroke="none" stroke-width="2"/>
+<text x="360" y="633" text-anchor="middle" font-size="27" font-weight="700" fill="#102e4c">Перезапуск обработчика</text>
+<text x="360" y="719" text-anchor="middle" font-size="27" font-weight="700" fill="#102e4c">Повтор run-42 с ключом k</text>
+<path d="M100 737 H620" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M607 728 L620 737 l-13 9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360" y="831" text-anchor="middle" font-size="27" font-weight="700" fill="#102e4c">Та же квитанция Q</text>
+<path d="M620 849 H100" fill="none" stroke="#006c55" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 840 L100 849 l13 9" fill="none" stroke="#006c55" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="944" width="656" height="144" rx="18" fill="#def5e9" stroke="none" stroke-width="2"/>
+<text x="360.0" y="990" text-anchor="middle" font-size="31" font-weight="700" fill="#006c55">Что увидит наблюдатель</text>
+<text x="360.0" y="1028" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">Одна отмена, одно уведомление</text>
+<text x="360.0" y="1064" text-anchor="middle" font-size="27" font-weight="400" fill="#274e6b">и ни одного старта</text>
+</svg>

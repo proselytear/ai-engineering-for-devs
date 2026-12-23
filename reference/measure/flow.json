@@ -1,0 +1,7 @@
+[
+ {"id":"run-41","branch":"main","change":"A","revision":"r1","at":0,"work":1000},
+ {"id":"run-42","branch":"main","change":"B","revision":"r2","at":10,"work":1300},
+ {"id":"run-43","branch":"main","change":"B","revision":"r2","at":20,"work":1600},
+ {"id":"run-44","branch":"main","change":"B","revision":"r3","at":30,"work":800},
+ {"id":"run-45","branch":"fix","change":"B","revision":"r4","at":40,"work":200}
+]

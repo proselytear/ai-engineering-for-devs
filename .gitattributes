@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+*.svg text eol=lf
+# Keep the original checker bytes. Receipts depend on their SHA-256.
+lab/checks/*.py whitespace=-blank-at-eof

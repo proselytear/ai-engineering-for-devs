@@ -1,0 +1,2 @@
+def can_cancel(user, state):
+    return user.may_cancel and state == "queued"

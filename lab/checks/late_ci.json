@@ -1,0 +1,70 @@
+[
+  {
+    "id": "ci-01",
+    "received": "2000-01-01T09:00:00Z",
+    "recent_failures": 0,
+    "urgent": 0
+  },
+  {
+    "id": "ci-02",
+    "received": "2000-01-01T10:00:00Z",
+    "recent_failures": 2,
+    "urgent": 0
+  },
+  {
+    "id": "ci-03",
+    "received": "2000-01-01T11:00:00Z",
+    "recent_failures": 9,
+    "urgent": 1
+  },
+  {
+    "id": "ci-04",
+    "received": "2000-01-01T12:00:00Z",
+    "recent_failures": 10,
+    "urgent": 1
+  },
+  {
+    "id": "ci-05",
+    "received": "2000-01-02T09:00:00Z",
+    "recent_failures": 1,
+    "urgent": 0
+  },
+  {
+    "id": "ci-06",
+    "received": "2000-01-02T10:00:00Z",
+    "recent_failures": 2,
+    "urgent": 0
+  },
+  {
+    "id": "ci-07",
+    "received": "2000-01-02T11:00:00Z",
+    "recent_failures": 8,
+    "urgent": 1
+  },
+  {
+    "id": "ci-08",
+    "received": "2000-01-02T12:00:00Z",
+    "recent_failures": 11,
+    "urgent": 1
+  },
+  {
+    "id": "ci-09",
+    "received": "2000-01-03T09:00:00Z",
+    "recent_failures": 0
+  },
+  {
+    "id": "ci-10",
+    "received": "2000-01-03T10:00:00Z",
+    "recent_failures": 2
+  },
+  {
+    "id": "ci-11",
+    "received": "2000-01-03T11:00:00Z",
+    "recent_failures": 10
+  },
+  {
+    "id": "ci-12",
+    "received": "2000-01-03T12:00:00Z",
+    "recent_failures": 11
+  }
+]
