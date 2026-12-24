@@ -208,10 +208,10 @@ def M03(c):
     for x in costs:
         valid=lambda val:val is None if x['source']=='demo' else type(val)==int and val>=0
         c.need(all(k in x and valid(x[k]) for k in ('active_ms','wait_ms','review_ms')),'Для manual укажите интервалы в целых миллисекундах, для demo оставьте null.')
-    ekko=probes.workplace(c)
-    c.save('session.json',dict(note=note(c,3,'m03.py'),allowed=list(r['sources']),head=r['commit'],costs=costs,cycle=trace,ekko=ekko))
-    return dict(stale=True,private=False,marker_blocked=True,cycle=trace,ekko=ekko),{
-        'Terminal':'local','Git':'local','Ollama':'live' if c.live else 'replay','EKKO Studio':ekko['status']}
+    ide=probes.workplace(c)
+    c.save('session.json',dict(note=note(c,3,'m03.py'),allowed=list(r['sources']),head=r['commit'],costs=costs,cycle=trace,ide=ide))
+    return dict(stale=True,private=False,marker_blocked=True,cycle=trace,ide=ide),{
+        'Terminal':'local','Git':'local','Ollama':'live' if c.live else 'replay','IDE':ide['status']}
 def M04(c):
     c.need('app/queue.py' in c.get(3,'session.json')['allowed'],'Нет источника М03.')
     parts=[token(),token()]

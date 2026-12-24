@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">Какие решения теряют силу при смене требования</title>
+<desc id="description">Смена срока возвращает требование на первое ревью. При приёмке заново проверяют очистку и повтор операции на соответствующей сборке.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">08.10</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">Какие решения теряют силу при смене требования</text>
+<rect x="64" y="193" width="642" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="240" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Первое ревью  /  до реализации</text>
+<text x="90" y="285" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Что обещаем клиенту? От какого события</text>
+<text x="90" y="321" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">считаем срок и где проверяем границу?</text>
+<rect x="892" y="193" width="644" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="918" y="240" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Второе ревью  /  перед приёмкой</text>
+<text x="918" y="285" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Какую сборку проверили? Что произойдёт</text>
+<text x="918" y="321" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">при повторе после очистки записи?</text>
+<polyline points="716,270 881,270" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M881 270 l-18 -10 l0 20Z"/>
+<text x="800" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="24" letter-spacing="0" fill="#c2d2e3">код и тест</text>
+<rect x="64" y="419" width="1472" height="204" rx="20" fill="#302b26" stroke="#ffcf73" stroke-width="2"/>
+<text x="97" y="473" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="36" letter-spacing="0" fill="#ffcf73">Срок хранения изменился с двух до шести часов</text>
+<text x="97" y="530" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="29" letter-spacing="0" fill="#f2f7ff">Тест с повтором через пять секунд на прежней сборке по-прежнему описывает этот запуск.</text>
+<text x="97" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="29" letter-spacing="0" fill="#f2f7ff">Нужен опыт, когда старое правило уже разрешает очистку, а новое ещё требует хранить запись.</text>
+<polyline points="369,418 369,360" fill="none" stroke="#ffcf73" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#ffcf73" d="M369 360 l-10 18 l20 0Z"/>
+<polyline points="1210,418 1210,360" fill="none" stroke="#ffcf73" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#ffcf73" d="M1210 360 l-10 18 l20 0Z"/>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Согласуйте новую границу, затем проверьте её на сборке с изменённой очисткой.</text>
+</svg>

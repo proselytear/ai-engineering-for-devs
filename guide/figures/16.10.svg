@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">Сколько осталось на повтор одной ветки</title>
+<desc id="description">Из ста единиц параллельные ветки тратят 30 и 25, повтор одной ветки ещё 15, проверка общего результата 20. Остаётся десять.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">16.10</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">Сколько осталось на повтор одной ветки</text>
+<text x="64" y="211" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#f2f7ff">Условный лимит на всю задачу</text>
+<text x="1536" y="211" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#35efc2">100 ед.</text>
+<rect x="64" y="239" width="437.6" height="69" rx="7" fill="#58ceff" stroke="none" stroke-width="2"/>
+<text x="284.8" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="0" fill="#0e1e2b">Клиент  30</text>
+<rect x="505.6" y="239" width="364.0" height="69" rx="7" fill="#bda8ff" stroke="none" stroke-width="2"/>
+<text x="689.6" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="0" fill="#0e1e2b">Сервис  25</text>
+<rect x="873.6" y="239" width="216.8" height="69" rx="7" fill="#ffcf73" stroke="none" stroke-width="2"/>
+<text x="984.0" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="0" fill="#0e1e2b">Повтор  15</text>
+<rect x="1094.4" y="239" width="290.40000000000003" height="69" rx="7" fill="#35efc2" stroke="none" stroke-width="2"/>
+<text x="1241.6000000000001" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="0" fill="#0e1e2b">Сборка и тест  20</text>
+<rect x="1388.8000000000002" y="239" width="143.20000000000002" height="69" rx="7" fill="#c7d3dd" stroke="none" stroke-width="2"/>
+<text x="1462.4" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="0" fill="#0e1e2b">10</text>
+<rect x="64" y="379" width="365" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="426" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Клиент и сервис</text>
+<text x="90" y="471" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Параллельная работа</text>
+<text x="90" y="507" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">обошлась в 55 ед.</text>
+<rect x="574" y="379" width="418" height="156" rx="20" fill="#1a293a" stroke="#ffcf73" stroke-width="2"/>
+<text x="600" y="426" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#ffcf73">Повтор сервиса</text>
+<text x="600" y="471" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Сохранили результат</text>
+<text x="600" y="507" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">клиента. Осталось 30.</text>
+<rect x="1137" y="379" width="399" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="1163" y="426" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Общая сборка</text>
+<text x="1163" y="471" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Проверяем обе ветки</text>
+<text x="1163" y="507" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">вместе за 20 ед.</text>
+<polyline points="440,458 563,458" fill="none" stroke="#ffcf73" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#ffcf73" d="M563 458 l-18 -10 l0 20Z"/>
+<polyline points="1003,458 1126,458" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1126 458 l-18 -10 l0 20Z"/>
+<text x="64" y="615" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="30" letter-spacing="0" fill="#c2d2e3">Ещё один полный запуск за 55 ед. не поместился бы в остаток 45 ед. даже без теста.</text>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Остаток после общей проверки равен 10. У повторной попытки нет отдельного лимита.</text>
+</svg>

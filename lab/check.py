@@ -36,9 +36,11 @@ class Context:
   self.live=bool(live);self.prior=prior;self.reads=[];self.calls=[]
  def need(self,condition,reason):
   if not condition:raise ValueError(reason)
- def run(self,*args,cwd=None,timeout=60,ok=True,input=None,env=None):
-  r=subprocess.run(list(map(str,args)),cwd=cwd or self.project,capture_output=True,text=True,input=input,timeout=timeout,env=env)
-  self.need((r.returncode==0)==ok,'Команда '+Path(str(args[0])).name+' завершилась с кодом '+str(r.returncode)+'. '+(r.stderr or r.stdout)[-780:])
+ def run(self,*args,cwd=None,timeout=60,ok=True,input=None,env=None,text=True):
+  r=subprocess.run(list(map(str,args)),cwd=cwd or self.project,capture_output=True,text=text,input=input,timeout=timeout,env=env)
+  if (r.returncode==0)!=ok:
+   detail=(r.stderr or r.stdout)[-780:]
+   raise ValueError('Команда '+Path(str(args[0])).name+' завершилась с кодом '+str(r.returncode)+'. '+(detail if text else detail.decode(errors='replace')))
   return r.stdout
  def cli(self,*args,**kw):return self.run(sys.executable,'-B','dev.py',*args,**kw)
  def api(self,n,payload,timeout=300,**kw):
@@ -161,9 +163,24 @@ def report(project):
  titles=read(LAB/'titles.json') if (LAB/'titles.json').exists() else [label(i) for i in range(24)]
  todo=scope(a,recs)
  passed=len(a)==24 and not todo
+ products={}
+ for n,product,key in [(3,'IDE','ide'),(16,'Orca','orca')]:
+  item=recs.get(n,{})
+  method=item.get('components',{}).get(product,'missing')
+  observation=item.get('observed',{}).get(key,{})
+  current=n in a
+  if product=='IDE':
+   # The optional log may have changed without changing the project's required inputs.
+   if current and method=='manual':
+    current=checker(3).probes.workplace(Context(project,state,{}))==observation
+   if not current:method,observation='missing',{}
+  products[product]=dict(method=method,current=current,observation=observation)
  rows=[];body=[]
  for n in range(24):
   item=recs.get(n,{});services=item.get('components',{})
+  if n==3 and item:
+   services={k:services[k] for k in ('Terminal','Git','Ollama') if k in services}
+   services['IDE']=products['IDE']['method']
   attempts=list((state/label(n)/'runs').glob('*/receipt.json'))
   history=sum(read(f).get('ok') is True for f in attempts)
   rows.append(dict(module=label(n),title=titles[n],pastSuccess=history,attempts=len(attempts),status=why[n],attempt=item.get('attempt'),commit=item.get('commit'),components=services))
@@ -173,16 +190,20 @@ def report(project):
   body.append(f'<section class="{css}"><b>{label(n)} &nbsp; {esc(titles[n])}</b><p>{esc(why[n])}</p><small>{esc(text)}</small><p>Успешных попыток за всё время: {history} из {len(attempts)}</p></section>')
  proof=read(state/'restore-test.json') if (state/'restore-test.json').is_file() else {}
  recovered=bool(23 in a and proof.get('restored') and proof.get('attempt')==recs[23]['attempt'] and proof.get('head')==git(project,'rev-parse','HEAD') and recs[23]['live']==proof.get('live'))
- products={}
- for n,product,key in [(3,'EKKO Studio','ekko'),(16,'Orca','orca')]:
-  item=recs.get(n,{})
-  products[product]=dict(method=item.get('components',{}).get(product,'missing'),current=n in a,observation=item.get('observed',{}).get(key,{}))
  audit=dict(complete=len(a)==24,integrated=passed,required=todo,current=list(a),modules=rows,products=products,restored=recovered,operational=passed and recovered)
  save(state/'report.json',audit)
  result='Проверены все обязательные подключения в проекте' if passed else 'Полная сборка пока не подтверждена'
  lead='<h2>'+result+'</h2><p>'+('Ещё проверить с --live' if todo else '' if passed else 'Все обязательные вызовы подтверждены. Проверьте актуальность оставшихся шагов.')+'</p>'+'<ul>'+''.join('<li>'+esc(line)+'</li>' for line in todo)+'</ul>'
  lead+='<p>Восстановление в новом каталоге · '+('проверено' if recovered else 'нужен restore-test после остановки')+'</p>'
- lead+='<p>Отдельные проверки рабочего места и оркестратора</p><ul>'+''.join('<li>'+k+' · '+esc(MODES[v['method']] if v['current'] else 'нет актуальной проверки')+'</li>' for k,v in products.items())+'</ul>'
+ lead+='<p>Отдельные проверки рабочего места и оркестратора</p><ul>'
+ for name,entry in products.items():
+  title=name
+  if name=='IDE' and entry['method']=='manual':
+   obs=entry['observation']
+   title+=f" ({obs['product']} {obs['version']})"
+  status=MODES[entry['method']] if entry['current'] else 'нет актуальной проверки'
+  lead+=f'<li>{esc(title)} · {esc(status)}</li>'
+ lead+='</ul>'
  lead+='<p>Эти две отметки относятся только к штатным интерфейсам. Они не влияют на проверку основного маршрута через терминал и Beads. Отчёт показывает уже проведённые испытания. Для проверки запущенного сейчас стенда используйте dev.py status.</p>'
  (state/'report.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Самопроверка проекта</title><style>body{background:#0e171f;color:#f4f8fc;max-width:860px;margin:2em auto;padding:0 20px;font:18px/1.5 system-ui}section{padding:1em;border-left:3px solid #ffcc77;background:#192834;margin-bottom:12px}.ok{border-color:#44e2bc}small{color:#c4d6e3}p{overflow-wrap:anywhere;margin:.35em 0}</style><h1>Проверено '+str(len(a))+' из 24</h1>'+lead+'<p>Для подтверждения подключения найдите нужный компонент и пометку «подключено». Запись и учебная замена показывают отдельный опыт.</p>'+''.join(body)+'</html>',encoding='utf-8')
  return state/'report.html'

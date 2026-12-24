@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">Что инженер может передать на выпуск</title>
+<desc id="description">При обязательной оценке среды инженер сопоставляет проверку продукта и оценку помощника с составом выпуска. Пропущенный отчёт останавливает переход.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">20.04</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">Что инженер может передать на выпуск</text>
+<rect x="64" y="192" width="598" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="239" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Продукт на TEST</text>
+<text x="90" y="284" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Проверили именно эту сборку.</text>
+<text x="90" y="320" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Отменённый запуск не выдан.</text>
+<rect x="64" y="465" width="598" height="156" rx="20" fill="#1a293a" stroke="#bda8ff" stroke-width="2"/>
+<text x="90" y="512" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#bda8ff">Оценка среды</text>
+<text x="90" y="557" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Проверили выбранного ревьюера.</text>
+<text x="90" y="593" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Он заметил критический дефект.</text>
+<polyline points="672,270 790,270 790,406 893,406" fill="none" stroke="#58ceff" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#58ceff" d="M893 406 l-18 -10 l0 20Z"/>
+<polyline points="672,543 790,543 790,406" fill="none" stroke="#bda8ff" stroke-width="4" stroke-linejoin="round"/>
+<rect x="906" y="328" width="630" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="932" y="375" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Решение инженера</text>
+<text x="932" y="420" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Сверяет состав, версии и оба результата.</text>
+<text x="932" y="456" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Разрешение действует для этой сборки.</text>
+<text x="64" y="417" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#c2d2e3">Обе проверки обязательны в этом примере.</text>
+<text x="905" y="554" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#ffcf73">При смене версии выясните, какие выводы</text>
+<text x="905" y="597" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#ffcf73">придётся подтвердить заново.</text>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Нет обязательного отчёта или проверяли другую сборку? Остановите выпуск.</text>
+</svg>

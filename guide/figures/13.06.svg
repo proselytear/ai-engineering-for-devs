@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">В какой момент ещё можно остановить запись</title>
+<desc id="description">Политика выносит решение, исполнитель проверяет его применимость к текущей операции перед записью. При изменении условий файл остаётся прежним.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">13.06</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">В какой момент ещё можно остановить запись</text>
+<rect x="64" y="194" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="241" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Запрос</text>
+<text x="90" y="286" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Агент предлагает правку</text>
+<text x="90" y="322" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">для конкретного файла</text>
+<rect x="581" y="194" width="438" height="156" rx="20" fill="#1a293a" stroke="#bda8ff" stroke-width="2"/>
+<text x="607" y="241" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#bda8ff">Решение политики</text>
+<text x="607" y="286" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Для этой версии и этого</text>
+<text x="607" y="322" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">пути запись разрешена</text>
+<rect x="1098" y="194" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="1124" y="241" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Исполнитель</text>
+<text x="1124" y="286" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Сверяет файл, правку</text>
+<text x="1124" y="322" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">и срок разрешения</text>
+<polyline points="514,272 572,272" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M572 272 l-18 -10 l0 20Z"/>
+<polyline points="1031,272 1089,272" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1089 272 l-18 -10 l0 20Z"/>
+<polyline points="1317,352 1317,455" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1317 455 l10 -18 l-20 0Z"/>
+<polyline points="1317,400 500,400 500,457" fill="none" stroke="#ffcf73" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#ffcf73" d="M500 457 l10 -18 l-20 0Z"/>
+<rect x="64" y="465" width="853" height="156" rx="20" fill="#1a293a" stroke="#ffcf73" stroke-width="2"/>
+<text x="90" y="512" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#ffcf73">Стоп до записи</text>
+<text x="90" y="557" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Разрешение отозвали либо содержимое изменилось.</text>
+<text x="90" y="593" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Остановите действие и проверьте, что файл прежний.</text>
+<rect x="1098" y="465" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="1124" y="512" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Запись</text>
+<text x="1124" y="557" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Условия сохранились.</text>
+<text x="1124" y="593" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Сверяем результат.</text>
+<text x="707" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="24" letter-spacing="0" fill="#ffcf73">условия изменились</text>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Разрешение относится к конкретной операции. При повторе условия проверяют заново.</text>
+</svg>

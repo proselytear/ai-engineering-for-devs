@@ -1,0 +1,1 @@
+{"calls": [{"accepted": false, "input": 3000, "output": 500}, {"accepted": true, "input": 1000, "output": 250}], "checks_and_infrastructure": 3, "combined_test": 20, "expected_total": 30, "labor": 20, "limit": 100, "parallel": [30, 25], "rates_per_1000": {"input": 1, "output": 4}, "remaining": 10, "retry": 15}

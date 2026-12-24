@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">Как передать окружение другому разработчику</title>
+<desc id="description">Получатель получает проект, профиль, маршрут, пример и способ проверки. Инженер связывает приёмку с наблюдением, а подтверждённый вывод с источником.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">З.04</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">Как передать окружение другому разработчику</text>
+<rect x="64" y="196" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="243" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Проект</text>
+<text x="90" y="288" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Версия спецификации,</text>
+<text x="90" y="324" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">код и решение о границах</text>
+<rect x="581" y="196" width="438" height="156" rx="20" fill="#1a293a" stroke="#bda8ff" stroke-width="2"/>
+<text x="607" y="243" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#bda8ff">Агент и Harness</text>
+<text x="607" y="288" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Профиль, права, модель</text>
+<text x="607" y="324" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">и фактический маршрут</text>
+<rect x="1098" y="196" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="1124" y="243" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Проверки</text>
+<text x="1124" y="288" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Открытый пример, отчёт</text>
+<text x="1124" y="324" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">и версия сборки</text>
+<polyline points="514,274 572,274" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M572 274 l-18 -10 l0 20Z"/>
+<polyline points="1031,274 1089,274" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1089 274 l-18 -10 l0 20Z"/>
+<polyline points="1317,355 1317,443" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1317 443 l10 -18 l-20 0Z"/>
+<rect x="64" y="451" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="90" y="498" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Память решений</text>
+<text x="90" y="543" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Hindsight хранит вывод,</text>
+<text x="90" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">источник и границы</text>
+<rect x="581" y="451" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="607" y="498" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Наблюдение</text>
+<text x="607" y="543" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Куда пошёл трафик?</text>
+<text x="607" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Когда нужен откат?</text>
+<rect x="1098" y="451" width="438" height="156" rx="20" fill="#1a293a" stroke="#ffcf73" stroke-width="2"/>
+<text x="1124" y="498" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#ffcf73">Приёмка</text>
+<text x="1124" y="543" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Инженер сверяет версии</text>
+<text x="1124" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">и принимает решение</text>
+<polyline points="572,529 514,529" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M514 529 l18 10 l0 -20Z"/>
+<polyline points="1089,529 1031,529" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1031 529 l18 10 l0 -20Z"/>
+<polyline points="282,450 282,363" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round" stroke-dasharray="9 10"/>
+<path fill="#35efc2" d="M282 363 l-10 18 l20 0Z"/>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">У получателя свои права. Секреты и закрытые проверки остаются у владельца.</text>
+</svg>

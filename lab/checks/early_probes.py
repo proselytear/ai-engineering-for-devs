@@ -1,5 +1,5 @@
 """External controls for model calls, the first agent and the cancellation transaction."""
-import contextlib,hashlib,http.client,http.server,json,os,secrets,sqlite3,sys,threading
+import contextlib,hashlib,http.client,http.server,json,os,re,secrets,sqlite3,subprocess,sys,threading
 from pathlib import Path
 
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -118,28 +118,35 @@ def fresh_agent(c,w):
 
 def workplace(c):
     dest=c.project/'var/workplace.json'
-    missing=dict(status='missing',method='terminal',version=None,proof=None,
-                 reason='Штатный сеанс EKKO Studio не предъявлен. Проверены команды проекта в терминале.')
-    if not dest.is_file():return missing
+    missing=dict(status='missing',method='terminal',product=None,version=None,proof=None,
+                 reason='Сеанс в IDE не подтверждён. Проверены команды проекта в терминале.')
     try:
-        log=json.loads(dest.read_text())
-        if log['product']!='EKKO Studio' or log['method']!='native':return missing
+        if not dest.is_file():return missing
+        data=dest.read_bytes()
+        log=json.loads(data)
+        if log['method']!='native':return missing
+        fields=('product','version','question','proposal','session')
+        if not all(isinstance(log[k],str) and log[k].strip() for k in fields):return missing
+        product,version=log['product'].strip(),log['version'].strip()
+        if product.casefold() in ('ide','terminal','терминал') or not (product+version).isprintable():return missing
         base,after=log['base'],log['commit']
-        import re
         if not all(re.fullmatch('[a-f0-9]{40}|[a-f0-9]{64}',s) for s in (base,after)):return missing
         c.run('git','merge-base','--is-ancestor',base,after)
         c.run('git','merge-base','--is-ancestor',after,'HEAD')
-        change=c.run('git','diff',base,after,'--','m03.py')
-        if not change or sha(change.encode())!=log['diff_sha256']:return missing
-        for path in ('m03.py','app/queue.py','README.md'):
-            previous=c.run('git','show',base+':'+path)
-            if sha(previous.encode())!=log['sources'][path]:return missing
-        if not all(isinstance(log[k],str) and log[k].strip() for k in ('version','question','proposal','session')):return missing
+        change=c.run('git','diff',base,after,'--','m03.py',text=False)
+        if not change or sha(change)!=log['diff_sha256']:return missing
+        paths=('m03.py','app/queue.py','README.md')
+        if not isinstance(log['sources'],dict) or set(log['sources'])!=set(paths):return missing
+        for path in paths:
+            previous=c.run('git','show',base+':'+path,text=False)
+            if sha(previous)!=log['sources'][path]:return missing
         if c.run('git','diff',after,'HEAD','--','m03.py'):return missing
-        return dict(status='manual',method='native',version=log['version'],proof=log['diff_sha256'],
+        if c.run('git','diff',after,'--','m03.py'):return missing
+        return dict(status='manual',method='native',product=product,version=version,
+                    proof=log['diff_sha256'],session_sha256=sha(data),
                     reason='Сверены версии в Git и тест фильтра. Действия в интерфейсе описал участник.')
-    except (KeyError,ValueError,TypeError):
-        return dict(missing,reason='Не удалось сверить сеанс EKKO Studio с историей m03.py.')
+    except (KeyError,ValueError,TypeError,OSError,subprocess.SubprocessError):
+        return dict(missing,reason='Не удалось сверить запись сеанса IDE с историей m03.py.')
 
 def transaction(c,w):
     # Drive the public interface separately and read durable effects independently.

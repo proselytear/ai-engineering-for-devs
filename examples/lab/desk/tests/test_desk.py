@@ -83,7 +83,7 @@ class DeskTests(unittest.TestCase):
         self.assertNotIn("<script>", raw("test", "</pre><script>alert()</script>"))
 
     def test_report_and_code(self):
-        for text in ("EKKO Studio", "worker.py", "runner/policy.py", "product/service.py",
+        for text in ("без подключения к IDE", "worker.py", "runner/policy.py", "product/service.py",
                      "C1-worker-2", "C2", "C3", "delivery", "not_queued", self.report["revision"]):
             self.assertIn(text, self.html)
         for operation in self.data["executor"]:

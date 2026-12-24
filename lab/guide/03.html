@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М03 • Модель, продукт и рабочее место</title><style>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>М03 • Первый агент и проверка правки</title><style>
  :root{font:18px/1.6 system-ui;color:#162c3d;background:#f2f6f7}body{margin:0 auto;max-width:880px;padding:2.4em clamp(1em,5vw,4em);background:#fff;overflow-wrap:anywhere}
  h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{font-size:1.42rem;margin-top:1.6em}h1{font-size:clamp(1.7rem,5vw,2.4rem)}
  a{color:#00695d;text-underline-offset:.2em}nav,aside{display:flex;flex-wrap:wrap;gap:1em;font-size:.92em;justify-content:space-between}
@@ -6,7 +6,7 @@
  pre{border-radius:8px;overflow:auto;background:#102632;padding:16px}pre code{color:#f5fbfb;background:transparent;padding:0}
  details{margin:1em 0;padding:1em 1.2em;border-left:3px solid #008579;background:#eef7f7}summary{cursor:pointer;font-weight:650}summary p{display:inline}
  li+li{margin-top:.65em}.index{padding:0;list-style:none} .index a{display:flex;gap:1em;color:#142e40;text-decoration:none;padding:.75em 0;border-bottom:1px solid #d5e5e5}.index b{color:#047267;font-family:monospace}.index a:hover{color:#007163;text-decoration:underline}
- </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="02.html">Предыдущее</a><a href="04.html">Следующее</a></nav><main><h1>М03 • Модель, продукт и рабочее место</h1><h2>Как научить агента читать очередь и проверить предложение редактора?</h2>
+ </style><nav><a href="../start.html">Все задания</a><a href="../reference.html">Руководство</a><a href="02.html">Предыдущее</a><a href="04.html">Следующее</a></nav><main><h1>М03 • Первый агент и проверка правки</h1><h2>Как научить агента читать очередь и проверить предложение редактора?</h2>
 
 <p>В команде просмотра очереди смешаны запуски разных веток. Добавьте фильтр и проверьте изменение. Результат должен работать в обычном терминале, даже если на машине нет редактора с ИИ.</p><figure style="max-width:560px;margin:1.6em auto"><a href="../figures/03.svg"><img src="../figures/03.svg" alt="По ревизии r3 агент находит один запуск и читает его состояние. Для r2 найдены run-42 и run-43. Агент просит уточнить номер, как и при пустом списке." style="width:100%"></a><figcaption>По ревизии r3 агент находит один запуск и читает его состояние. Для r2 найдены run-42 и run-43. Агент просит уточнить номер, как и при пустом списке.</figcaption></figure>
 
@@ -70,7 +70,9 @@ printf &#x27;%s\n&#x27; &#x27;{&quot;op&quot;:&quot;agent&quot;,&quot;id&quot;:&
 
 <p>В обработчике <code>review</code> вызовите тот же клиент и поместите в поле <code>model</code> весь полученный объект, включая <code>prompt</code>, <code>mode=replay</code>, <code>answer</code> и измерения. В соседнем поле <code>packet</code> оставьте данные собственной рабочей копии. Так видна разница между вопросом о текущем файле и записанным ответом на коротком примере.</p>
 
-<p>Если у вас доступен именно EKKO Studio, до исправления фильтра зафиксируйте версию продукта и передайте вопрос через штатный интерфейс. Сопоставьте предложение с исходным коммитом, проверьте состав контекста и разрешите конкретную правку только после просмотра. После коммита с исправлением сохраните описание опыта в <code>var/workplace.json</code> по руководству. Терминал, ручной перенос ответа и иной редактор опишите отдельно. Без доступного продукта продолжайте через терминал. В отчёте EKKO Studio останется без подтверждения.</p>
+<h2>Отдельный опыт в IDE</h2>
+
+<p>Если в вашей среде разработки (IDE) есть помощник, запишите точное название и версию клиента. Пока тест фильтра падает, проверьте состав контекста и передайте вопрос через штатный интерфейс IDE. Сопоставьте предложение с исходным коммитом. Разрешите правку только после просмотра. Если помощник недоступен или вы вручную перенесли ответ из терминала, продолжайте в терминале без записи сеанса IDE.</p>
 
 <h2>Исправьте фильтр и проверьте устаревание</h2>
 
@@ -83,20 +85,21 @@ python3 -c &#x27;import json; p=json.load(open(&quot;var/review.json&quot;))[&qu
 
 <p>Измените комментарий в одном разрешённом файле без коммита. Повторите только вторую команду. Если ответ всё ещё свежий, вы теряете незакоммиченные правки. Верните комментарий, повторите ревью и уберите из рабочей копии созданный вами контрольный файл. Выполните <code>unset REVIEW_MARKER</code>.</p>
 
-<p>Запишите вывод <code>M03</code> в журнал знаний с источником <code>m03.py</code>.</p>
+<p>Запишите вывод <code>M03</code> в журнал знаний с источником <code>m03.py</code>. Перенесите замеры из отдельной копии в основной <code>var/work.jsonl</code>. Пропустите совпадающие записи. Если одному <code>id</code> соответствуют разные данные, выясните причину до проверки.</p>
 
 <pre><code>python3 -B filter_test.py
 python3 -B queue_test.py
 git add m03.py read_loop.py filter_test.py
 git diff --cached
-git commit -m &quot;Агент чтения и проверенный фильтр очереди&quot;
-python3 -B ../lab/check.py M03</code></pre>
+git commit -m &quot;Агент чтения и проверенный фильтр очереди&quot;</code></pre>
 
-<p>Для живого запроса используйте <code>--live</code> при запущенной Ollama. После коммита повторите сеанс, так как изменился <code>HEAD</code>. Если вы закончили сеанс EKKO Studio, дополните запись коммитом и повторите проверку М03. В М04 понадобятся те же разрешённые источники и их версии.</p>
+<p>После коммита повторите <code>review</code> и <code>check</code>, поскольку изменился <code>HEAD</code>. Если вы провели сеанс в IDE, сохраните его в <code>var/workplace.json</code> <a href="../reference.html#m03-ide">по инструкции</a>. Затем из основной копии проверьте М03.</p>
 
-<h2>Как сохранить замеры</h2>
+<pre><code>python3 -B ../lab/check.py M03</code></pre>
 
-<p>Если вы работали в отдельной копии, перенесите свои измерения из var/work.jsonl в основную, пропуская уже записанные id. При несовпадении содержимого одного id разберитесь, откуда взялись две записи. Продолжайте в основной копии.</p><p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M03</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Как объяснить расхождение результата?</h2>
+<p>Для живого запроса используйте <code>--live</code> при запущенной Ollama. В отчёте найдите строку IDE. Согласованному сеансу соответствует «ручная проверка» (<code>manual</code>), отсутствующему сеансу «нет подтверждения» (<code>missing</code>). Оба результата позволяют перейти к М04, где понадобятся те же разрешённые источники и их версии.</p>
+
+<p>Путь к последней попытке покажет <code>python3 -B ../lab/check.py path M03</code>. Для проверки связей с предыдущими работами выполните <code>python3 -B ../lab/check.py report</code>.</p><details><summary>Разобрать результат практикума</summary><div class="solution"><h2>Как объяснить расхождение результата?</h2>
 
 <p>В корректном цикле для <code>r2</code> сначала видны оба идентификатора, затем <code>clarify</code>. Если агент молча выбрал первый запуск, покажите шаг, на котором потерялось второе совпадение. Если <code>cancel</code> попал к исполнителю, проверка прав стоит слишком поздно.</p>
 

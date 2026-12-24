@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">Кто читает репозиторий по просьбе агента</title>
+<desc id="description">Редактор передаёт вопрос агенту. Модель предлагает чтение, Harness проверяет право, инструмент читает файл. Агент объясняет результат.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">В.03</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">Кто читает репозиторий по просьбе агента</text>
+<rect x="64" y="203" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="250" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Редактор</text>
+<text x="90" y="295" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Вы задаёте вопрос</text>
+<text x="90" y="331" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">и указываете проект</text>
+<rect x="581" y="203" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="607" y="250" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Hermes Agent</text>
+<text x="607" y="295" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Собирает контекст,</text>
+<text x="607" y="331" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">запрашивает модель</text>
+<rect x="1098" y="203" width="438" height="156" rx="20" fill="#1a293a" stroke="#bda8ff" stroke-width="2"/>
+<text x="1124" y="250" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#bda8ff">Модель</text>
+<text x="1124" y="295" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Предлагает открыть</text>
+<text x="1124" y="331" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">файл очереди</text>
+<polyline points="514,281 572,281" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M572 281 l-18 -10 l0 20Z"/>
+<polyline points="1031,281 1089,281" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1089 281 l-18 -10 l0 20Z"/>
+<polyline points="1317,360 1317,450" fill="none" stroke="#bda8ff" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#bda8ff" d="M1317 450 l10 -18 l-20 0Z"/>
+<rect x="64" y="458" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="90" y="505" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Ответ в редакторе</text>
+<text x="90" y="550" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Агент объясняет вывод</text>
+<text x="90" y="586" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">со ссылкой на код</text>
+<rect x="581" y="458" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="607" y="505" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">Инструмент</text>
+<text x="607" y="550" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Читает разрешённый</text>
+<text x="607" y="586" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">файл в рабочей копии</text>
+<rect x="1098" y="458" width="438" height="156" rx="20" fill="#1a293a" stroke="#ffcf73" stroke-width="2"/>
+<text x="1124" y="505" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#ffcf73">Harness</text>
+<text x="1124" y="550" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Проверяет действие,</text>
+<text x="1124" y="586" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">путь и права</text>
+<polyline points="572,536 514,536" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M514 536 l18 10 l0 -20Z"/>
+<polyline points="1089,536 1031,536" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1031 536 l18 10 l0 -20Z"/>
+<text x="64" y="419" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="29" letter-spacing="0" fill="#c2d2e3">Hindsight хранит решения команды. Текущее состояние сборки знает очередь.</text>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Если чтение запрещено, агент получает отказ. Содержимое файла остаётся в проекте.</text>
+</svg>

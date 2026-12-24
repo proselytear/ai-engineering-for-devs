@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">Где закончилась разработка и началось ожидание</title>
+<desc id="description">Из шести часов два ушли на подготовку сборки, два на ожидание выпуска и два на наблюдение. Цена одной принятой правки включает обе попытки.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">22.06</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">Где закончилась разработка и началось ожидание</text>
+<text x="64" y="208" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="30" letter-spacing="0" fill="#c2d2e3">Одна учебная правка   /   время по часам команды</text>
+<polyline points="75,307 1514,307" fill="none" stroke="#58ceff" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#58ceff" d="M1514 307 l-18 -10 l0 20Z"/>
+<circle cx="78" cy="307" r="13" fill="#35efc2"/>
+<text x="66" y="274" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#f2f7ff">09:00</text>
+<text x="66" y="362" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#f2f7ff">Задача готова</text>
+<circle cx="554" cy="307" r="13" fill="#35efc2"/>
+<text x="542" y="274" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#f2f7ff">11:00</text>
+<text x="542" y="362" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#f2f7ff">Сборка на TEST</text>
+<circle cx="1010" cy="307" r="13" fill="#35efc2"/>
+<text x="998" y="274" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#f2f7ff">13:00</text>
+<text x="998" y="362" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#f2f7ff">Выпуск</text>
+<circle cx="1450" cy="307" r="13" fill="#35efc2"/>
+<text x="1438" y="274" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="32" letter-spacing="0" fill="#f2f7ff">15:00</text>
+<text x="1438" y="362" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="28" letter-spacing="0" fill="#f2f7ff">Замер</text>
+<rect x="64" y="413" width="477" height="147" rx="20" fill="#192a3a" stroke="none" stroke-width="2"/>
+<text x="88" y="466" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="0" fill="#58ceff">До TEST</text>
+<text x="88" y="517" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">2 ч на правку и повторы</text>
+<rect x="555" y="413" width="477" height="147" rx="20" fill="#192a3a" stroke="none" stroke-width="2"/>
+<text x="579" y="466" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="0" fill="#ffcf73">До выпуска</text>
+<text x="579" y="517" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">2 ч ожидания решения</text>
+<rect x="1046" y="413" width="477" height="147" rx="20" fill="#192a3a" stroke="none" stroke-width="2"/>
+<text x="1070" y="466" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="0" fill="#35efc2">В эксплуатации</text>
+<text x="1070" y="517" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">2 ч наблюдения</text>
+<text x="64" y="633" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="29" letter-spacing="0" fill="#c2d2e3">Два вызова стоили 5 и 2 ед., труд команды 20, проверки и инфраструктура 3. Итого 30 ед.</text>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">До TEST прошло 2 часа. До выпуска прошло 4 часа. Эффект оценивали ещё 2 часа.</text>
+</svg>

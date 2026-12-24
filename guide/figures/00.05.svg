@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="name description"><title id="name">От жалобы на очередь до проверки результата</title>
+<desc id="description">После изменения проверяют поведение программы и действия агента. Инженер выбирает сборку, а по наблюдениям уточняет условие отмены.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#101c29"/></linearGradient><linearGradient id="bar"><stop stop-color="#5eceff"/><stop offset=".6" stop-color="#35efc2"/><stop offset="1" stop-color="#ddf78d"/></linearGradient></defs><rect width="1600" height="820" fill="url(#bg)"/><rect x="64" y="146" width="1472" height="4" fill="url(#bar)"/>
+<text x="64" y="58" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2" fill="#35efc2">ПРОИЗВОДСТВО ПО     /     ОЧЕРЕДЬ CI</text>
+<text x="1536" y="58" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="0" fill="#c2d2e3">В.05</text>
+<text x="62" y="119" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0" fill="#f2f7ff">От жалобы на очередь до проверки результата</text>
+<rect x="64" y="193" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="90" y="240" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">01   Проблема</text>
+<text x="90" y="285" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Новая версия ждёт,</text>
+<text x="90" y="321" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">пока идёт старая</text>
+<rect x="581" y="193" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="607" y="240" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">02   Условие</text>
+<text x="607" y="285" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Можно отменить лишь</text>
+<text x="607" y="321" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">ожидающий запуск</text>
+<rect x="1098" y="193" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="1124" y="240" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">03   Изменение</text>
+<text x="1124" y="285" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Модель предлагает код,</text>
+<text x="1124" y="321" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">инструмент меняет файл</text>
+<polyline points="514,271 572,271" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M572 271 l-18 -10 l0 20Z"/>
+<polyline points="1031,271 1089,271" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1089 271 l-18 -10 l0 20Z"/>
+<polyline points="1317,350 1317,442" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1317 442 l10 -18 l-20 0Z"/>
+<rect x="64" y="451" width="438" height="156" rx="20" fill="#142e32" stroke="#35efc2" stroke-width="2"/>
+<text x="90" y="498" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">06   Наблюдение</text>
+<text x="90" y="543" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Стало ли ждать меньше?</text>
+<text x="90" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Все проверки на месте?</text>
+<rect x="581" y="451" width="438" height="156" rx="20" fill="#1a293a" stroke="#ffcf73" stroke-width="2"/>
+<text x="607" y="498" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#ffcf73">05   Выпуск</text>
+<text x="607" y="543" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">Инженер решает, какую</text>
+<text x="607" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">сборку можно включить</text>
+<rect x="1098" y="451" width="438" height="156" rx="20" fill="#1a293a" stroke="#58ceff" stroke-width="2"/>
+<text x="1124" y="498" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#58ceff">04   Проверка</text>
+<text x="1124" y="543" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">После отмены исполнитель</text>
+<text x="1124" y="579" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="27" letter-spacing="0" fill="#f2f7ff">не получил задание</text>
+<polyline points="572,529 514,529" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M514 529 l18 10 l0 -20Z"/>
+<polyline points="1089,529 1031,529" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#35efc2" d="M1031 529 l18 10 l0 -20Z"/>
+<polyline points="275,608 275,651 30,651 30,271 60,271" fill="none" stroke="#35efc2" stroke-width="4" stroke-linejoin="round" stroke-dasharray="9 10"/>
+<path fill="#35efc2" d="M60 271 l-18 -10 l0 20Z"/>
+<text x="64" y="412" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="30" letter-spacing="0" fill="#c2d2e3">Отдельно проверяем, какие действия разрешили агенту и что он выполнил.</text>
+<rect x="64" y="691" width="1472" height="83" rx="15" fill="#123336" stroke="none" stroke-width="2"/>
+<text x="96" y="744" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" letter-spacing="0" fill="#35efc2">Если стало быстрее за счёт пропуска нужной проверки, вернитесь к условию отмены.</text>
+</svg>
