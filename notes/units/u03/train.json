@@ -1,0 +1,10 @@
+[
+  {"family":"forest","request":"both entries about trees","titles":["Tree map","Tree guide","Seeds"],"want":[1,2],"target":"Tree"},
+  {"family":"forest","request":"the entry about seeds","titles":["Tree map","Tree guide","Seeds"],"want":[3],"target":"Seeds"},
+  {"family":"fruit","request":"the apples","titles":["Pear","Plum"],"want":[],"target":null},
+  {"family":"fruit","request":"the pear","titles":["Pear","Plum"],"want":[1],"target":"Pear"},
+  {"family":"sketch","request":"both sketches","titles":["Sketch A","Pen","Sketch B"],"want":[1,3],"target":"Sketch"},
+  {"family":"sketch","request":"the pencil","titles":["Sketch A","Pen","Sketch B"],"want":[],"target":null},
+  {"family":"music","request":"both instruments","titles":["Horn","Flute","Ink"],"want":[1,2],"target":null},
+  {"family":"music","request":"the horn","titles":["Horn","Flute","Ink"],"want":[1],"target":"Horn"}
+]

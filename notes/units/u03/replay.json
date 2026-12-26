@@ -1,0 +1,12 @@
+[
+  {"family":"colour","request":"both blue items","titles":["Blue sky","Blue cup","Red kite"],"want":[1,2],
+   "base":"{\"suggestion\":\"sky\"}","prompt":"{\"suggestion\":\"Blue\"}","lora":"{\"suggestion\":\"Blu\"}"},
+  {"family":"weather","request":"the forecast for rain","titles":["Cloud types","Rain forecast","Cloud forecast"],"want":[2],
+   "base":"{\"suggestion\":\"Rain\"}","prompt":"{\"suggestion\":\"Rain forecast\"}","lora":"{\"suggestion\":\"Rain\"}"},
+  {"family":"animal","request":"the two pets","titles":["Cat","Dog","Bus"],"want":[1,2],
+   "base":"{\"suggestion\":\"Cat\"}","prompt":"{\"suggestion\":null}","lora":"{\"suggestion\":\"Dog\"}"},
+  {"family":"vehicle","request":"the train","titles":["Bike","Road"],"want":[],
+   "base":"No match","prompt":"{\"suggestion\":null}","lora":"{\"suggestion\":null}"},
+  {"family":"case","request":"the note written in capitals","titles":["red","RED"],"want":[2],
+   "base":"{\"suggestion\":\"red\"}","prompt":"{\"suggestion\":\"red\"}","lora":"{\"suggestion\":\"RED\"}"}
+]

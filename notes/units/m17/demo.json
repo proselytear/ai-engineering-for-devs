@@ -1,0 +1,9 @@
+[
+  {"q":"","notes":[["Cache  key","  trace  "]],"expected":[400,[]],"altered":[200,[]]},
+  {"q":"Map","notes":[["HashMap","v1"],["Index","Map"],["MapView","v2"]],
+   "expected":[200,[2,4]],"altered":[200,[2,3,4]]},
+  {"q":"Sql","notes":[["sqlFile","v3"],["RunSql","v4"],["Order","v5"]],
+   "expected":[200,[6]],"altered":[200,[5,6]]},
+  {"q":"Log","notes":[["ApiLogFile","v6"],["Queue","v7"],["Logger","v8"]],
+   "expected":[200,[8,10]],"altered":[200,[10]]}
+]

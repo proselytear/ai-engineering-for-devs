@@ -1,0 +1,317 @@
+[
+  {
+    "step": "POST-01",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": []
+  },
+  {
+    "step": "POST-02",
+    "method": "POST",
+    "path": "/notes",
+    "request": {
+      "title": "Лист",
+      "body": "  текст  "
+    },
+    "handler": "create",
+    "status": 201,
+    "response": {
+      "id": 1,
+      "title": "Лист",
+      "body": "  текст  "
+    }
+  },
+  {
+    "step": "POST-03",
+    "method": "POST",
+    "path": "/notes",
+    "request": {
+      "title": "Маяк",
+      "body": "контроль"
+    },
+    "handler": "create",
+    "status": 201,
+    "response": {
+      "id": 2,
+      "title": "Маяк",
+      "body": "контроль"
+    }
+  },
+  {
+    "step": "POST-04",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "title": "Лист",
+        "body": "  текст  "
+      },
+      {
+        "id": 2,
+        "title": "Маяк",
+        "body": "контроль"
+      }
+    ]
+  },
+  {
+    "step": "POST-05",
+    "method": "POST",
+    "path": "/notes",
+    "request": {
+      "title": 7,
+      "body": "  текст  "
+    },
+    "handler": "create",
+    "status": 400,
+    "response": null
+  },
+  {
+    "step": "POST-06",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "title": "Лист",
+        "body": "  текст  "
+      },
+      {
+        "id": 2,
+        "title": "Маяк",
+        "body": "контроль"
+      }
+    ]
+  },
+  {
+    "step": "POST-07",
+    "method": "POST",
+    "path": "/notes",
+    "request": {
+      "title": "  ",
+      "body": "  текст  "
+    },
+    "handler": "create",
+    "status": 201,
+    "response": {
+      "id": 3,
+      "title": "  ",
+      "body": "  текст  "
+    }
+  },
+  {
+    "step": "POST-08",
+    "method": "GET",
+    "path": "/notes/3",
+    "request": null,
+    "handler": "get",
+    "status": 200,
+    "response": {
+      "id": 3,
+      "title": "  ",
+      "body": "  текст  "
+    }
+  },
+  {
+    "step": "POST-09",
+    "method": "GET",
+    "path": "/notes/2",
+    "request": null,
+    "handler": "get",
+    "status": 200,
+    "response": {
+      "id": 2,
+      "title": "Маяк",
+      "body": "контроль"
+    }
+  },
+  {
+    "step": "POST-10",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "title": "Лист",
+        "body": "  текст  "
+      },
+      {
+        "id": 2,
+        "title": "Маяк",
+        "body": "контроль"
+      },
+      {
+        "id": 3,
+        "title": "  ",
+        "body": "  текст  "
+      }
+    ]
+  },
+  {
+    "step": "PUT-01",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": []
+  },
+  {
+    "step": "PUT-02",
+    "method": "POST",
+    "path": "/notes",
+    "request": {
+      "title": "Лист",
+      "body": "  текст  "
+    },
+    "handler": "create",
+    "status": 201,
+    "response": {
+      "id": 1,
+      "title": "Лист",
+      "body": "  текст  "
+    }
+  },
+  {
+    "step": "PUT-03",
+    "method": "POST",
+    "path": "/notes",
+    "request": {
+      "title": "Маяк",
+      "body": "контроль"
+    },
+    "handler": "create",
+    "status": 201,
+    "response": {
+      "id": 2,
+      "title": "Маяк",
+      "body": "контроль"
+    }
+  },
+  {
+    "step": "PUT-04",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "title": "Лист",
+        "body": "  текст  "
+      },
+      {
+        "id": 2,
+        "title": "Маяк",
+        "body": "контроль"
+      }
+    ]
+  },
+  {
+    "step": "PUT-05",
+    "method": "PUT",
+    "path": "/notes/1",
+    "request": {
+      "title": 7,
+      "body": "  текст  "
+    },
+    "handler": "replace",
+    "status": 400,
+    "response": null
+  },
+  {
+    "step": "PUT-06",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "title": "Лист",
+        "body": "  текст  "
+      },
+      {
+        "id": 2,
+        "title": "Маяк",
+        "body": "контроль"
+      }
+    ]
+  },
+  {
+    "step": "PUT-07",
+    "method": "PUT",
+    "path": "/notes/1",
+    "request": {
+      "title": "  ",
+      "body": "  текст  "
+    },
+    "handler": "replace",
+    "status": 200,
+    "response": {
+      "id": 1,
+      "title": "  ",
+      "body": "  текст  "
+    }
+  },
+  {
+    "step": "PUT-08",
+    "method": "GET",
+    "path": "/notes/1",
+    "request": null,
+    "handler": "get",
+    "status": 200,
+    "response": {
+      "id": 1,
+      "title": "  ",
+      "body": "  текст  "
+    }
+  },
+  {
+    "step": "PUT-09",
+    "method": "GET",
+    "path": "/notes/2",
+    "request": null,
+    "handler": "get",
+    "status": 200,
+    "response": {
+      "id": 2,
+      "title": "Маяк",
+      "body": "контроль"
+    }
+  },
+  {
+    "step": "PUT-10",
+    "method": "GET",
+    "path": "/notes",
+    "request": null,
+    "handler": "list",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "title": "  ",
+        "body": "  текст  "
+      },
+      {
+        "id": 2,
+        "title": "Маяк",
+        "body": "контроль"
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "api": "0.31.1",
+  "server": "127.0.0.1:11434",
+  "ctx": 2048,
+  "max_output": 192,
+  "temperature": 0,
+  "parallel_clients": 1,
+  "samples": {
+    "qwen3.5:4b": {
+      "requested": "qwen3.5:4b",
+      "reported": "qwen3.5:4b",
+      "server": "127.0.0.1:11434",
+      "catalog_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_sha256": "65f7e2438977dbca6f49faafc3583ed7b52c500ed5274563b01a5a4694ed3f62",
+      "client_ms": 2775,
+      "prompt_tokens": 248,
+      "output_tokens": 90,
+      "done_reason": "stop",
+      "answer": "**Редакция:** B1. Фильтр заметок  \n**Определяющая фраза:** «Если q непустой, в выборку входят заметки, где title содержит q с учётом регистра».  \n\nДля ответа на вопросы: при `q=java` попадёт только id 2 (Java не совпадает из-за регистросensitivity), а GET /notes без параметра возвращает полный список.",
+      "total_duration_ms": 2774.94,
+      "load_duration_ms": 1543.82,
+      "prompt_eval_duration_ms": 211.74,
+      "eval_duration_ms": 1017.26,
+      "loaded_bytes": 3036665609,
+      "vram_bytes": 3036665609,
+      "loaded_ctx": 2048,
+      "loaded_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    },
+    "qwen2.5-coder:7b": {
+      "requested": "qwen2.5-coder:7b",
+      "reported": "qwen2.5-coder:7b",
+      "server": "127.0.0.1:11434",
+      "catalog_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "prompt_sha256": "65f7e2438977dbca6f49faafc3583ed7b52c500ed5274563b01a5a4694ed3f62",
+      "client_ms": 16724,
+      "prompt_tokens": 302,
+      "output_tokens": 192,
+      "done_reason": "length",
+      "answer": "**Редакция:**  \nGET /notes без параметра `q` возвращает прежний список заметок. Если параметр `q` не пустой, в выборку попадают заметки, где поле `title` содержит значение `q` с учётом регистра. Поле `body` не участвует в поиске. Порядок результатов сохраняется по возрастанию `id`.\n\n**Фраза, определяющая результат:**  \nЕсли параметр `q` не пустой, в выборку попадают заметки, где поле `title` содержит значение `q` с учётом регистра.\n\n**Дополнительная информация для q=java и q=Java:**\n- Для `q=java`: Заметка с id=1 (\"Java\", \"java\") попадёт в выдачу.\n- Для `q=Java",
+      "total_duration_ms": 16723.47,
+      "load_duration_ms": 13804.09,
+      "prompt_eval_duration_ms": 495.72,
+      "eval_duration_ms": 2419.69,
+      "loaded_bytes": 4573552966,
+      "vram_bytes": 4573552966,
+      "loaded_ctx": 2048,
+      "loaded_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "controls": "По одному последовательному вызову на профиль. Прогрев не выделялся. Параллельная нагрузка вне опыта неизвестна."
+}

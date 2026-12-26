@@ -1,0 +1,5 @@
+POST /notes
+{"title":"  ","body":"draft"}
+
+HTTP 201
+{"id":1,"title":"  ","body":"draft"}

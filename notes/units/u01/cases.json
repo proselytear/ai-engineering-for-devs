@@ -1,0 +1,12 @@
+{
+  "title": "Java",
+  "queries": ["av", "Av"],
+  "hidden": [1, 2],
+  "rows": {"Y": [0, 1], "N": [1, 0], "?": [1, 1]},
+  "controls": [
+    {"q": "av", "top_p": 0.4, "proposed": "Y", "allowed": true,  "correct": true},
+    {"q": "Av", "top_p": 0.4, "proposed": "N", "allowed": false, "correct": true},
+    {"q": "Av", "top_p": 0.4, "proposed": "Y", "allowed": true,  "correct": false},
+    {"q": "Av", "top_p": 0.8, "proposed": "N", "allowed": true,  "correct": true}
+  ]
+}

@@ -1,0 +1,77 @@
+diff --git a/src/main/java/notes/NotesController.java b/src/main/java/notes/NotesController.java
+--- a/src/main/java/notes/NotesController.java
++++ b/src/main/java/notes/NotesController.java
+@@ -5,6 +5,7 @@
+ import java.util.concurrent.ConcurrentSkipListMap;
+ import java.util.concurrent.atomic.AtomicLong;
+ import org.springframework.http.HttpStatus;
++import org.springframework.util.MultiValueMap;
+ import org.springframework.web.bind.annotation.DeleteMapping;
+ import org.springframework.web.bind.annotation.GetMapping;
+ import org.springframework.web.bind.annotation.PathVariable;
+@@ -12,6 +13,7 @@
+ import org.springframework.web.bind.annotation.PutMapping;
+ import org.springframework.web.bind.annotation.RequestBody;
+ import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RequestParam;
+ import org.springframework.web.bind.annotation.ResponseStatus;
+ import org.springframework.web.bind.annotation.RestController;
+ import org.springframework.web.server.ResponseStatusException;
+@@ -25,8 +27,22 @@
+     private final AtomicLong nextId = new AtomicLong(1);
+ 
+     @GetMapping
+-    public List<Note> list() {
+-        return List.copyOf(notes.values());
++    public List<Note> list(@RequestParam MultiValueMap<String, String> params) {
++        String q = optionalValue(params, "q");
++        return notes.values().stream()
++                .filter(note -> q == null || note.title().contains(q))
++                .toList();
++    }
++
++    private static String optionalValue(MultiValueMap<String, String> params, String name) {
++        List<String> values = params.get(name);
++        if (values == null) {
++            return null;
++        }
++        if (values.size() != 1 || values.get(0).isEmpty()) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++        }
++        return values.get(0);
+     }
+ 
+     @GetMapping("/{id}")
+diff --git a/src/test/java/notes/NotesApiTest.java b/src/test/java/notes/NotesApiTest.java
+--- a/src/test/java/notes/NotesApiTest.java
++++ b/src/test/java/notes/NotesApiTest.java
+@@ -95,4 +95,29 @@
+         create("Ещё", "");
+         api.perform(get("/notes/2")).andExpect(status().isOk());
+     }
++
++    @Test
++    void filtersCaseSensitiveSubstringsOfTitleInIdOrder() throws Exception {
++        create("Мой Git", "");
++        create("git", "");
++        create("CLI", "Git");
++        create("GitHub", "");
++        api.perform(get("/notes").param("q", "Git")).andExpect(status().isOk())
++                .andExpect(jsonPath("$.length()").value(2))
++                .andExpect(jsonPath("$[0].id").value(1))
++                .andExpect(jsonPath("$[1].id").value(4));
++        api.perform(get("/notes").param("q", "GIT")).andExpect(status().isOk())
++                .andExpect(jsonPath("$").isEmpty());
++        api.perform(get("/notes").param("q", " "))
++                .andExpect(jsonPath("$.length()").value(1))
++                .andExpect(jsonPath("$[0].id").value(1));
++        api.perform(get("/notes")).andExpect(jsonPath("$.length()").value(4));
++    }
++
++    @Test
++    void distinguishesEmptyFilterFromNoFilter() throws Exception {
++        api.perform(get("/notes")).andExpect(status().isOk());
++        api.perform(get("/notes").param("q", "")).andExpect(status().isBadRequest());
++        api.perform(get("/notes").param("q", "A", "B")).andExpect(status().isBadRequest());
++    }
+ }

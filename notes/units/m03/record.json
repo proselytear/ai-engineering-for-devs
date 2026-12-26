@@ -1,0 +1,16 @@
+{
+  "version": "START",
+  "write": {
+    "method": "POST",
+    "path": "/notes",
+    "request": {"title": "  ", "body": "draft"},
+    "status": 201,
+    "response": {"id": 1, "title": "  ", "body": "draft"}
+  },
+  "read": {
+    "method": "GET",
+    "path": "/notes/1",
+    "status": 200,
+    "response": {"id": 1, "title": "  ", "body": "draft"}
+  }
+}

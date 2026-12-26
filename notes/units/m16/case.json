@@ -1,0 +1,28 @@
+{
+  "target": {
+    "feature_trace_id": "B",
+    "spec_rev": "B1",
+    "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "runs": {"B-self": "a1", "B-review": "r2"}
+  },
+  "reports": [
+    {
+      "task_id": "B-self",
+      "run_id": "a1",
+      "feature_trace_id": "B",
+      "spec_rev": "B1",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "outcome": "succeeded",
+      "answer": "Для q=Cat заголовок MyCat подходит, Mycat нет. Думаю, B1 выполнено."
+    },
+    {
+      "task_id": "B-review",
+      "run_id": "r2",
+      "feature_trace_id": "B",
+      "spec_rev": "B1",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "outcome": "succeeded",
+      "answer": "В условии есть второе сравнение с body через ИЛИ. При title=Other и body=Cat запись пройдёт, хотя B1 разрешает искать только в title."
+    }
+  ]
+}

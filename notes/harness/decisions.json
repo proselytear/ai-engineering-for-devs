@@ -1,0 +1,17 @@
+{
+  "A": {
+    "spec_rev": "A1",
+    "source": "harness/specs/A1.md",
+    "sha256": "69dac585fb93d16ab9d0d24db9e5b72769bf2796ff29c6f83898a69e7c2ba34a"
+  },
+  "B": {
+    "spec_rev": "B1",
+    "source": "harness/specs/B1.md",
+    "sha256": "470358e0834b20ba427b285a5695af64c2d192ee4c7f605b5eaffeb0c163fa60"
+  },
+  "C": {
+    "spec_rev": "C1",
+    "source": "harness/specs/C1.md",
+    "sha256": "6f7f70e1975fcb05613826cf47ba6389492e4afc03b95fb4d710024d98027dac"
+  }
+}

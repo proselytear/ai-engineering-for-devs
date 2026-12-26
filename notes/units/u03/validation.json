@@ -1,0 +1,7 @@
+[
+  {"family": "time", "request": "the morning entry", "titles": ["Morning", "Night"], "want": [1], "target": "Morning"},
+  {"family": "time", "request": "the midday entry", "titles": ["Morning", "Night"], "want": [], "target": null},
+  {"family": "insects", "request": "the bee and the fly", "titles": ["Bee", "Fly", "Ant"], "want": [1, 2], "target": null},
+  {"family": "insects", "request": "the ant", "titles": ["Bee", "Fly", "Ant"], "want": [3], "target": "Ant"},
+  {"family": "sport", "request": "all the ball games", "titles": ["Ball game A", "Run", "Ball game B"], "want": [1, 3], "target": "Ball"}
+]

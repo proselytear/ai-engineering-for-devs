@@ -1,0 +1,84 @@
+diff --git a/src/main/java/notes/NotesController.java b/src/main/java/notes/NotesController.java
+--- a/src/main/java/notes/NotesController.java
++++ b/src/main/java/notes/NotesController.java
+@@ -41,7 +41,7 @@
+     @PostMapping
+     @ResponseStatus(HttpStatus.CREATED)
+     public Note create(@RequestBody JsonNode input) {
+-        String title = readString(input, "title");
++        String title = titleOf(input);
+         String body = readString(input, "body");
+         Note note = new Note(nextId.getAndIncrement(), title, body);
+         notes.put(note.id(), note);
+@@ -50,7 +50,7 @@
+ 
+     @PutMapping("/{id}")
+     public Note replace(@PathVariable long id, @RequestBody JsonNode input) {
+-        String title = readString(input, "title");
++        String title = titleOf(input);
+         String body = readString(input, "body");
+         Note note = new Note(id, title, body);
+         if (notes.replace(id, note) == null) {
+@@ -67,6 +67,22 @@
+         }
+     }
+ 
++    private static String titleOf(JsonNode input) {
++        String title = readString(input, "title");
++        int start = 0;
++        int end = title.length();
++        while (start < end && title.charAt(start) == ' ') {
++            start++;
++        }
++        while (end > start && title.charAt(end - 1) == ' ') {
++            end--;
++        }
++        if (start == end) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++        }
++        return title.substring(start, end);
++    }
++
+     private static String readString(JsonNode input, String field) {
+         if (!input.path(field).isTextual()) {
+             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+diff --git a/src/test/java/notes/NotesApiTest.java b/src/test/java/notes/NotesApiTest.java
+--- a/src/test/java/notes/NotesApiTest.java
++++ b/src/test/java/notes/NotesApiTest.java
+@@ -63,4 +63,36 @@
+                 .andExpect(jsonPath("$[0].title").value("Исходная"))
+                 .andExpect(jsonPath("$[0].body").value("Текст"));
+     }
++
++    @Test
++    void trimsOnlyAsciiSpacesAroundTitleOnBothPaths() throws Exception {
++        create("  Git  CLI ", "  body  ");
++        api.perform(get("/notes/1"))
++                .andExpect(jsonPath("$.title").value("Git  CLI"))
++                .andExpect(jsonPath("$.body").value("  body  "));
++        String title = "\tA  B\u00A0";
++        api.perform(put("/notes/1").contentType(APPLICATION_JSON)
++                        .content(payload(" " + title + "   ", "  update ")))
++                .andExpect(status().isOk());
++        api.perform(get("/notes/1"))
++                .andExpect(jsonPath("$.title").value(title))
++                .andExpect(jsonPath("$.body").value("  update "));
++    }
++
++    @Test
++    void rejectsBlankTitlesWithoutWritingOrConsumingAnId() throws Exception {
++        create("Было", "Текст");
++        for (String title : new String[] {"", "  "}) {
++            String invalid = payload(title, "Новое значение");
++            api.perform(post("/notes").contentType(APPLICATION_JSON).content(invalid))
++                    .andExpect(status().isBadRequest());
++            api.perform(put("/notes/1").contentType(APPLICATION_JSON).content(invalid))
++                    .andExpect(status().isBadRequest());
++            api.perform(get("/notes")).andExpect(jsonPath("$.length()").value(1))
++                    .andExpect(jsonPath("$[0].title").value("Было"))
++                    .andExpect(jsonPath("$[0].body").value("Текст"));
++        }
++        create("Ещё", "");
++        api.perform(get("/notes/2")).andExpect(status().isOk());
++    }
+ }

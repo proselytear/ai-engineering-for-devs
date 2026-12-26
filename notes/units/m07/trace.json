@@ -1,0 +1,59 @@
+{
+  "initial": [],
+  "steps": [
+    {
+      "op": "POST /notes",
+      "request": {"title": "  Первая  строка  ", "body": "  черновик  "},
+      "status": 201,
+      "reply": {"id": 1, "title": "Первая  строка", "body": "  черновик  "},
+      "get": [
+        {"id": 1, "title": "Первая  строка", "body": "  черновик  "}
+      ]
+    },
+    {
+      "op": "POST /notes",
+      "request": {"title": "  ", "body": "лишняя запись"},
+      "status": 400,
+      "get": [
+        {"id": 1, "title": "Первая  строка", "body": "  черновик  "}
+      ]
+    },
+    {
+      "op": "POST /notes",
+      "request": {"title": "", "body": "пустой заголовок"},
+      "status": 400,
+      "get": [
+        {"id": 1, "title": "Первая  строка", "body": "  черновик  "}
+      ]
+    },
+    {
+      "op": "POST /notes",
+      "request": {"title": "Рядом", "body": ""},
+      "status": 201,
+      "reply": {"id": 2, "title": "Рядом", "body": ""},
+      "get": [
+        {"id": 1, "title": "Первая  строка", "body": "  черновик  "},
+        {"id": 2, "title": "Рядом", "body": ""}
+      ]
+    },
+    {
+      "op": "PUT /notes/1",
+      "request": {"title": "  ", "body": "потеря черновика"},
+      "status": 400,
+      "get": [
+        {"id": 1, "title": "Первая  строка", "body": "  черновик  "},
+        {"id": 2, "title": "Рядом", "body": ""}
+      ]
+    },
+    {
+      "op": "PUT /notes/1",
+      "request": {"title": "  \tПлан  дня  ", "body": "  новая версия  "},
+      "status": 200,
+      "reply": {"id": 1, "title": "\tПлан  дня", "body": "  новая версия  "},
+      "get": [
+        {"id": 1, "title": "\tПлан  дня", "body": "  новая версия  "},
+        {"id": 2, "title": "Рядом", "body": ""}
+      ]
+    }
+  ]
+}

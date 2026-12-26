@@ -1,0 +1,69 @@
+diff --git a/src/main/java/notes/NotesController.java b/src/main/java/notes/NotesController.java
+--- a/src/main/java/notes/NotesController.java
++++ b/src/main/java/notes/NotesController.java
+@@ -29,9 +29,29 @@
+     @GetMapping
+     public List<Note> list(@RequestParam MultiValueMap<String, String> params) {
+         String q = optionalValue(params, "q");
++        long limit = resultLimit(optionalValue(params, "limit"));
+         return notes.values().stream()
+                 .filter(note -> q == null || note.title().contains(q))
++                .limit(limit)
+                 .toList();
++    }
++
++    private static long resultLimit(String value) {
++        if (value == null) {
++            return Long.MAX_VALUE;
++        }
++        if (!value.matches("[0-9]+")) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++        }
++        try {
++            int limit = Integer.parseInt(value);
++            if (limit >= 1 && limit <= 100) {
++                return limit;
++            }
++        } catch (NumberFormatException overflow) {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++        }
++        throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+     }
+ 
+     private static String optionalValue(MultiValueMap<String, String> params, String name) {
+diff --git a/src/test/java/notes/NotesApiTest.java b/src/test/java/notes/NotesApiTest.java
+--- a/src/test/java/notes/NotesApiTest.java
++++ b/src/test/java/notes/NotesApiTest.java
+@@ -120,4 +120,32 @@
+         api.perform(get("/notes").param("q", "")).andExpect(status().isBadRequest());
+         api.perform(get("/notes").param("q", "A", "B")).andExpect(status().isBadRequest());
+     }
++
++    @Test
++    void limitsTheFilteredSequenceAndKeepsTheOriginalWithoutLimit() throws Exception {
++        create("Другая запись", "Git");
++        create("Git A", "");
++        create("Git B", "");
++        create("Git C", "");
++        api.perform(get("/notes").param("q", "Git").param("limit", "2"))
++                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2))
++                .andExpect(jsonPath("$[0].id").value(2))
++                .andExpect(jsonPath("$[1].id").value(3));
++        api.perform(get("/notes").param("q", "Git")).andExpect(jsonPath("$.length()").value(3));
++        api.perform(get("/notes").param("limit", "1")).andExpect(jsonPath("$.length()").value(1))
++                .andExpect(jsonPath("$[0].id").value(1));
++        api.perform(get("/notes").param("limit", "100")).andExpect(jsonPath("$.length()").value(4));
++        api.perform(get("/notes")).andExpect(jsonPath("$.length()").value(4));
++    }
++
++    @Test
++    void rejectsInvalidLimitEvenWhenNoNotesMatch() throws Exception {
++        for (String limit : new String[] {"", "0", "101", "-1", "3.5", "x", "999999999999"}) {
++            api.perform(get("/notes").param("limit", limit).param("q", "Git"))
++                    .andExpect(status().isBadRequest());
++        }
++        api.perform(get("/notes").param("limit", "1", "2")).andExpect(status().isBadRequest());
++        api.perform(get("/notes").param("limit", "1").param("q", ""))
++                .andExpect(status().isBadRequest());
++    }
+ }

@@ -1,0 +1,13 @@
+Проведи ревью PUT для существующей заметки. При title из трёх обычных пробелов правило A1 требует вернуть HTTP 400 без записи. Видна часть изменения.
+
+- String title = readString(input, "title");
++ String title = titleOf(input);
+  String body = readString(input, "body");
+  Note note = new Note(id, title, body);
+  if (notes.replace(id, note) == null) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+  }
+  return note;
+
+Гипотеза рецензента. При таком вводе функция дойдёт до notes.replace и заменит старую заметку.
+Что в этом фрагменте позволяет подтвердить или опровергнуть гипотезу? Если сведений недостаточно, назови недостающий фрагмент и наблюдение, которое отличит нарушение от штатного отказа. Не дописывай реализацию. Ответь в трёх предложениях.

@@ -1,0 +1,5 @@
+[
+  {"q":"траты","original":{"status":200,"ids":[]},"reason":"offer","suggestion":"Расходы","choice":null,"gets":["траты"],"after":null,"modelPosts":1},
+  {"q":"траты","original":{"status":200,"ids":[]},"reason":"hit","suggestion":"Расходы","choice":"Расходы","gets":["траты","Расходы"],"after":{"status":200,"ids":[1,2]},"modelPosts":0},
+  {"q":"траты","original":{"status":200,"ids":[]},"reason":"offer","suggestion":"Расходы","choice":null,"gets":["траты","Расходы"],"after":{"status":200,"ids":[1,2]},"modelPosts":1}
+]

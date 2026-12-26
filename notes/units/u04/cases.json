@@ -1,0 +1,29 @@
+{
+  "titles": ["Расходы за май", "Расходы за март", "Поездки за май"],
+  "body": "траты",
+  "tasks": {
+    "pair": {"q": "траты", "target": [1, 2]},
+    "single": {"q": "траты в марте", "target": [2]},
+    "impossible": {"q": "мартовские расходы и майские поездки", "target": [2, 3]},
+    "absent": {"q": "налоги", "target": []}
+  },
+  "transfers": {
+    "pets": {"q":"the two pets","target":[1,2],"titles":["Cat","Dog","Bus"],"bodies":["","",""]},
+    "next": {"q":"ЛИ","target":[1],"titles":["Лист","лист","Окно"],"bodies":["Верх","Низ","Ли"]}
+  },
+  "examples": [
+    ["pair", "{\"suggestion\":\"Расходы\"}", "offer", true],
+    ["pair", "{\"suggestion\":\"май\"}", "offer", false],
+    ["pair", "{\"suggestion\":\"расходы\"}", "unmatched", false],
+    ["pair", "{\"suggestion\":null}", "none", false],
+    ["pair", "{\"suggestion\":\"\"}", "invalid", false],
+    ["pair", "{\"suggestion\":true}", "invalid", false],
+    ["pair", "{\"suggestion\":null,\"q\":\"Расходы\"}", "invalid", false],
+    ["pair", "{\"suggestion\":null,\"suggestion\":\"Расходы\"}", "invalid", false],
+    ["pair", "{}", "invalid", false],
+    ["single", "{\"suggestion\":\"март\"}", "offer", true],
+    ["impossible", "{\"suggestion\":null}", "none", true],
+    ["impossible", "{\"suggestion\":\"за м\"}", "offer", false],
+    ["absent", "{\"suggestion\":null}", "none", true]
+  ]
+}

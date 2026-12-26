@@ -1,0 +1,11 @@
+{
+  "put_body": "  вторая версия  ",
+  "observations": [
+    {"status":201,"reply":{"id":1,"title":"Обзор  API","body":"  первая версия  "},"after":[{"id":1,"title":"Обзор  API","body":"  первая версия  "}]},
+    {"status":400,"after":[{"id":1,"title":"Обзор  API","body":"  первая версия  "}]},
+    {"status":400,"after":[{"id":1,"title":"Обзор  API","body":"  первая версия  "}]},
+    {"status":400,"after":[{"id":1,"title":"Обзор  API","body":"  первая версия  "}]},
+    {"status":400,"after":[{"id":1,"title":"Обзор  API","body":"отказ замены"}]},
+    {"status":200,"reply":{"id":1,"title":"\tИтог  API","body":"  вторая версия  "},"after":[{"id":1,"title":"\tИтог  API","body":"  вторая версия  "}]}
+  ]
+}

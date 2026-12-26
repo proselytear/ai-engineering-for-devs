@@ -1,0 +1,33 @@
+# Только для lab.py. Нет портов хоста, внешней сети и каталога с документами.
+services:
+  db:
+    image: postgres:18-alpine
+    network_mode: none
+    logging: {driver: "none"}
+    tmpfs:
+      - /var/lib/postgresql:uid=70,gid=70,mode=0700
+    environment:
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=trust"
+      POSTGRES_PASSWORD_FILE: /dev/shm/init
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' >/dev/shm/init)
+        exec docker-entrypoint.sh postgres -c listen_addresses=127.0.0.1 -c log_min_error_statement=panic
+  vault:
+    image: hashicorp/vault:2.2.0
+    network_mode: service:db
+    logging: {driver: "none"}
+    user: vault
+    environment:
+      HOME: /dev/shm
+      VAULT_ADDR: http://127.0.0.1:8200
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - exec vault server -dev -dev-listen-address=127.0.0.1:8200 >/dev/null 2>&1
+  reader:
+    image: postgres:18-alpine
+    network_mode: service:db
+    user: postgres
+    logging: {driver: "none"}
+    entrypoint: ["sleep", "600"]

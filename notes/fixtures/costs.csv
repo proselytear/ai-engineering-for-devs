@@ -1,0 +1,7 @@
+unit,category,run_id,work_min,wait_min,expense,outcome
+m08,product,issue-1,8,0,0,approved-B1
+m11,harness,rule-1,20,1,0,review
+m11,study,experiment-1,5,4,?,observed
+m16,product,proposal-1,10,3,0.12,returned
+m16,product,proposal-2,7,2,0.09,accepted
+m18,product,restore-1,4,1,0,checked

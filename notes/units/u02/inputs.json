@@ -1,0 +1,25 @@
+{
+  "revision": "B1",
+  "queries": ["av", "Av"],
+  "notes": [
+    {"id": 1, "title": "Java", "body": "memo"},
+    {"id": 2, "title": "Avro", "body": "av"},
+    {"id": 3, "title": "Travel", "body": "Av"},
+    {"id": 4, "title": "SQL", "body": "Java Avro"}
+  ],
+  "padding": " read only",
+  "repetitions": 24,
+  "reserve": {"label": 1, "ids": 24},
+  "fixture": {
+    "input": 104,
+    "cap": 128,
+    "deadline_ms": 500,
+    "budget_mib": 900,
+    "responses": [
+      {"q": "av", "answer": "[1,3]", "total_ms": 460, "peak_mib": 810, "pass": true},
+      {"q": "av", "answer": "[1]", "total_ms": 120, "peak_mib": 690, "pass": false},
+      {"q": "Av", "answer": "[2]", "total_ms": 520, "peak_mib": 730, "pass": false},
+      {"q": "Av", "answer": "[2]", "total_ms": 450, "peak_mib": 910, "pass": false}
+    ]
+  }
+}

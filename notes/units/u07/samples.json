@@ -1,0 +1,15 @@
+{
+  "notes": [
+    {"id": 1, "title": "API", "body": ""},
+    {"id": 2, "title": "api", "body": ""}
+  ],
+  "get": {"PI": [1], "pi": [2], "AP": [1], "ap": [2], "API": [1], "api": [2]},
+  "predictions": {"PI": [1], "pi": [2], "AP": [1], "ap": [2], "API": [1], "api": [2]},
+  "why": "По B1 в title нужна подстрока с тем же регистром.",
+  "simulated": {
+    "full": {"in_tokens": 180, "out_tokens": 30, "client_ms": 900},
+    "short": {"in_tokens": 110, "out_tokens": 30, "client_ms": 700},
+    "cut": {"in_tokens": 100, "out_tokens": 30, "client_ms": 650},
+    "fixed": {"in_tokens": 104, "out_tokens": 30, "client_ms": 680}
+  }
+}

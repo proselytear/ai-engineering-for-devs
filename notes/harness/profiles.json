@@ -1,0 +1,4 @@
+{
+  "manual": {"version": 1, "role": "reader", "skill": "review.md", "model": "qwen3.5:4b", "tools": ["read"], "budget": 1},
+  "auto":   {"version": 2, "role": "reader", "skill": "review.md", "model": "qwen3.5:4b", "tools": ["read"], "budget": 1}
+}

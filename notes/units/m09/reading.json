@@ -1,0 +1,30 @@
+{
+  "proposal": {
+    "label": "p1",
+    "name": "read_spec",
+    "arguments": {
+      "rev": "B1"
+    }
+  },
+  "calls": [
+    {
+      "id": 2,
+      "label": "p1",
+      "name": "read_spec",
+      "arguments": {
+        "rev": "B1"
+      }
+    }
+  ],
+  "reply": {
+    "id": 2,
+    "source": "harness/specs/B1.md",
+    "rev": "B1",
+    "text": "# B1. Фильтр заметок\n\nGET /notes без q возвращает прежний список. Пустой q даёт HTTP 400.\nЕсли q непустой, в выборку входят заметки, где title содержит q с учётом регистра.\nПоле body в поиске не участвует. Порядок по возрастанию id сохраняется.\n"
+  },
+  "next": {
+    "source": "harness/specs/B1.md",
+    "rev": "B1",
+    "quote": "Если q непустой, в выборку входят заметки, где title содержит q с учётом регистра."
+  }
+}

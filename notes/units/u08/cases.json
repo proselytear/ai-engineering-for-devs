@@ -1,0 +1,18 @@
+{
+  "api": {
+    "q": "API",
+    "notes": [
+      {"id": 1, "title": "API", "body": ""},
+      {"id": 2, "title": "api", "body": ""}
+    ],
+    "expected": [1]
+  },
+  "other": {
+    "q": "Git",
+    "notes": [
+      {"id": 1, "title": "git", "body": "Git"},
+      {"id": 2, "title": "My Git", "body": ""}
+    ],
+    "expected": [2]
+  }
+}

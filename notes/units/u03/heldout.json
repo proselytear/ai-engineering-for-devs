@@ -1,0 +1,8 @@
+[
+  {"family":"places","request":"both beach destinations","titles":["Beach east","City","Beach west"],"want":[1,3]},
+  {"family":"parts","request":"the keyboard","titles":["Screen","Keyboard","Mouse"],"want":[2]},
+  {"family":"shapes","request":"the triangles","titles":["Square","Circle"],"want":[]},
+  {"family":"clothes","request":"both pieces of clothing","titles":["Hat","Key","Sock"],"want":[1,3]},
+  {"family":"space","request":"the moon in capital letters","titles":["Moon","MOON"],"want":[2]},
+  {"family":"art","request":"both studies","titles":["Study oil","Study ink","Pastel"],"want":[1,2]}
+]

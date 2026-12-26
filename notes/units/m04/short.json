@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "model": "qwen3.5:4b",
+    "think": false,
+    "stream": false,
+    "options": {
+      "temperature": 0.4,
+      "num_ctx": 4096
+    }
+  },
+  "prompts": [
+    "Каков исход POST? Какой title вернул GET для id из ответа на POST? Сравни прочитанное значение с отправленным.\nОпирайся только на запись. Для каждого вывода укажи основание. Если данных мало, назови недостающие сведения. Ответь одной строкой до 15 слов. Пробелы обозначь количеством.\n\nЗапись START\nPOST /notes\n{\"title\":\"  \",\"body\":\"draft\"}\nHTTP 201 {\"id\":1,\"title\":\"  \",\"body\":\"draft\"}\nGET /notes/1\nHTTP 200 {\"id\":1,\"title\":\"  \",\"body\":\"draft\"}\n",
+    "Каков исход POST? Какой title вернул GET для id из ответа на POST? Сравни прочитанное значение с отправленным.\nОпирайся только на запись. Для каждого вывода укажи основание. Если данных мало, назови недостающие сведения. Ответь одной строкой до 15 слов. Пробелы обозначь количеством.\n\nЗапись START\nPOST /notes\n{\"title\":\"  \",\"body\":\"draft\"}\nHTTP 201 {\"id\":1,\"title\":\"  \",\"body\":\"draft\"}\nGET /notes/1\n"
+  ],
+  "version": {
+    "ollama": "0.31.1",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+  },
+  "calls": [
+    {
+      "case": 1,
+      "cap": 64,
+      "timestamp": "2026-12-26T20:43:03+00:00",
+      "answer": "Титул совпал, так как в ответе GET стоит \" \". (3)",
+      "reason": "stop",
+      "input_tokens": 149,
+      "output_tokens": 20,
+      "ms": 44063,
+      "load_ns": 43599569792
+    },
+    {
+      "case": 1,
+      "cap": 192,
+      "timestamp": "2026-12-26T20:43:47+00:00",
+      "answer": "Исход POST: 201, GET title совпадает с отправленным.",
+      "reason": "stop",
+      "input_tokens": 149,
+      "output_tokens": 19,
+      "ms": 22869,
+      "load_ns": 22293773250
+    },
+    {
+      "case": 2,
+      "cap": 64,
+      "timestamp": "2026-12-26T20:44:10+00:00",
+      "answer": "Нет ответа, так как GET-запрос не выполнен в записи.",
+      "reason": "stop",
+      "input_tokens": 130,
+      "output_tokens": 15,
+      "ms": 1065,
+      "load_ns": 657537416
+    },
+    {
+      "case": 2,
+      "cap": 192,
+      "timestamp": "2026-12-26T20:44:11+00:00",
+      "answer": "Сравнение: пустое vs пустое, основания в ответах.",
+      "reason": "stop",
+      "input_tokens": 130,
+      "output_tokens": 16,
+      "ms": 12309,
+      "load_ns": 11836372875
+    },
+    {
+      "case": 1,
+      "cap": 192,
+      "timestamp": "2026-12-26T20:44:23+00:00",
+      "answer": "POST вернул id=1, GET подтвердил его.",
+      "reason": "stop",
+      "input_tokens": 149,
+      "output_tokens": 13,
+      "ms": 964,
+      "load_ns": 582630375
+    },
+    {
+      "case": 1,
+      "cap": 64,
+      "timestamp": "2026-12-26T20:44:24+00:00",
+      "answer": "Сохранено; заголовок вернул пустое значение.",
+      "reason": "stop",
+      "input_tokens": 149,
+      "output_tokens": 14,
+      "ms": 765,
+      "load_ns": 520039500
+    },
+    {
+      "case": 2,
+      "cap": 192,
+      "timestamp": "2026-12-26T20:44:25+00:00",
+      "answer": "Титул пустой, id не указан в ответе. (15 слов)",
+      "reason": "stop",
+      "input_tokens": 130,
+      "output_tokens": 19,
+      "ms": 1051,
+      "load_ns": 622032209
+    },
+    {
+      "case": 2,
+      "cap": 64,
+      "timestamp": "2026-12-26T20:44:26+00:00",
+      "answer": "Нет ответа, данных мало для сравнения. (8 слов)",
+      "reason": "stop",
+      "input_tokens": 130,
+      "output_tokens": 14,
+      "ms": 967,
+      "load_ns": 578920167
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "allow": {"result": [{"expressions": [{"value": true}]}]},
+  "deny": {"result": [{"expressions": [{"value": false}]}]},
+  "undefined": {},
+  "invalid": {"result": [{"expressions": [{"value": "true"}]}]},
+  "error": {"errors": [{"code": "rego_parse_error"}]}
+}

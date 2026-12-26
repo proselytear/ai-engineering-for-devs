@@ -1,0 +1,5 @@
+{
+  "operation": "PUT",
+  "outcome": "не установлено",
+  "evidence": null
+}

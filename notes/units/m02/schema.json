@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "operation": {"type": "string", "enum": ["POST", "PUT"]},
+    "outcome": {"type": "string", "enum": ["принят", "отклонён", "не установлено"]},
+    "evidence": {"type": ["string", "null"]}
+  },
+  "required": ["operation", "outcome", "evidence"],
+  "additionalProperties": false
+}

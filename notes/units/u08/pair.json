@@ -1,0 +1,28 @@
+{
+  "feature_trace_id": "B",
+  "spec_rev": "B1",
+  "scope": "local",
+  "stop_after": 1,
+  "attempts": [
+    {
+      "run_id": "compare-07-61",
+      "trace_id": "fragment-61",
+      "profile": "H1",
+      "titles": ["API", "api"],
+      "q": "API",
+      "case_rule_sent": false,
+      "prediction": [1],
+      "direct_ids": [1]
+    },
+    {
+      "run_id": "compare-07-62",
+      "trace_id": "fragment-62",
+      "profile": "H0",
+      "titles": ["API", "api"],
+      "q": "API",
+      "case_rule_sent": true,
+      "prediction": [1],
+      "direct_ids": [1]
+    }
+  ]
+}
