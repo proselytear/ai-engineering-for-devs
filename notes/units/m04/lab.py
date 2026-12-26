@@ -179,20 +179,29 @@ def prepare(args, folder):
         row = series["calls"][index]
         cards.append(f"Карточка {number:02} · вход {row['case']}\n{row['answer']}")
     sheet = "\n\n".join(cards) + "\n"
+    header = f"# {args.name} {digest(sheet)[:12]}"
     key = dict(mode=args.mode, pair=args.pair or ("m03" if args.mode == "live" else "sample"),
+               marks_header=header,
                seconds=args.seconds, budget=args.tokens,
                series=series, order=order, labels=labels, cards_sha256=digest(sheet))
     folder.mkdir(parents=True, exist_ok=False)
     (folder / "closed.json").write_text(dump(key), encoding="utf-8")
     (folder / "cards.txt").write_text(sheet, encoding="utf-8")
-    marks = "".join(f"{i:02} ?\n" for i in range(1, 9))
+    marks = header + "\n" + "".join(f"{i:02} ?\n" for i in range(1, 9))
     (folder / "marks.txt").write_text(marks, encoding="utf-8")
     print(f".work/m04/{args.name}/cards.txt готов. Заполните marks.txt до просмотра closed.json.")
 
 
-def read_marks(folder):
+def read_marks(folder, header):
     grades = {}
-    for line in read(folder / "marks.txt").splitlines():
+    lines = read(folder / "marks.txt").splitlines()
+    # Серии, подготовленные прежней версией, ещё не имели заголовка.
+    if header is not None:
+        require(lines and lines[0] == header,
+                f"Верните marks.txt от этих карточек. Первая строка должна быть «{header}». "
+                "Оценки из другого набора не подходят.")
+        lines = lines[1:]
+    for line in lines:
         if not line.strip():
             continue
         parts = line.split(maxsplit=2)
@@ -226,7 +235,7 @@ def score(folder, reveal):
     series = validate(key["series"])
     require(sorted(key["order"]) == list(range(8)) and sorted(key["labels"]) == ["X", "Y"],
             "Повреждена привязка карточек к профилям.")
-    grades = read_marks(folder)
+    grades = read_marks(folder, key.get("marks_header"))
     groups = {"X": [], "Y": []}
     print("Карта | профиль | символы входа | токены входа/выхода | мс | конец | принято")
     for number, index in enumerate(key["order"], 1):
@@ -315,8 +324,10 @@ def main():
         else:
             score(folder, args.reveal)
     except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, http.client.HTTPException) as exc:
-        parser.exit(2, f"Нельзя завершить проверку: {exc}\n"
-                       "Проверьте входы и имя серии. Для работы без модели используйте prepare с новым именем без --mode.\n")
+        hint = ""
+        if args.action == "prepare" and args.mode != "record":
+            hint = "Для работы без модели используйте prepare с новым именем без --mode.\n"
+        parser.exit(2, f"Нельзя завершить проверку: {exc}\n{hint}")
 
 
 if __name__ == "__main__":

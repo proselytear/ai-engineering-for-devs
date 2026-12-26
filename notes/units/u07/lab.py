@@ -69,14 +69,17 @@ def select(source, profile, room):
     return text[:room], "cut" if len(text) > room else "short"
 
 
-def prompt(q, fragment):
+def question(q):
     return (
         "По выдержке из B1 предскажи id в порядке выдачи. Верни JSON с полями "
         "ids (массив целых чисел) и why (краткая причина по-русски). "
         "Если основания недостаточно, верни ids=null и назови пробел.\n"
-        f"Заметки (id, title, body): (1, API, ''), (2, api, ''). GET /notes?q={q}\n"
-        f"Выдержка B1:\n{fragment}"
+        f"Заметки (id, title, body): (1, API, ''), (2, api, ''). GET /notes?q={q}"
     )
+
+
+def prompt(q, fragment):
+    return f"{question(q)}\nВыдержка B1:\n{fragment}"
 
 
 def answer(raw):
@@ -125,7 +128,7 @@ def attempt(args, folder, event, remaining, guard):
         if req["action"] == "read":
             return True
         if (req["action"] != "send" or source.splitlines().count(RULE) != 1
-                or source not in req["text"]):
+                or source not in req["text"] or not req["text"].endswith("\n\n" + question(q))):
             return False
         if remaining[pool] < 1:
             event["blocked"] = "quota"
@@ -160,7 +163,7 @@ def attempt(args, folder, event, remaining, guard):
 
     hooks = Hooks(read=read, policy=policy, model=model, review=review)
     result = run("B", profile=args.profile, hooks=hooks, live=args.live,
-                 task_id="u07-" + event["request_id"], work=folder)
+                 task_id="u07-" + event["request_id"], work=folder, question=question(q))
     elapsed = round((perf_counter_ns() - start) / 1_000_000, 3)
     for key in ("run_id", "trace_id", "task_id", "feature_trace_id", "spec_rev",
                 "status", "reason", "reads", "sends"):
@@ -230,7 +233,8 @@ def experiment(args, case, folder, events, guard):
         event["outcome"] = outcome
         return outcome
 
-    for q, room in [("PI", 110), ("API", 85 if case == "early" else 110)]:
+    # Для исправленной версии повторяем обнаруженный риск до ограниченного выпуска.
+    for q, room in [("PI", 110), ("API", 110 if case == "canary" else 85)]:
         require(send("base", "H0", q, room) == "ok", "H0 не прошла контроль, выпуск закрыт")
         copy = send("shadow", candidate, q, room, events[-1]["request_id"])
         if copy == "quota":
@@ -286,6 +290,7 @@ def verify(case, rows, status, quota):
     require(phases == plan, "Проверьте порядок запуска и остановки")
     primary = [r["request_id"] for r in rows if r["pool"] == "service"]
     require(len(primary) == len(set(primary)), "Повторно учтён клиентский вопрос")
+    inputs = {}
     for idx, row in enumerate(rows):
         if row["pool"] == "shadow":
             prev = rows[idx - 1]
@@ -297,8 +302,11 @@ def verify(case, rows, status, quota):
             require(row["status"] == "denied" and row["shown_reply_id"] is None,
                     "Потеря основания не остановила показ")
         if row["sends"]:
+            previous = inputs.setdefault(row["q"], row["input_sha256"])
+            require(previous == row["input_sha256"], "Для одного q меняется вход до отбора")
             require(row["prompt_sha256"] == digest(prompt(row["q"], row["fragment"])),
                     "Невозможно восстановить запрос")
+    require(len(set(inputs.values())) == len(inputs), "Разные q получили одинаковый вход")
     for pool in ("service", "shadow"):
         calls = [r for r in rows if r["pool"] == pool and r["sends"]]
         costs = [r["cost"] for r in calls]

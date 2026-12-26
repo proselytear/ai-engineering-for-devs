@@ -210,10 +210,19 @@ def main():
             raise ValueError("Нет такой строки")
         row = rows[int(pos) - 1]
         r = attempt(row, "u03-manual", PLAIN, lambda _: raw, checker)
+        if args.student and r["kind"] != "invalid":
+            # Первая оценка относится к правилу ученика, вторая к выдаче B1.
+            r["student_accepted"] = r["accepted"]
+            r.update(score(row, raw))
         print(pack(r))
-        return 0 if r["accepted"] and score(row, raw)["accepted"] else 2
+        if r.get("student_accepted", r["accepted"]) != r["accepted"]:
+            raise ValueError("Решение accept разошлось с проверкой B1")
+        return 0 if r["accepted"] else 2
 
     if args.student:
+        improved = (WORK / "prompt.txt").read_text(encoding="utf-8").strip()
+        if not improved or improved == PLAIN:
+            raise ValueError("Нужна отдельная инструкция для варианта prompt")
         audit(("train", read(WORK / "train.json")), ("validation", read(HERE / "validation.json")),
               ("demo", rows))
     # Фиксированные ожидания независимы от результата проверяющего.

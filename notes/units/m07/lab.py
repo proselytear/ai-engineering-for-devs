@@ -92,6 +92,8 @@ def run(trace, port=None):
     expected = list(plan(steps))
     initial = call(port, "GET /notes") if port else trace.get("initial")
     if initial != []:
+        if port is None:
+            raise ValueError("В файле опыта поле initial должно содержать пустой список [].")
         raise ValueError("Нужен пустой список на старте. Запись не выполнялась. Перезапустите свой сервер.")
     for step, (label, status, snapshot) in zip(steps, expected):
         if port:

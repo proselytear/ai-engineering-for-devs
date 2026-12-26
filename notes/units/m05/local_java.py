@@ -37,9 +37,13 @@ def jar_path(work, key):
 
 def verify_jar(jar):
     stamp = jar.with_suffix(".sha256")
-    if not jar.is_file() or not stamp.is_file() or digest(jar.read_bytes()) != stamp.read_text():
-        raise ValueError(f"Нет проверенной сборки {jar.name}. Проверьте файлы JAR и .sha256 "
-                         "в .work/m05, затем выполните --build.")
+    if not jar.exists() and not stamp.exists():
+        raise ValueError("Сборка ещё не создана. Выполните python3 units/m05/lab.py --build "
+                         "или разберите запись без --live.")
+    if not jar.is_file() or not stamp.is_file() or digest(jar.read_bytes()).encode() != stamp.read_bytes():
+        raise ValueError(f"Сборка неполна или контрольная сумма не совпала. В .work/m05 "
+                         f"переименуйте оставшиеся файлы этой сборки ({jar.name}, {stamp.name}), "
+                         "затем выполните python3 units/m05/lab.py --build.")
 
 
 def build(app, work):
@@ -59,11 +63,14 @@ def build(app, work):
         wrapper = "mvnw.cmd" if os.name == "nt" else "mvnw"
         (dest / wrapper).chmod(0o755)
         try:
-            subprocess.run([str(dest / wrapper), "-q", "-B", "package"], cwd=dest,
-                           check=True, timeout=300)
-        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
-            raise RuntimeError("Сборка прервана. Проверьте JDK, доступ Maven к зависимостям "
-                               "и сообщения выше. Лимит 300 секунд.") from exc
+            subprocess.run([str(dest / wrapper), "-B", "package"], cwd=dest,
+                           check=True, timeout=1800)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError("За 30 минут Maven не завершил сборку. Из notes/app выполните "
+                               "./mvnw package и после BUILD SUCCESS повторите --build из notes.") from exc
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError("Сборка прервана. Проверьте JDK и первое сообщение об ошибке Maven выше. "
+                               "При обрыве загрузки повторите --build. Кеш Maven сохранится.") from exc
         data = (dest / "target/notes-api-1.0.0.jar").read_bytes()
         with jar.open("xb") as stream:
             stream.write(data)

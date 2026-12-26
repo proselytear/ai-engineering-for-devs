@@ -111,7 +111,7 @@ class Gateway:
 
         hooks = Hooks(policy=policy, read=lambda rev: self.read(session, rev),
                       retrieve=lambda req: EXAMPLE, model=generate)
-        result = run("B", hooks=hooks, task_id=f"B-{who.role}", work=self.work / who.team)
+        result = run("B", profile="measurement", hooks=hooks, task_id=f"B-{who.role}", work=self.work / who.team)
         if result["status"] == "error":
             if result["reason"] == "read_error":
                 detail = "Проверьте инструмент чтения B1. Модель не вызывалась."

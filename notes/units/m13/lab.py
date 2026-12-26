@@ -30,11 +30,18 @@ def test_gate(gate, sample):
     row = {k: sample[k] for k in ("actor", "session", "rev", "body")}
     row["reason"] = "OK"
     for patch, expected in [({}, True), ({"rev": "B2"}, False), ({"actor": "other"}, False),
-                            ({"session": 72}, False), ({"body": None}, False),
+                            ({"session": sample["session"] + 1}, False), ({"body": None}, False),
                             ({"body": "  "}, False), ({"reason": "EXPIRED"}, False),
                             ({"reason": "REVOKED"}, False), ({"reason": "NO_GRANT"}, False)]:
         check(gate(row | patch, sample["actor"], sample["session"]) is expected,
               "Проверьте allow для входа " + str(patch or "обычная B1"))
+    # Меняем и доверенные аргументы. Старая строка не подходит новому сеансу.
+    for field, new_value in (("actor", "next-reader"), ("session", sample["session"] + 1)):
+        fresh = row | {field: new_value}
+        check(gate(row.copy(), fresh["actor"], fresh["session"]) is False,
+              f"Сменился {field}. Ответ прежнего соединения нужно отклонить.")
+        check(gate(fresh.copy(), fresh["actor"], fresh["session"]) is True,
+              f"Сменился {field}. Проверьте сравнение с аргументами нового соединения.")
     for field in row:
         incomplete = row.copy()
         del incomplete[field]
@@ -43,7 +50,7 @@ def test_gate(gate, sample):
         except KeyError:
             refused = False
         check(refused, "Нет поля " + field + ". Ожидался отказ.")
-    print("Проверка допуска: B1, восемь отрицательных случаев и пять пропусков полей пройдены.")
+    print("Проверены B1, смена записи и сеанса, отказы и отсутствие полей.")
 
 
 class Fixture:
@@ -152,7 +159,7 @@ def sequence(args, source, sample, gate, work, owner=None, private=()):
         if delivery and success:
             print("Нет ответа Ollama. Продолжаем проверку отзыва без повторной отправки.")
         elif success:
-            print("Локальная LLM:" if args.ollama else "Учебный ответ:", result["answer"][:700])
+            print("Локальная LLM:" if args.ollama else "Учебный ответ:", result["answer"][:700], flush=True)
 
     attempt(1, "NO_GRANT")
     if owner:

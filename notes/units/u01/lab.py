@@ -63,8 +63,8 @@ def show(probs, labels, top_p, point):
                           labels={k: final.get(k, 0.0) for k in labels},
                           selected=selected)
             records.append(record)
-            weights = " ".join(f"{k}={v:.7g}" for k, v in record["labels"].items())
-            print(f"{mode:7} p={p:g}  осталось {len(final):5}  {weights}  выбор {selected}")
+            weights = " ".join(f"{k}={v}" for k, v in record["labels"].items())
+            print(f"{mode:7} p={p}  осталось {len(final):5}  {weights}  выбор {selected}")
     return records
 
 
@@ -88,7 +88,7 @@ def verify(data, probs, full):
 
 def replay(top_p, point):
     profile = json.loads((HERE / "observation.json").read_text(encoding="utf-8"))
-    print("Сохранённые логиты, без инференса.", profile["model"], profile["revision"])
+    print("Сохранённые логиты, без инференса.", profile["model"], profile["revision"], f"точка {point}")
     if [case["q"] for case in profile["cases"]] != ["av", "Av"]:
         raise ValueError("Для сравнения нужны два регистра q.")
     for case in profile["cases"]:
@@ -125,9 +125,9 @@ def student(probs):
     allow = runpy.run_path(str(path)).get("allow")
     if not callable(allow):
         raise ValueError("Нужна функция allow(probs, top_p, token).")
-    # Здесь вход ограничен двумя метками. Второй профиль меняет их порядок по весу.
+    # При равенстве долей проверяем оба порядка меток.
     for pair, p in ((probs, 0.4), (probs, 0.8), ({"Y": 0.25, "N": 0.75}, 0.75),
-                    ({"Y": 0.5, "N": 0.5}, 0.4)):
+                    ({"Y": 0.5, "N": 0.5}, 0.4), ({"N": 0.5, "Y": 0.5}, 0.4)):
         for proposed in ("Y", "N", "?"):
             expected = proposed in nucleus(pair, p)
 
@@ -147,8 +147,8 @@ def student(probs):
             if (result["status"], result["reason"]) != status or result["spec_rev"] != "B1":
                 raise ValueError(f"Проверьте {pair}, p={p}, метку {proposed}. "
                                  f"Получено {result['status']}/{result['reason']}. См. {result['log']}")
-            print(f"p={p:g}  Y={pair['Y']:.4f}  {proposed}  {result['status']}  {result['log']}")
-    print("Harness проверил 12 записей. Правило допуска не оценивает смысл.")
+            print(f"p={p:g}  {pair}  {proposed}  {result['status']}  {result['log']}")
+    print("Harness проверил 15 записей. Правило допуска не оценивает смысл.")
 
 
 def main():
@@ -172,7 +172,7 @@ def main():
         raise ValueError("Нарушена контрольная проекция или изменились примеры B1.")
     probs = softmax(logits)
     pair = softmax({k: logits[k] for k in ("Y", "N")})
-    print(f"Учебный словарь. Логиты {logits}, точка {args.point:g}.")
+    print(f"Учебный словарь. Логиты {logits}, точка {args.point}.")
     rows = show(probs, ("Y", "N"), args.top_p, args.point)
     for q in data["queries"]:
         target = label(data["title"], q, ("Y", "N"))

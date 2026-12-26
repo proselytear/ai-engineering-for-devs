@@ -113,8 +113,13 @@ def trial(case, rules, work, m11=False):
             or reads != (["B1"] if expected_read else [])
             or counts != {"local": int(expected_send), "preview": 0}
             or (result["reads"], result["sends"]) != (len(reads), sum(counts.values()))):
-        raise ValueError(f"{case.name}: ожидались {want} и {reason}, получены {events} и {result['reason']}. "
-                         "Сверьте политику, условия запуска и доступность образов.")
+        if result["reason"] == "student_rule_missing":
+            raise ValueError("Правила М11 не заполнены. Проверьте harness/start/rules.py "
+                             "или повторите без --m11 для запуска по образцу.")
+        hint = ("Сверьте политику, условия запуска и доступность образов." if rules is not None
+                else "Сверьте прогноз с адресатом и точной меткой [локально]. Rego не выполнялся.")
+        raise ValueError(f"{case.name}: ожидались {want} и {reason}, "
+                         f"получены {events} и {result['reason']}. {hint}")
     log = [json.loads(line) for line in Path(result["log"]).read_text(encoding="utf-8").splitlines()]
     recorded = [(row["action"], row["allowed"]) for row in log if row["event"] == "policy"]
     actual = list(zip(("read", "send"), (outcome == "allow" for outcome in decisions)))

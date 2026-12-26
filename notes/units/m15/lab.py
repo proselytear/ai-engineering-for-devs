@@ -184,13 +184,22 @@ def main():
             out.write((HERE / "starter.py").read_text(encoding="utf-8"))
         print("Заполните .work/m15/access.py")
         return
+    snapshot = WORK / "experience.txt"
+    if args.export:
+        check(not snapshot.exists() and not snapshot.is_symlink(),
+              "Снимок .work/m15/experience.txt уже есть. Сверьте его и повторите без --export. "
+              "Для нового экспорта сначала переименуйте свой прежний файл.")
     rule, rows = adapter.permit, CASES
     if args.student:
         check(student.is_file() and not student.is_symlink(), "Нужна своя .work/m15/access.py")
         local = runpy.run_path(str(student))
         rule, rows = local["permit"], local["CASES"]
-        check([tuple(r[:3]) for r in rows] != [r[:3] for r in CASES], "Замените примеры своими парами")
     check_cases(rows)
+    if args.student:
+        for start in (0, 2):
+            own = {tuple(r[:3]) for r in rows[start:start + 2]}
+            sample = {r[:3] for r in CASES[start:start + 2]}
+            check(own != sample, f"Пара {start // 2 + 1} повторяет заготовку. Подберите свои входы.")
     check_rule(rule)
     print("Ожидания по B1 и правило доступа проверены. Фильтр приложения не запускался.")
     print("Новый Hindsight" if args.live_bank else "Учебная модель статусов, без Hindsight")
@@ -198,7 +207,7 @@ def main():
     with TemporaryDirectory(dir=WORK) as tmp:
         compare(Path(tmp), rule, hint, args.live_model, args.show)
     if args.export:
-        with (WORK / "experience.txt").open("x", encoding="utf-8") as out:
+        with snapshot.open("x", encoding="utf-8") as out:
             out.write(hint + "\n")
         print("Снимок для автора в .work/m15/experience.txt")
 

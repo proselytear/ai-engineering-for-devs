@@ -204,11 +204,18 @@ def main():
     modes.add_argument("--live", action="store_true", help="Spring Boot и локальная Ollama")
     modes.add_argument("--u03", choices=["base", "prompt", "lora"], help="запись из У03")
     parser.add_argument("--example", action="store_true", help="отдельный решённый вариант")
-    parser.add_argument("--case", choices=["pair", "single", "impossible", "absent", "pets", "next"], default="pair")
+    parser.add_argument("--case", choices=["pair", "single", "impossible", "absent", "pets", "next"],
+                        help="Для записи конкретного случая задайте --answer, для генерации --live")
     parser.add_argument("--answer", help="текст ответа для самостоятельной проверки")
     parser.add_argument("--choose", help="явно выбрать показанную подсказку при повторе записи")
     parser.set_defaults(model="qwen3.5:4b")
     args = parser.parse_args()
+    if args.case and (args.prepare or args.u03):
+        parser.error("--case относится к проверке ответа, подготовку и разбор У03 выполняйте отдельно")
+    if args.case and args.answer is None and not args.live and not (args.java and args.case == "pair"):
+        parser.error(f"Для --case {args.case} укажите --answer с JSON либо выберите --live. "
+                     "Для пробы с подтверждением в У05 нужны --java --case next --answer и явный --choose.")
+    args.case = args.case or "pair"
     require(not args.live or (args.answer is None and args.choose is None),
             "Сначала получите живой ответ, затем выберите подсказку через --java --answer и --choose")
     require(args.choose is None or (args.java and args.answer is not None),

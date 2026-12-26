@@ -160,6 +160,16 @@ def start(folder, item, rule, workers=2, live=False):
     deliver(folder, "forecast", card["slots"]["forecast"]["operation"], rule)
 
 
+def start_unknown(folder, rule):
+    """После регистрации второй операции её результат неизвестен."""
+    item = example("hit")
+    card = initialize(folder, item, control(), False, rule is not admit)
+    first = card["slots"]["forecast"]
+    branch(folder, "forecast", first, 0, *inputs("forecast", item, False))
+    deliver(folder, "forecast", first["operation"], rule)
+    reserve(folder, card["slots"]["observe"], 0)
+
+
 def continue_graph(folder, command, rule, live=False):
     version, card, _, jobs = state(folder)
     require(control() == card["spec"], "Редакция источника изменилась")
@@ -264,11 +274,7 @@ def probe(rule):
         print("late · старый отчёт оставлен в истории, после замены три попытки, один итог")
         # У второго исполнителя осталось лишь зарегистрированное намерение.
         folder = base / "unknown"
-        card = initialize(folder, item, control(), False, rule is not admit)
-        first = card["slots"]["forecast"]
-        branch(folder, "forecast", first, 0, *inputs("forecast", item, False))
-        deliver(folder, "forecast", first["operation"], rule)
-        reserve(folder, card["slots"]["observe"], 0)
+        start_unknown(folder, rule)
         for action, expected in (("resume", "Исход неизвестен"), ("expire", "Сначала выясните исход")):
             try:
                 continue_graph(folder, action, rule)
@@ -312,7 +318,7 @@ def main():
     parser.add_argument("command", nargs="?", default="check",
                         choices=("check", "start", "resume", "expire", "finish", "show", "compare"))
     parser.add_argument("name", nargs="?")
-    parser.add_argument("--case", choices=("hit", "empty", "picked", "refused", "auto", "wrong", "own", "u04"))
+    parser.add_argument("--case", choices=("hit", "empty", "picked", "refused", "auto", "wrong", "own", "u04", "unknown"))
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--student", action="store_true")
     args = parser.parse_args()
@@ -335,7 +341,11 @@ def main():
     else:
         require(folder.is_dir(), "Сначала выполните start с этим именем")
     if args.command == "start":
-        start(folder, example(args.case or "hit"), rule, live=args.live)
+        if args.case == "unknown":
+            require(not args.live, "Случай unknown доступен только на записи")
+            start_unknown(folder, rule)
+        else:
+            start(folder, example(args.case or "hit"), rule, live=args.live)
     elif args.command == "compare":
         return compare(folder, rule, args.live)
     elif args.command != "show":

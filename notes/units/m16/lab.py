@@ -71,6 +71,7 @@ def controls(rule):
     exercise("Новый коммит, обратный порядок", other, rule, 1)
     for label, i, key, value in [
         ("Старый коммит", 1, "commit", "a" * 40),
+        ("Различается последний знак коммита", 0, "commit", case["target"]["commit"][:-1] + "c"),
         ("Черновик", 0, "spec_rev", "B2"),
         ("Старая попытка", 1, "run_id", "r1"),
         ("Нет вывода", 1, "answer", " "),
@@ -94,6 +95,12 @@ def from_runs(commit, own, review):
         report = load(folder / "meta.json")
         if report["task_id"] != task or report["run_id"] != uid:
             raise ValueError("Перепутаны каталоги поручений")
+        request = load(folder / "request.json")
+        identity = ("task_id", "run_id", "feature_trace_id", "spec_rev", "commit")
+        if any(report[k] != request[k] for k in identity):
+            raise ValueError(f"{task} расходится с исходным поручением в request.json")
+        if report["hashes"]["prompt.txt"] != request["hashes"]["prompt.txt"]:
+            raise ValueError(f"{task} относится к другому запросу")
         for file in ("prompt.txt", "answer.md"):
             path = folder / file
             if path.stat().st_size > 65536:

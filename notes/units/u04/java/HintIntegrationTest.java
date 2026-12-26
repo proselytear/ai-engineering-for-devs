@@ -115,7 +115,8 @@ class HintIntegrationTest {
     private void controls() throws Exception {
         String q = "траты";
         assertEquals(new Page(200, List.of(1L, 2L, 3L)), get(null));
-        assertEquals(400, get("").status());
+        assertEquals(400, get("").status(),
+                "В B1 пустой q даёт 400. Сверьте версию приложения в копии до изменения HintRule.");
         assertEquals(new Page(200, List.of()), get(q));
         assertEquals(new Page(200, List.of()), get("расходы"));
         assertEquals(new Page(200, List.of(1L, 2L)), get("Расходы"));

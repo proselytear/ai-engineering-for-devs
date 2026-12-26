@@ -7,12 +7,14 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT / ".work"
 ROUTE = json.loads((ROOT / "route.json").read_text(encoding="utf-8"))
 UNITS = list(ROUTE)
 FIELDS = ("Прогноз", "Наблюдение", "Решение", "Передача")
+MODES = ("record", "live", "mixed")
 
 
 def note(unit):
@@ -20,7 +22,10 @@ def note(unit):
 
 
 def read(path):
-    return path.read_text(encoding="utf-8") if path.is_file() else ""
+    try:
+        return path.read_text(encoding="utf-8") if path.is_file() else ""
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"Восстановите {path.parent.name}/{path.name} в кодировке UTF-8.") from exc
 
 
 def parse(text):
@@ -41,25 +46,55 @@ def choices(unit):
     return [previous]
 
 
+def valid_parent(unit, parent):
+    if unit == "intro":
+        return parent == "start"
+    return parent == "sample" or parent in choices(unit)
+
+
+def decode_receipt(unit, text):
+    try:
+        item = json.loads(text)
+    except ValueError:
+        return None
+    if (not isinstance(item, dict)
+            or set(item) != {"unit", "parent", "note", "mode", "input", "example"}
+            or item["unit"] != unit or not valid_parent(unit, item["parent"])
+            or item["mode"] not in MODES or type(item["example"]) is not bool
+            or any(not isinstance(item[key], str) or not re.fullmatch("[0-9a-f]{64}", item[key])
+                   for key in ("note", "input"))):
+        return None
+    return item
+
+
 def record(unit):
-    return json.loads(read(WORK / unit / "receipt.json") or "{}")
+    try:
+        return decode_receipt(unit, read(WORK / unit / "receipt.json"))
+    except ValueError:
+        return None
+
+
+def receipt(unit, parent, text, mode, source):
+    return dict(unit=unit, parent=parent, note=digest(text), mode=mode,
+                input=digest(json.dumps(source, sort_keys=True)),
+                example=parent == "sample" or bool(source and source["example"]))
 
 
 def current(unit):
     item = record(unit)
-    if not item or item.get("unit") != unit:
-        return None
-    if item.get("note") != digest(read(note(unit))):
+    if not item or not note(unit).is_file():
         return None
     parent = item["parent"]
-    if parent == "sample":
-        return item if choices(unit) else None
-    if parent == "start":
-        return item if not choices(unit) else None
-    if parent not in choices(unit):
+    try:
+        text = read(note(unit))
+        if parent != read(WORK / unit / "source.txt").strip():
+            return None
+    except ValueError:
         return None
-    source = current(parent)
-    if not source or item["input"] != digest(json.dumps(source, sort_keys=True)):
+    source = current(parent) if parent in ROUTE else None
+    if parent in ROUTE and not source:
+        return None
+    if item != receipt(unit, parent, text, item["mode"], source):
         return None
     return item
 
@@ -77,23 +112,44 @@ def source_for(unit, sample):
                      f"Для отдельного разбора есть python3 course.py start {unit} --from-sample.")
 
 
-def start(unit, sample=False):
+def saved_parent(unit):
+    parent = read(WORK / unit / "source.txt").strip()
+    item = record(unit)
+    if item and parent and parent != item["parent"]:
+        raise ValueError(f"Вход расходится с квитанцией. Сверьте свою запись и восстановите "
+                         f".work/{unit}/source.txt из резервной копии. Ожидалось {item['parent']}.")
+    if parent and not valid_parent(unit, parent):
+        raise ValueError(f"Проверьте источник в .work/{unit}/source.txt.")
+    return parent
+
+
+def start(unit, sample=False, from_m18=False):
+    if from_m18 and "m18" not in choices(unit):
+        raise ValueError("Вход от М18 доступен для углублений и заключения.")
     path = note(unit)
     source = path.with_name("source.txt")
-    parent = read(source).strip() or source_for(unit, sample)
+    saved = saved_parent(unit)
+    parent = saved or (record(unit) or {}).get("parent")
+    if not parent:
+        parent = "m18" if from_m18 else source_for(unit, sample)
     if sample and parent not in ("sample", "start"):
         raise ValueError("Уже есть личная запись. Переход на образец её не заменит.")
-    if parent not in ("start", "sample") and (parent not in choices(unit) or not current(parent)):
-        raise ValueError(f"Проверьте запись предшественника {parent}.")
+    if from_m18 and parent != "m18":
+        raise ValueError(f"Для {unit} уже выбран вход {parent}. Запись сохранена без изменений.")
+    previous = current(parent) if parent in ROUTE else None
+    if parent in ROUTE and not previous:
+        raise ValueError(f"Сверьте запись {parent} и выполните python3 course.py check {parent}.")
     path.parent.mkdir(parents=True, exist_ok=True)
     data = ROUTE[unit]
-    if not source.exists():
+    if not saved:
         source.write_text(parent + "\n", encoding="utf-8")
     if not path.exists():
         path.write_text("# " + data["question"] + "\n\n" +
                         "".join(f"## {field}\n\n\n" for field in FIELDS), encoding="utf-8")
     print(data["name"], data["question"], data["resume"], sep="\n")
     if parent in ROUTE:
+        if previous["example"]:
+            print("В предыдущих шагах есть вход по образцу.")
         print(f"Из {parent} вы передали", parse(read(note(parent))).get("Передача", ""), sep="\n")
     elif parent == "sample":
         print("Разбор по учебным данным. Пропущенные шаги останутся открытыми.")
@@ -117,7 +173,7 @@ def lab(unit, verbose=True):
 
 def check(unit, mode):
     path = note(unit)
-    parent = read(path.with_name("source.txt")).strip()
+    parent = saved_parent(unit)
     if not parent or not path.is_file():
         raise ValueError(f"Сначала выполните python3 course.py start {unit}.")
     text = read(path)
@@ -125,34 +181,45 @@ def check(unit, mode):
     missing = [k for k in FIELDS if not fields.get(k)]
     if missing:
         raise ValueError("Заполните разделы в decision.md\n" + ", ".join(missing))
-    source = None
-    if parent not in ("start", "sample"):
-        if parent not in choices(unit) or not (source := current(parent)):
-            raise ValueError(f"Обновите запись {parent} и перепроверьте вывод.")
-    elif (parent == "start") != (unit == "intro"):
-        raise ValueError("Проверьте источник входных данных.")
+    source = current(parent) if parent in ROUTE else None
+    if parent in ROUTE and not source:
+        raise ValueError(f"Обновите запись {parent} и перепроверьте вывод.")
     lab(unit)
-    item = dict(unit=unit, parent=parent, note=digest(text), mode=mode,
-                input=digest(json.dumps(source, sort_keys=True)),
-                example=parent == "sample" or bool(source and source.get("example")))
-    path.with_name("receipt.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
+    item = receipt(unit, parent, text, mode, source)
+    with tempfile.TemporaryDirectory(dir=path.parent) as temp:
+        pending = Path(temp) / "receipt.json"
+        pending.write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
+        pending.replace(path.with_name("receipt.json"))
     print("Контрольный пример воспроизведён. Четыре поля заполнены.")
     print("Вывод, код и реальный вызов сервиса проверьте по критериям урока.")
     if unit != UNITS[-1]:
         print("Далее python3 course.py start", UNITS[UNITS.index(unit) + 1])
     if unit == "m18":
-        print("Короткий путь сразу к заключению: python3 course.py start outro")
+        print("Сразу к заключению\npython3 course.py start outro --from-m18")
+        print("Отдельное углубление, например У04\npython3 course.py start u04 --from-m18")
+
+
+def progress(unit):
+    if item := current(unit):
+        state = "запись проверена, " + item["mode"]
+        return state + (", есть вход по образцу" if item["example"] else "")
+    parent = saved_parent(unit)
+    read(note(unit))  # Уточнить, читается ли сама запись, прежде чем советовать проверку.
+    if (WORK / unit / "receipt.json").is_file():
+        if not record(unit):
+            return f"повреждена квитанция, сверьте запись и повторите python3 course.py check {unit}"
+        return f"изменился вход или запись, сверьте снова через python3 course.py start {unit}"
+    if not note(unit).is_file():
+        return "нет записи"
+    return "открыто по образцу" if parent == "sample" else "открыто"
 
 
 def status():
     for unit in UNITS:
-        state = "открыто" if note(unit).exists() else "нет записи"
-        if item := current(unit):
-            state = "запись проверена, " + item["mode"]
-            if item["example"]:
-                state += ", есть вход по образцу"
-        elif record(unit):
-            state = "изменился вход или запись, сверьте снова"
+        try:
+            state = progress(unit)
+        except (OSError, ValueError) as exc:
+            state = str(exc)
         print(f"{unit:6} {state}")
 
 
@@ -173,13 +240,21 @@ def main():
         cmd = commands.add_parser(name)
         cmd.add_argument("unit", choices=UNITS)
         if name == "start":
-            cmd.add_argument("--from-sample", action="store_true")
+            group = cmd.add_mutually_exclusive_group()
+            group.add_argument("--from-sample", action="store_true", help="начать с учебного примера")
+            group.add_argument("--from-m18", action="store_true", help="начать углубление или заключение от М18")
         else:
-            cmd.add_argument("--mode", choices=["record", "live", "mixed"], default="record")
+            cmd.add_argument("--mode", choices=MODES, default="record")
     args = parser.parse_args()
+    if sys.version_info < (3, 11):
+        warning = (f"Сейчас используется Python {sys.version.split()[0]}. Нужен Python 3.11 или новее. "
+                   "Проверьте версию и замените python3 во всех командах, например на python3.14.")
+        if args.action in ("doctor", "verify"):
+            parser.exit(1, warning + "\n")
+        print(warning, file=sys.stderr)
     try:
         if args.action == "start":
-            start(args.unit, args.from_sample)
+            start(args.unit, args.from_sample, args.from_m18)
         elif args.action == "check":
             check(args.unit, args.mode)
         elif args.action == "status":

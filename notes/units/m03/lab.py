@@ -69,21 +69,27 @@ def pair(folder, first, second):
 
 def check(folder, write, read):
     question, visible, masked = pair(folder, "a.txt", "b.txt")
-    require(not re.search(r"\b(?:POST|PUT|201|200)\b|/notes|\b(?:созда|замен|обнов)", question, re.I),
-            "Возможная подсказка. Уберите из вопроса названия методов, глаголы действия, адреса и статусы.")
+    clues = (r"\b(?:POST|PUT|201|200)\b|/notes|"
+             r"\b(?:создали|заменили|обновили|создание|замена|обновление)\b")
+    require(not re.search(clues, question, re.I),
+            "Проверьте подсказки в вопросе о методе. Уберите названия операций, адреса и статусы.")
+    if re.search(r"\b(?:созда|замен|обнов)", question, re.I):
+        print("Проверьте вручную, не подсказывают ли слова о создании или замене метод записи.")
     require(visible == short(write, {"method"}), "a.txt: сверьте метод и оба набора полей с START.")
     require(masked == short(write, set()), "b.txt: скройте только метод. Проверьте подсказки и пробелы.")
     require(masked == short(alternative(write), set()), "Сокращения POST и PUT различаются.")
     print("В a.txt виден метод. После сокращения POST и возможный PUT выглядят одинаково.")
 
-    _, full, hidden = pair(folder, "with-get.txt", "without-get.txt")
+    question, full, hidden = pair(folder, "with-get.txt", "without-get.txt")
+    require(not re.search(r'\bHTTP\s+200\s*\{', question, re.I),
+            "В поручении есть ответ HTTP 200 с телом. Уберите его из обоих вопросов о чтении.")
     common = [f'{write["method"]} {write["path"]}', compact(write["request"]),
               f'HTTP {write["status"]} {compact(write["response"])}',
               f'GET /notes/{write["response"]["id"]}']
     require(hidden == common, "Сверьте POST и адрес GET. В короткой записи нет ответа GET.")
     require(full == common + [f'HTTP {read["status"]} {compact(read["response"])}'],
             "После общего начала нужен ровно один ответ GET из START. Сверьте id и title.")
-    print("POST и адрес GET совпали. Только первый вход содержит ответ GET.")
+    print("POST и адрес GET совпали. В блоке данных только первого входа есть ответ GET.")
 
 
 def main():

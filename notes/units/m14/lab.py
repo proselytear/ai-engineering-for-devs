@@ -126,7 +126,7 @@ def test_selector(choose):
                 "Проверьте порядок, повторы тем и нехватку бюджета в choose")
 
 
-def hooks_demo(req, chooser, work):
+def hooks_demo(req, chooser, work, show=False):
     # Этот опыт проверяет подключение к Harness. Полный документ уже есть в запросе.
     def student_retrieve(request):
         return search(request, selector=chooser)[0]
@@ -151,6 +151,8 @@ def hooks_demo(req, chooser, work):
         if sends:
             require(req["text"] in received[0] and "\nretrieve\n" + retrieve(req) in received[0],
                     "В запросе не найден документ или выдержки")
+            if show:
+                print("Вход локального приёмника Harness\n" + received[0])
         log = Path(result["log"]).read_text(encoding="utf-8")
         require(not any(text in log for text in ANCHORS.values()), "Текст попал в журнал")
         print(revision, reason, f"reads={reads} sends={sends}")
@@ -183,6 +185,9 @@ def main():
         experiment(req, "pair", problem, chooser)
     experiment(req, "fields", None, chooser)
     print("Офлайн OK. Два вопроса, четыре ошибки. Допуск, отзыв и повторный допуск. B2 закрыта.")
+    if args.hooks:
+        hooks_demo(req, chooser, ROOT / ".work" / "m14", show=args.show)
+        return
     trace, direct, rag, observed, claims, cause = experiment(req, args.topic, args.fault, chooser)
     print("B1", SOURCE, PIN[:12], "reader local")
     if args.show:
@@ -190,12 +195,11 @@ def main():
     print(TOPICS[args.topic].question, "Уточнение:", TOPICS[args.topic].rewrite)
     for stage, keys in trace.items():
         print(f"{stage:8}", " ".join(keys) or "(пусто)")
-    print("Прямое чтение:", *NEEDED[args.topic], " В запросе RAG:", *observed)
+    print("Нужные основания в B1:", *NEEDED[args.topic])
+    print("Из них во входе RAG:", " ".join(observed) or "(нет)")
     if args.show:
         print("\nВход RAG\n" + rag)
-    if args.hooks:
-        hooks_demo(req, chooser, ROOT / ".work" / "m14")
-    elif args.live:
+    if args.live:
         from ask import ask
         for label, text in (("Прямое чтение", direct), ("RAG", rag)):
             check_request(req)

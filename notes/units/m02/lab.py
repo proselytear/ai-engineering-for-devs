@@ -15,6 +15,13 @@ def read(path):
     return path.read_text(encoding="utf-8-sig")
 
 
+def read_reply(path):
+    raw = read(path)
+    if not raw.strip():
+        raise ValueError(f"{path.name} пуст. Проверьте, получен ли ответ.")
+    return raw
+
+
 def unique_fields(pairs):
     result = dict(pairs)
     if len(result) != len(pairs):
@@ -113,9 +120,7 @@ def series(folder, schema, record):
         for method in METHODS:
             for turn in (1, 2):
                 name = f"{version}-{method.lower()}-{turn}.txt"
-                raw = read(folder / name)
-                if not raw.strip():
-                    raise ValueError(f"{name} пуст. Проверьте, получен ли ответ.")
+                raw = read_reply(folder / name)
                 stage, why = check(raw, method, schema, record)
                 print(f"{name} → {stage}. {why}")
                 valid += stage != "форма"
@@ -133,7 +138,7 @@ def main():
     args = parser.parse_args()
     schema = decode(read(HERE / "schema.json"))
     if args.form:
-        answer(read(args.form), schema)
+        answer(read_reply(args.form), schema)
         print("Форма соблюдена. Содержание не проверялось.")
         return 0
     record = source()
@@ -141,7 +146,7 @@ def main():
         method, filename = args.check
         if method not in METHODS:
             parser.error("Укажите POST или PUT из вопроса.")
-        stage, why = check(read(Path(filename)), method, schema, record)
+        stage, why = check(read_reply(Path(filename)), method, schema, record)
         print(f"{stage.capitalize()}. {why}")
         return 0 if stage == "принято" else 1
     if args.series:

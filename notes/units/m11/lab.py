@@ -22,6 +22,24 @@ def check(condition, message):
         raise Difference(message)
 
 
+def check_selection(stage, feature):
+    """Исполнитель повторно сверяет выбор. Его отказ может скрыть ошибку select."""
+    from harness.start.rules import select
+
+    approved = decision(feature)
+    rev = approved["spec_rev"]
+    cases = [(rev, rev), (None, rev if stage == "v2" else None)]
+    if feature == "B":
+        cases.append(("B2", None))
+    cases.append(("", None))
+    for offered, expected in cases:
+        chosen = select(approved.copy(), offered)
+        check(chosen == expected,
+              f"Проверьте select отдельно. При предложении {offered!r} "
+              f"для {rev} ожидалось {expected!r}, получено {chosen!r}. "
+              "Исполнитель может сам отклонить неверный выбор.")
+
+
 def observe(work, student, feature, profile, proposals, *, read, budget, fault):
     """Считаем попытку на входе, даже если результат не вернётся."""
     opened, received = [], []
@@ -188,12 +206,13 @@ def main():
 
         if args.student:
             verify(Path(".work/m11"))
+            check_selection(args.student, feature)
         else:
             local = Path(".work/m11")
             with TemporaryDirectory(dir=local if local.is_dir() else None) as work:
                 verify(Path(work))
     except (Difference, OSError, ValueError, ImportError, SyntaxError,
-            KeyError, TypeError, IndexError) as error:
+            KeyError, TypeError, IndexError, NotImplementedError) as error:
         print("Проверка остановлена:", error, file=sys.stderr)
         return 1
     print("Наблюдения совпали с ожиданиями. Качество ответа LLM не проверялось.")

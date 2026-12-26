@@ -82,6 +82,9 @@ def receipt(operation, rows):
 
 
 def check(record):
+    if isinstance(record, dict) and set(record) == {"proposal", "calls", "reply", "next"}:
+        raise ValueError("Есть только данные чтения. Для проверки сверки нужна копия "
+                         "record.json с полями operation и receipts")
     proposal = record["proposal"]
     require(isinstance(proposal["label"], str) and proposal["label"].strip()
             and permitted(proposal, "B1"), "Предложение не допущено для B1")
@@ -94,7 +97,7 @@ def check(record):
     reply = record["reply"]
     require(type(reply["id"]) is type(number) and reply["id"] == number, "Чужой номер ответа")
     require(set(reply) == {"id", "rev", "source", "text"}, "Проверьте поля ответа")
-    require(record["next"] == excerpt(reply), "В следующий запрос ушла неверная выдержка")
+    require(record["next"] == excerpt(reply), "В поле next неверная выдержка")
     require(receipt(record["operation"], record["receipts"]) == "saved",
             "Исход неизвестен. Остановить повтор и запросить квитанцию")
 
@@ -134,7 +137,11 @@ def offline(path):
 def execute(proposal, consent):
     print("Хост p1", proposal)
     if not permitted(proposal, consent):
-        raise ValueError("Хост отклонил предложение до чтения. Вызовов 0. Передачи документа нет")
+        if proposal["name"] != "read_spec" or proposal["arguments"] != {"rev": "B1"}:
+            reason = "Для B разрешено только чтение read_spec с rev=B1"
+        else:
+            reason = "Нет согласия на чтение B1"
+        raise ValueError(f"{reason}. Вызовов 0. Передачи документа нет")
     print("Хост разрешил p1 на server.py, номер запроса MCP 2.")
     document = fetch(proposal["arguments"]["rev"], trace=True)
     packet = excerpt(document)

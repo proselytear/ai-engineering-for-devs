@@ -67,7 +67,8 @@ def controls_ok(case, rows, sender):
 
 def evidence(row):
     wire = row.get("wire")
-    if wire and wire.get("span_id") and wire["span_id"] == row["reply"]["span_id"]:
+    if wire and all(wire.get(key) and wire[key] == row["reply"].get(key)
+                    for key in ("run_id", "trace_id", "span_id")):
         return wire.get("path") or None
     return None
 
@@ -100,13 +101,17 @@ def offline(cases):
     for name, case in cases.items():
         validate_case(case)
         edge = Boundary(case)
+        edge.bind({"run_id": "before", "trace_id": "first"})
         before = edge.dispatch(s2, case["q"])
+        edge.bind({"run_id": "after", "trace_id": "second"})
         after = [edge.dispatch(s1, q) for q in (case["q"], None)]
         require(controls_ok(case, edge.controls(), "direct"), "Не прошёл прямой контроль.")
         require(result_matches(before, "/notes", [1, 2], "S2"), "Сбой не воспроизвёлся.")
         require(controls_ok(case, after, "S1"), "Не пройден контроль восстановления.")
         for label, expected, row, truth in trials(case, before, after):
             require(verdict(expected, evidence(row)) == truth, f"{name}: {label}")
+        require(not same_attempt(before["reply"], after),
+                "Чужая пара отправки и ответа прошла под другим запуском.")
         for field, value in (("ids", [1, 2]), ("status", 400)):
             bad = deepcopy(after)
             bad[0]["reply"][field] = value
@@ -171,6 +176,7 @@ def observe(case, folder, edge, task, mode):
     path = folder / "incident.json"
     require(not path.exists(), "Наблюдение уже есть. Продолжите с trace или выберите новый --session.")
     identity = with_harness(folder, task, case)
+    edge.bind(identity)
     controls = edge.controls()
     row = edge.dispatch(s2, case["q"])
     packet = dict(**identity, mode=mode, request=row, controls=controls)
@@ -180,11 +186,35 @@ def observe(case, folder, edge, task, mode):
     print(brief)
 
 
+def same_attempt(attempt, rows):
+    for row in rows:
+        # A missing wire can still be inspected but cannot authorise recovery.
+        for part in (row["reply"], row.get("wire")):
+            if part is not None and any(part.get(k) != attempt[k] for k in ("run_id", "trace_id")):
+                return False
+    return True
+
+
+def verify_origin(folder, attempt, rows):
+    require(same_attempt(attempt, rows), "Чужая или неполная запись. Повторите с новым --session.")
+    run_id = attempt["run_id"]
+    require(re.fullmatch("[0-9a-f]{32}", run_id), "Проверьте run_id.")
+    log = folder / "runs" / (run_id + ".jsonl")
+    require(log.is_file(), "Нет журнала попытки в этом сеансе. Проверьте --session.")
+    events = log.read_text(encoding="utf-8").splitlines()
+    require(events, "Журнал попытки пуст.")
+    end = json.loads(events[-1])
+    require(end["event"] == "finish" and end["status"] == "ok" and
+            all(end[k] == attempt[k] for k in ("task_id", "run_id", "trace_id", "spec_rev")),
+            "Попытка расходится с журналом сеанса.")
+
+
 def load_incident(folder, task, mode):
     packet = read(folder / "incident.json")
     require(packet["task_id"] == task and packet["mode"] == mode and
             packet["feature_trace_id"] == "B" and packet["spec_rev"] == "B1",
             "Не та задача, режим или редакция.")
+    verify_origin(folder, packet, [packet["request"], *packet["controls"]])
     return packet
 
 
@@ -206,6 +236,7 @@ def recover(case, packet, folder, edge, approve):
     path = folder / "recovery.json"
     require(not path.exists(), "Возврат уже записан. Проверьте его через eval.")
     fresh = with_harness(folder, packet["task_id"], case)
+    edge.bind(fresh)
     require(controls_ok(case, edge.controls(), "direct"), "Изменился прямой контроль. Стоп.")
     rows = [edge.dispatch(s1, q) for q in (case["q"], None)]
     print(dump(rows))
@@ -270,6 +301,7 @@ def remember_method(case, packet, after, folder):
 def evaluate(case, packet, folder, student, remember=False):
     valid_incident(packet, case)
     after = read(folder / "recovery.json")
+    verify_origin(folder, after, after["requests"])
     require(after["parent_run"] == packet["run_id"] and after["status"] == "ok"
             and after["run_id"] and after["trace_id"] and
             after["run_id"] != packet["run_id"] and after["trace_id"] != packet["trace_id"]
@@ -380,6 +412,7 @@ def check_pair(pair):
             require(row["prediction"] == expected, "На H0 не подтверждено восстановление прогноза.")
         print(row["profile"], "условие передано:", row["case_rule_sent"],
               "прогноз:", row["prediction"], "прямой запрос:", row["direct_ids"])
+        print("run_id:", row["run_id"], "trace_id:", row["trace_id"])
 
 
 if __name__ == "__main__":

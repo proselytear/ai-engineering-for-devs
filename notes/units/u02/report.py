@@ -123,6 +123,8 @@ def main():
     lab.b1()
     print(f"Пределы на серию {options.ram_mib:g} МиБ и на запрос {options.deadline_ms:g} мс.")
     first = None
+    seen_runs = set()
+    weights = set()
     for path in options.files:
         data = lab.read(path)
         key = ([data[k] for k in ("server", "system", "cpu_threads", "template", "cap", "repeats",
@@ -131,6 +133,13 @@ def main():
         if first is None:
             first = key
         require(first == key, "Условия или токены различаются. Разберите серии отдельно.")
+        runs = {r["run_id"] for b in [data["warmup"], *data["batches"]] for r in b["rows"]}
+        require(seen_runs.isdisjoint(runs),
+                "В файлах повторяется run_id. Проверьте, не открыли ли вы одну серию дважды.")
+        seen_runs.update(runs)
+        if data["sha256"] in weights:
+            print("Повторный замер тех же весов. Для сравнения квантизаций нужен другой GGUF.")
+        weights.add(data["sha256"])
         compare(path, data, options)
 
 

@@ -11,12 +11,16 @@
 Откройте [введение](notes/units/intro/README.md) прямо здесь. Для первого вывода хватит приведённых наблюдений. Чтобы вести записи и выполнять проверки, установите Git и Python 3.11 или новее. Команды рассчитаны на macOS, Linux или WSL.
 
 ```sh
+python3 --version
+git --version
 git clone https://github.com/proselytear/ai-engineering-for-devs.git
 cd ai-engineering-for-devs
 git switch -c my-notes
 cd notes
 python3 course.py start intro
 ```
+
+Если `python3 --version` показывает версию ниже 3.11, установите [актуальный Python](https://www.python.org/downloads/) и проверьте его имя в терминале. Например, если `python3.12 --version` показывает 3.12, используйте `python3.12` вместо `python3` во всех командах. Для [установки Git](https://git-scm.com/downloads) достаточно стандартного клиента.
 
 Дальше выполняйте команды из `notes`, если в задании явно не назван другой каталог. Один клон и одна ветка на весь курс. Свой код сохраните в Git, личные наблюдения останутся в исключённом из Git каталоге `.work`. [Перенос работы на другой компьютер](notes/README.md#перенос).
 

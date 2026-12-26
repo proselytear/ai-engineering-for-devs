@@ -54,14 +54,14 @@ def packet(work):
         return samples[MAIN]["answer"]
 
     hooks = Hooks(read=read, retrieve=lambda req: EXAMPLE, model=replay)
-    good = run("B", hooks=hooks, work=work)
-    bad = run("B", proposals=["B2"], hooks=hooks, work=work)
+    good = run("B", profile="measurement", hooks=hooks, work=work)
+    bad = run("B", profile="measurement", proposals=["B2"], hooks=hooks, work=work)
     check(good["status"] == "ok" and bad["status"] == "denied" and bad["reason"] == "wrong_revision"
           and documents == ["B1"] and len(sends) == 1, "Не разделены B1 и B2 или изменён вход")
     print("Офлайн. Harness прочитал B1. B2 остановлена до чтения. Новых HTTP-вызовов нет.")
     for name in MODELS:
         sample = samples[name]
-        check(valid(sample, name, sends[0]), f"Сверьте вход Harness и запись {name}")
+        check(valid(sample, name, sends[0]), f"Вход отличается от замера {name}. Сверьте harness/measurement.md, B1 и вопрос. Оставьте свой review.md без изменений.")
         print(f"Замер {name}: вход {sample['prompt_tokens']} + резерв {OUTPUT} из {WINDOW}, "
               f"получено {sample['output_tokens']}, {sample['client_ms']} мс, {sample['done_reason']}")
     false_receipt = dict(samples[MAIN], reported=SPARE)
@@ -108,14 +108,17 @@ def probe(gate, session, profile, expected, model=None, *, cache=False):
     return row
 
 
-def cache_trial(rules, work, reader):
+def cache_trial(rules, work, reader, revoked):
     print("Кэш. Независимая проба на проверенном учебном ответе, без HTTP.")
     gate = Gateway(rules, CheckedCopy(), work, 3, MODELS, reader)
-    a, b = gate.first, gate.second
+    # Новый шлюз при каждой смене ролей. Право отзываем у второго участника.
+    a, b = (gate.first, gate.second) if revoked == "blue" else (gate.second, gate.first)
+    keeper = gate.accounts[a].team
+    print(f"Проверяем доступ {revoked} к записи {keeper}, затем отзыв у {revoked}.")
     first = probe(gate, a, FIXED, "reply", MAIN, cache=True)
     second = probe(gate, b, FIXED, "reply", MAIN, cache=True)
     check(first["entry"] != second["entry"] and gate.open(b, first["entry"]) is None,
-          "Доступ по номеру чужой записи")
+          f"{revoked} открывает чужую запись {keeper}")
     for session, original in ((a, first), (b, second)):
         hit = probe(gate, session, FIXED, "hit", MAIN, cache=True)
         check(hit["entry"] == original["entry"] and gate.open(session, hit["entry"]),
@@ -123,16 +126,16 @@ def cache_trial(rules, work, reader):
     check(gate.used == {"red": 1, "blue": 1}, "Копия израсходовала квоту генерации")
     gate.grants.remove(b)
     probe(gate, b, FIXED, "access", cache=True)
-    check(gate.open(b, second["entry"]) is None, "Старая ссылка действует после отзыва")
+    check(gate.open(b, second["entry"]) is None, f"Старая ссылка {revoked} действует после отзыва")
     try:
         gate.read(b, "B1")
     except PermissionError:
         pass
     else:
-        raise ValueError("Источник разрешил чтение после отзыва")
+        raise ValueError(f"Исполнитель разрешил чтение {revoked} после отзыва")
     probe(gate, a, FIXED, "hit", MAIN, cache=True)
     check(len(gate.transport.attempts) == 2, "После отзыва появилась лишняя отправка")
-    print("Чужая и отозванная ссылки закрыты. Прямое чтение blue отклонено, red работает.")
+    print(f"Чужая и отозванная ссылки закрыты. Чтение {revoked} отклонено, {keeper} работает.")
 
 
 def trial(rules, transport, work, quota, window, reader):
@@ -183,7 +186,8 @@ def exercise(args, samples, work):
     if args.mcp:
         from units.m09.adapter import read as reader
     print("Чтение в опытах шлюза:", "MCP, дочерний процесс" if args.mcp else "файл в процессе Harness")
-    cache_trial(student, work, reader)
+    for revoked in ("blue", "red"):
+        cache_trial(student, work, reader, revoked)
     rows = trial(student, Transport(samples), work, args.quota, args.window, reader)
     print("Проверены решения шлюза. Воспроизведение не подтверждает вызов Ollama.")
     receipts = []
@@ -199,6 +203,9 @@ def exercise(args, samples, work):
                     rows=rows, receipts=receipts)
         with path.open("x", encoding="utf-8") as file:
             json.dump(data, file, ensure_ascii=False, indent=2)
+        if args.quota == 1:
+            print("Этой квоты хватит на одну теневую копию. Для двух выполните "
+                  "python3 units/u06/lab.py --student --quota 2 --save")
         print(f"Запись для У07: {path.relative_to(ROOT)}")
 
 

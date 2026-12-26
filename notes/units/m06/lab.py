@@ -15,7 +15,7 @@ EXPECTED = {
     "PUT/400": ("План", "Раньше"),
 }
 PLAN = re.compile(r"- (POST|PUT)/(\d{3}) (.+)")
-TASK = re.compile(r"- \[ \] (T\d{3,}) \[US\d+\] (POST|PUT)/(\d{3}) (.+)")
+TASK = re.compile(r"- \[ \] (T\d+) \[US\d+\] (POST|PUT)/(\d{3}) (.+)")
 
 
 def load(folder):
@@ -56,13 +56,19 @@ def inspect(docs):
     plan = set()
     links = {}
     ids = set()
-    for row in docs["plan"]:
+    for n, row in enumerate(docs["plan"], 1):
         if match := PLAN.fullmatch(row):
-            verb, code, _ = match.groups()
+            verb, code, action = match.groups()
+            if action.strip() == "?":
+                raise ValueError(f"plan.md, строка {n}: опишите действие для {verb}/{code} вместо ?.")
             plan.add(f"{verb}/{code}")
-    for row in docs["tasks"]:
+    for n, row in enumerate(docs["tasks"], 1):
         if match := TASK.fullmatch(row):
-            number, verb, code, _ = match.groups()
+            number, verb, code, action = match.groups()
+            if not re.fullmatch(r"T[0-9]{3}", number):
+                raise ValueError(f"tasks.md, строка {n}: в номере {number} после T нужны три цифры.")
+            if action.strip() == "?":
+                raise ValueError(f"tasks.md, строка {n}: заполните поручение {number} для {verb}/{code}.")
             if number in ids:
                 raise ValueError(f"tasks.md: повтор номера {number}.")
             ids.add(number)

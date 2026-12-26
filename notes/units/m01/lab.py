@@ -1,4 +1,4 @@
-"""Проверка двух сообщений и выдержки из наблюдения В00. Без обращения к модели."""
+"""Проверка двух сообщений и выдержки из записи S. Без обращения к модели."""
 
 import argparse
 import json
@@ -12,8 +12,8 @@ QUESTION = (
     "Кратко обоснуй каждый вывод."
 )
 MATCH = "подтверждено сообщением"
-GUESS = "совпало с В00, но в сообщении нет подтверждения"
-ERROR = "противоречит записи В00"
+GUESS = "совпало с записью S из введения, но в сообщении нет подтверждения"
+ERROR = "противоречит записи из введения"
 
 
 def require(condition, why):
@@ -25,17 +25,29 @@ def read(path):
     return path.read_text(encoding="utf-8-sig").rstrip("\n")
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        require(key not in fields, f"Поле {key!r} повторяется. Сверьте блок с записью из введения.")
+        fields[key] = value
+    return fields
+
+
+def decode(text):
+    return json.loads(text, object_pairs_hook=unique_fields)
+
+
 def same_data(left, right):
     return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
 
 
 def observation():
-    source = json.loads(read(SOURCE))
+    source = decode(read(SOURCE))
     expected = {"request": {"title": "  ", "body": "draft"}, "status": 201,
                 "get": {"id": 1, "title": "  ", "body": "draft"}}
     require(isinstance(source, dict) and all(
         same_data(source.get(k), v) for k, v in expected.items()
-    ), "Сверьте observation.json с попыткой В00, включая два пробела в title.")
+    ), "Сверьте observation.json с попыткой S из введения, включая два пробела в title.")
     return source
 
 
@@ -45,18 +57,18 @@ def evidence(message, source):
     require(len(blocks) in (2, 3, 4) and blocks[0] == QUESTION,
             "Сохраните исходный вопрос и пустые строки между блоками.")
     method, _, body = blocks[1].partition("\n")
-    require(method == "POST /notes" and same_data(json.loads(body), source["request"]),
+    require(method == "POST /notes" and same_data(decode(body), source["request"]),
             "Изменился исходный POST. Сверьте тело, включая пробелы.")
     if len(blocks) == 2:
         return None, None
 
-    # Это тело ответа POST из попытки S в В00. Не подменяем его последующим GET.
+    # Это тело ответа POST из запуска S во введении. Не подменяем его последующим GET.
     header, _, response = blocks[2].partition("\n")
     code, _, data = response.partition(" ")
-    post = json.loads(data)
+    post = decode(data)
     require(header == "Ответ на POST" and code == str(source["status"])
             and same_data(post, {"id": 1, "title": "  ", "body": "draft"}),
-            "Сверьте блок ответа POST с той же попыткой В00.")
+            "Сверьте блок ответа POST с той же попыткой S из введения.")
     status = int(code)
     if len(blocks) == 3:
         return status, None
@@ -65,9 +77,9 @@ def evidence(message, source):
     path, _, result = blocks[3].partition("\n")
     require(path == f"GET /notes/{note_id}", "У GET должен быть id из ответа POST.")
     code, _, data = result.partition(" ")
-    note = json.loads(data)
+    note = decode(data)
     require(code == "200" and same_data(note, source["get"]) and note["id"] == note_id,
-            "Ответ GET отличается от В00. Проверьте статус, id, title и body.")
+            "Ответ GET отличается от записи S из введения. Проверьте статус, id, title и body.")
     return status, note["title"]
 
 
@@ -85,7 +97,7 @@ def check_pair(source):
     before = evidence(first, source)
     after = evidence(second, source)
     require(before == (None, None), "В первом сообщении уже есть результат.")
-    require(after == (201, "  "), "Нужны оба ответа В00, включая GET.")
+    require(after == (201, "  "), "Нужны оба ответа из введения, включая GET.")
     title = source["get"]["title"]
     require(judge("  ", title, before[1]) == GUESS
             and judge("  ", title, after[1]) == MATCH
@@ -106,11 +118,13 @@ def report(label, source, seen):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", type=Path, help="Копия сообщения с целыми блоками из В00")
+    parser.add_argument("--check", type=Path, help="Копия сообщения с целыми блоками из введения")
     args = parser.parse_args()
     try:
         source = observation()
         first, second = check_pair(source)
+        print("Проверяем предположения о статусе 201 и двух пробелах по тексту сообщений.")
+        print("Ответы модели программа не читает.")
         if args.check is not None:
             report("Ваша выдержка", source, evidence(read(args.check), source))
         else:

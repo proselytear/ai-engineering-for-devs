@@ -3,7 +3,6 @@ import argparse
 import json
 from pathlib import Path
 import re
-import sys
 import course
 
 FILES = ("decision.md", "source.txt", "receipt.json")
@@ -13,28 +12,34 @@ SECRET = re.compile(r"(?i)(?:BEGIN .*PRIVATE KEY|bearer\s+\S+|(?:password|token|
 def validate(data):
     if not isinstance(data, dict) or not data:
         raise ValueError("Нет записей.")
-    for unit, files in data.items():
-        if unit not in course.UNITS or not isinstance(files, dict) or "decision.md" not in files:
+    if set(data).difference(course.UNITS):
+        raise ValueError("Неизвестный раздел.")
+    examples = {}
+    for unit in course.UNITS:
+        if unit not in data:
+            continue
+        files = data[unit]
+        if not isinstance(files, dict) or "decision.md" not in files:
             raise ValueError("Неизвестный раздел.")
         for name, value in files.items():
             if name not in FILES or not isinstance(value, str) or len(value) > 65536:
                 raise ValueError("Неверное имя или слишком большой файл.")
+            try:
+                value.encode("utf-8")
+            except UnicodeEncodeError as exc:
+                raise ValueError(f"Проверьте кодировку {unit}/{name}. Нужен UTF-8.") from exc
             if SECRET.search(value):
                 raise ValueError(f"{unit}/{name} может содержать секрет. Уберите его.")
         source = files.get("source.txt", "").strip()
-        if source not in (["start"] if unit == "intro" else ["sample"] + course.choices(unit)):
+        if not course.valid_parent(unit, source):
             raise ValueError(f"Проверьте вход {unit}.")
+        if source in course.ROUTE and source not in data:
+            raise ValueError(f"Для {unit} нет записи {source}. Повторите перенос с исходной копии.")
+        examples[unit] = source == "sample" or examples.get(source, False)
         if "receipt.json" in files:
-            receipt = json.loads(files["receipt.json"])
-            if (not isinstance(receipt, dict)
-                    or set(receipt) != {"unit", "parent", "note", "mode", "input", "example"}
-                    or receipt.get("unit") != unit or receipt.get("parent") != source
-                    or type(receipt["example"]) is not bool
-                    or any(not isinstance(receipt[key], str) or not re.fullmatch("[0-9a-f]{64}", receipt[key])
-                           for key in ("note", "input"))):
-                raise ValueError(f"Проверьте квитанцию {unit}.")
-            if receipt.get("mode") not in ("live", "mixed", "record"):
-                raise ValueError(f"Проверьте режим {unit}.")
+            receipt = course.decode_receipt(unit, files["receipt.json"])
+            if not receipt or receipt["parent"] != source or receipt["example"] != examples[unit]:
+                raise ValueError(f"Проверьте квитанцию {unit} в исходной копии через python3 course.py status.")
 
 
 def pack(output):

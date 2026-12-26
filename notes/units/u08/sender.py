@@ -46,10 +46,15 @@ class Boundary:
     def __init__(self, case, port=None):
         self.case = case
         self.port = port
+        self.origin = {}
+
+    def bind(self, attempt):
+        self.origin = {key: attempt[key] for key in ("run_id", "trace_id")}
 
     def send(self, path, revision):
         # Record at the transport boundary, after the sender has built the target.
-        wire = {"span_id": uuid4().hex[:16], "path": path, "sender": revision}
+        ids = {**self.origin, "span_id": uuid4().hex[:16]}
+        wire = {**ids, "path": path, "sender": revision}
         if self.port is None:
             code, rows = fixture(self.case["notes"], path)
         else:
@@ -58,8 +63,7 @@ class Boundary:
             raise ValueError("Ответ отличается от учебных данных. Проверьте изолированную копию.")
         if path == "/notes" and rows != self.case["notes"]:
             raise ValueError("Нужны ровно две учебные записи в порядке id. Проверьте начальные данные.")
-        return {"wire": wire, "reply": {"span_id": wire["span_id"], "status": code,
-                                        "ids": [note["id"] for note in rows]}}
+        return {"wire": wire, "reply": {**ids, "status": code, "ids": [note["id"] for note in rows]}}
 
     def dispatch(self, build, q):
         revision, path = build(q)

@@ -47,7 +47,7 @@ def show(summary):
           f"разность {summary['delta']:+.3f}. Режим {summary['choice']}")
 
 
-def offline(demo, rule, base):
+def offline(demo, rule, base, *, reveal=True):
     print("Только имитация. Живых обращений к приложению и модели нет.")
     verify(demo, example_api(), [])
     try:
@@ -67,9 +67,12 @@ def offline(demo, rule, base):
             summary = summarize(demo, rows, cards)
             require(summary["choice"] == expected, f"Неверное решение для {mode}")
             if mode == "copy":
+                require(summary["gains"] == 3, "Проверьте фактический запрос H0")
+            if not reveal:
+                continue
+            if mode == "copy":
                 print("Двойник копирует наблюдение в прогноз, если оно доступно.")
                 show(summary)
-                require(summary["gains"] == 3, "Проверьте фактический запрос H0")
             else:
                 print(mode, summary["choice"])
         for c in cards:
@@ -104,6 +107,26 @@ def session(folder, cases, rule, mode, timing):
         raise ValueError("Сбои сохранены в выборке. Не заменяйте попытки.")
 
 
+def check_trace(folder, call):
+    """Запись оценщика должна совпасть с событиями этой попытки Harness."""
+    run_id = call["run_id"]
+    require(re.fullmatch(r"[a-f0-9]{32}", run_id), "Неверная метка попытки")
+    path = folder / "runs" / (run_id + ".jsonl")
+    error = f"Нет подтверждения попытки {run_id}. Верните исходный журнал. Пока проверяйте вручную."
+    require(path.is_file() and not path.is_symlink(), error)
+    events = [json.loads(line, object_pairs_hook=unique)
+              for line in path.read_text(encoding="utf-8").splitlines()]
+    identity = ("run_id", "trace_id", "task_id", "feature_trace_id", "spec_rev")
+    require(events and all(isinstance(e, dict) and all(e.get(k) == call[k] for k in identity)
+                           for e in events), error)
+    end = events[-1]
+    require(end.get("event") == "finish" and
+            all(end.get(k) == call[k] for k in ("status", "reason", "reads", "sends")), error)
+    if call["status"] == "ok":
+        for event, checksum in (("read_finished", "spec_hash"), ("send_started", "harness_hash")):
+            require([e.get("sha256") for e in events if e.get("event") == event] == [call[checksum]], error)
+
+
 def score(folder):
     cases = groups(load(folder / "cases.json"))
     meta = load(folder / "session.json")
@@ -112,6 +135,9 @@ def score(folder):
             "Верните исходную версию оценщика")
     lines = (folder / "attempts.jsonl").read_text(encoding="utf-8").splitlines()
     rows = [json.loads(line, object_pairs_hook=unique) for line in lines]
+    for row in rows:
+        for call in row["calls"]:
+            check_trace(folder, call)
     summary = summarize(cases, rows, load(folder / "blind.json"))
     print("Имитация, решение учебное." if meta["mode"] == "copy" else "Локальный прогон агента.")
     show(summary)
@@ -187,7 +213,7 @@ def main():
             for step in ("predict", "review"):
                 require(rule(v, step) is visible(v, step), f"{v}/{step}: проверьте момент показа")
         if args.student:
-            offline(demo, rule, base)
+            offline(demo, rule, base, reveal=False)
             return
     raw = load(base / "cases.json")
     cases = groups(raw)

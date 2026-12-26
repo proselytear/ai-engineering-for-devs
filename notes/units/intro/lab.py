@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -61,6 +62,17 @@ def check_sources():
         require(compare(post, read)[0] == "same", pair + "Чтение не связано с созданием.")
 
     post, read = cases["S"]["post"], cases["S"]["get"]
+    prompt = (HERE / "prompt.txt").read_text(encoding="utf-8-sig")
+    bodies = [line for line in prompt.splitlines() if line.lstrip().startswith("{")]
+    require(re.search(r"(?<!\S)POST /notes(?!\S)", prompt) and len(bodies) == 1,
+            "В prompt.txt нужен один запрос POST /notes с телом JSON на отдельной строке.")
+    try:
+        submitted = json.loads(bodies[0])
+    except json.JSONDecodeError as error:
+        raise ValueError("В prompt.txt повреждена строка JSON.") from error
+    require(submitted == post["request"],
+            "В prompt.txt тело POST отличается от запуска S. Сверьте title и body, включая пробелы.")
+
     expected = {"request": post["request"], "status": post["status"], "get": read["response"]}
     observed = load("observation.json")
     require(observed == expected and type(observed["get"]["id"]) is int
