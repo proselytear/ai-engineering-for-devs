@@ -74,10 +74,14 @@ def record(unit):
         return None
 
 
+def from_example(parent, source):
+    return parent == "sample" or bool(source and source["example"])
+
+
 def receipt(unit, parent, text, mode, source):
     return dict(unit=unit, parent=parent, note=digest(text), mode=mode,
                 input=digest(json.dumps(source, sort_keys=True)),
-                example=parent == "sample" or bool(source and source["example"]))
+                example=from_example(parent, source))
 
 
 def current(unit):
@@ -107,19 +111,64 @@ def source_for(unit, sample):
         return "sample"
     for parent in parents:
         if current(parent):
+            if (parent == "m18" and parents[0] != parent
+                    and (note(parents[0]).exists() or (WORK / parents[0] / "receipt.json").exists())):
+                previous = parents[0]
+                raise ValueError(f"Запись {previous} начата или устарела. Сверьте её и выполните "
+                                 f"python3 course.py check {previous}. Для отдельного входа выберите "
+                                 f"python3 course.py start {unit} --from-m18 или "
+                                 f"python3 course.py start {unit} --from-sample.")
             return parent
     raise ValueError(f"Сначала завершите {parents[-1]} командой python3 course.py check {parents[-1]}.\n"
                      f"Для отдельного разбора есть python3 course.py start {unit} --from-sample.")
 
 
-def saved_parent(unit):
+def decode_opening(unit, text):
+    """Keep the original choice independent of the editable source until first check."""
+    data = json.loads(text)
+    if (not isinstance(data, dict) or set(data) != {"unit", "parent", "example"}
+            or data["unit"] != unit or not valid_parent(unit, data["parent"])
+            or type(data["example"]) is not bool):
+        raise ValueError(f"Проверьте .work/{unit}/opening.json.")
+    return data
+
+
+def opening(unit):
+    path = WORK / unit / "opening.json"
+    if not path.exists():
+        return None
+    try:
+        return decode_opening(unit, read(path))
+    except ValueError as exc:
+        raise ValueError(f"Восстановите .work/{unit}/opening.json из резервной копии.") from exc
+
+
+def remember(unit, parent, example):
+    path = WORK / unit / "opening.json"
+    with path.open("x", encoding="utf-8") as fh:
+        json.dump(dict(unit=unit, parent=parent, example=example), fh)
+        fh.write("\n")
+
+
+def saved_parent(unit, *, recover=False):
     parent = read(WORK / unit / "source.txt").strip()
-    item = record(unit)
+    checked = record(unit)
+    item = checked or opening(unit)
     if item and parent and parent != item["parent"]:
-        raise ValueError(f"Вход расходится с квитанцией. Сверьте свою запись и восстановите "
+        raise ValueError(f"Вход расходится с сохранённым выбором. Сверьте свою запись и восстановите "
                          f".work/{unit}/source.txt из резервной копии. Ожидалось {item['parent']}.")
+    if item and not parent:
+        if not recover:
+            raise ValueError(f"Нет входа в source.txt. Повторите python3 course.py start {unit}.")
+        parent = item["parent"]
     if parent and not valid_parent(unit, parent):
         raise ValueError(f"Проверьте источник в .work/{unit}/source.txt.")
+    if item and not checked:
+        previous = current(parent) if parent in ROUTE else None
+        if parent in ROUTE and not previous:
+            raise ValueError(f"Сверьте запись {parent} и выполните python3 course.py check {parent}.")
+        if item["example"] != from_example(parent, previous):
+            raise ValueError(f"Изменился признак образца. Восстановите исходную цепочку для {unit}.")
     return parent
 
 
@@ -128,8 +177,7 @@ def start(unit, sample=False, from_m18=False):
         raise ValueError("Вход от М18 доступен для углублений и заключения.")
     path = note(unit)
     source = path.with_name("source.txt")
-    saved = saved_parent(unit)
-    parent = saved or (record(unit) or {}).get("parent")
+    parent = saved_parent(unit, recover=True)
     if not parent:
         parent = "m18" if from_m18 else source_for(unit, sample)
     if sample and parent not in ("sample", "start"):
@@ -141,7 +189,9 @@ def start(unit, sample=False, from_m18=False):
         raise ValueError(f"Сверьте запись {parent} и выполните python3 course.py check {parent}.")
     path.parent.mkdir(parents=True, exist_ok=True)
     data = ROUTE[unit]
-    if not saved:
+    if not record(unit) and not opening(unit):
+        remember(unit, parent, from_example(parent, previous))
+    if not read(source).strip():
         source.write_text(parent + "\n", encoding="utf-8")
     if not path.exists():
         path.write_text("# " + data["question"] + "\n\n" +
@@ -153,7 +203,10 @@ def start(unit, sample=False, from_m18=False):
         print(f"Из {parent} вы передали", parse(read(note(parent))).get("Передача", ""), sep="\n")
     elif parent == "sample":
         print("Разбор по учебным данным. Пропущенные шаги останутся открытыми.")
-        print("Если нужен сервер, из app выполните python3 reference/restore.py", data["app"])
+        if unit == "m05":
+            print("Для своего запуска нужна версия START в app текущей копии. Сверьтесь с units/m05/README.md.")
+        else:
+            print("Если нужен сервер, из app выполните python3 reference/restore.py", data["app"])
     print(f"Задание в units/{unit}/README.md\nВаша запись в .work/{unit}/decision.md")
 
 
@@ -185,11 +238,14 @@ def check(unit, mode):
     if parent in ROUTE and not source:
         raise ValueError(f"Обновите запись {parent} и перепроверьте вывод.")
     lab(unit)
+    if parent != saved_parent(unit):
+        raise ValueError(f"Источник изменился во время проверки. Сверьте .work/{unit}/source.txt.")
     item = receipt(unit, parent, text, mode, source)
     with tempfile.TemporaryDirectory(dir=path.parent) as temp:
         pending = Path(temp) / "receipt.json"
         pending.write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
         pending.replace(path.with_name("receipt.json"))
+    path.with_name("opening.json").unlink(missing_ok=True)
     print("Контрольный пример воспроизведён. Четыре поля заполнены.")
     print("Вывод, код и реальный вызов сервиса проверьте по критериям урока.")
     if unit != UNITS[-1]:
@@ -211,7 +267,7 @@ def progress(unit):
         return f"изменился вход или запись, сверьте снова через python3 course.py start {unit}"
     if not note(unit).is_file():
         return "нет записи"
-    return "открыто по образцу" if parent == "sample" else "открыто"
+    return "открыто по образцу" if parent == "sample" or (opening(unit) or {}).get("example") else "открыто"
 
 
 def status():

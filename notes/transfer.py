@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import course
 
-FILES = ("decision.md", "source.txt", "receipt.json")
+FILES = ("decision.md", "source.txt", "receipt.json", "opening.json")
 SECRET = re.compile(r"(?i)(?:BEGIN .*PRIVATE KEY|bearer\s+\S+|(?:password|token|secret|api[_-]?key)\s*[:=]\s*\S+|gh[pousr]_[\w-]{15,}|sk-[\w-]{15,}|hvs\.[\w-]{10,})")
 
 
@@ -36,10 +36,15 @@ def validate(data):
         if source in course.ROUTE and source not in data:
             raise ValueError(f"Для {unit} нет записи {source}. Повторите перенос с исходной копии.")
         examples[unit] = source == "sample" or examples.get(source, False)
+        if "opening.json" in files:
+            opening = course.decode_opening(unit, files["opening.json"])
+            if opening["parent"] != source or opening["example"] != examples[unit]:
+                raise ValueError(f"Вход {unit} расходится с opening.json. Сверьте source.txt в исходной копии.")
         if "receipt.json" in files:
             receipt = course.decode_receipt(unit, files["receipt.json"])
             if not receipt or receipt["parent"] != source or receipt["example"] != examples[unit]:
                 raise ValueError(f"Проверьте квитанцию {unit} в исходной копии через python3 course.py status.")
+    return examples
 
 
 def pack(output):
@@ -61,7 +66,7 @@ def unpack(source):
     if source.stat().st_size > 8_000_000:
         raise ValueError("Превышен размер файла.")
     data = json.loads(source.read_text(encoding="utf-8"))
-    validate(data)
+    examples = validate(data)
     if course.WORK.is_symlink() or any((course.WORK / u).exists() or
                                        (course.WORK / u).is_symlink() for u in data):
         raise ValueError("Распакуйте в новой рабочей копии без записей.")
@@ -71,6 +76,9 @@ def unpack(source):
         for name, value in files.items():
             with (folder / name).open("x", encoding="utf-8") as fh:
                 fh.write(value)
+        if "opening.json" not in files and "receipt.json" not in files:
+            # Older archives contain no independent record of a pending choice.
+            course.remember(unit, files["source.txt"].strip(), examples[unit])
     course.status()
 
 

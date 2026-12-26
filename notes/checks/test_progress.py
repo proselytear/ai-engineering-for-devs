@@ -39,6 +39,10 @@ class Progress(unittest.TestCase):
         (course.WORK / "intro" / "secret.txt").write_text("private", encoding="utf-8")
         transfer.pack(path)
         self.assertNotIn("private", course.read(path))
+        packed = json.loads(course.read(path))
+        self.assertEqual(sum(map(len, packed.values())), 84)
+        self.assertTrue(all(set(files) == {"decision.md", "source.txt", "receipt.json"}
+                            for files in packed.values()))
         with self.assertRaises(ValueError):
             transfer.unpack(path)
         with patch.object(course, "WORK", self.temp / "second"):
@@ -53,11 +57,112 @@ class Progress(unittest.TestCase):
     def test_short_and_independent(self):
         for unit in course.UNITS[:19]:
             self.write(unit)
-        for unit in course.UNITS[19:]:
+        # Walk backwards so each immediate predecessor is still absent.
+        for unit in reversed(course.UNITS[19:]):
             course.start(unit)
             self.assertEqual(course.read(course.WORK / unit / "source.txt").strip(), "m18")
         self.write("outro")
         self.assertEqual(course.current("outro")["parent"], "m18")
+
+    def test_pending_origin_survives_transfer_and_blocks_second_valid_parent(self):
+        for unit in course.UNITS[:19]:
+            self.write(unit)
+        course.start("u07", sample=True)
+        self.write("u07")
+        course.start("u08")
+        self.assertIn("по образцу", course.progress("u08"))
+        path = course.note("u08")
+        text = "".join(f"## {field}\n{field}\n" for field in course.FIELDS)
+        path.write_text(text, encoding="utf-8")
+        source = path.with_name("source.txt")
+        source.write_text("m18\n", encoding="utf-8")
+        attempts = self.lab.call_count
+        with self.assertRaisesRegex(ValueError, "source.txt"):
+            course.start("u08")
+        with self.assertRaisesRegex(ValueError, "source.txt"):
+            course.check("u08", "record")
+        with self.assertRaisesRegex(ValueError, "source.txt"):
+            transfer.pack(self.temp / "invalid.json")
+        self.assertEqual(self.lab.call_count, attempts)
+        self.assertFalse(path.with_name("receipt.json").exists())
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            course.status()
+        self.assertIn("u08/source.txt", output.getvalue())
+        source.write_text("", encoding="utf-8")
+        course.start("u08")
+        self.assertEqual(course.read(source).strip(), "u07")
+        self.assertEqual(course.read(path), text)
+        archive = self.temp / "pending.json"
+        transfer.pack(archive)
+        data = json.loads(course.read(archive))
+        data["u08"]["source.txt"] = "m18\n"
+        with self.assertRaisesRegex(ValueError, "source.txt"):
+            transfer.validate(data)
+        with patch.object(course, "WORK", self.temp / "restored"):
+            transfer.unpack(archive)
+            course.check("u08", "record")
+            self.assertTrue(course.current("u08")["example"])
+            self.assertFalse(course.note("u08").with_name("opening.json").exists())
+
+    def test_stale_previous_requires_explicit_route_before_writing(self):
+        for unit in course.UNITS[:19]:
+            self.write(unit)
+        course.start("u01")
+        with self.assertRaisesRegex(ValueError, "check u01.*--from-m18.*--from-sample"):
+            course.start("u02")
+        self.assertFalse(course.note("u02").parent.exists())
+        self.write("u01")
+        with course.note("u01").open("a", encoding="utf-8") as fh:
+            fh.write("changed")
+        with self.assertRaisesRegex(ValueError, "check u01"):
+            course.start("u02")
+        self.assertFalse(course.note("u02").parent.exists())
+        course.start("u02", from_m18=True)
+        self.write("u02")
+        self.assertEqual(course.current("u02")["parent"], "m18")
+        course.start("u08", from_m18=True)
+        with self.assertRaisesRegex(ValueError, "check u08"):
+            course.start("outro")
+        course.start("outro", sample=True)
+        self.assertEqual(course.saved_parent("outro"), "sample")
+
+    def test_legacy_open_note_and_refresh_of_same_parent(self):
+        self.write("intro")
+        course.start("m01")
+        path = course.note("m01")
+        path.with_name("opening.json").unlink()
+        legacy = course.read(path) + "legacy"
+        path.write_text(legacy, encoding="utf-8")
+        course.start("m01")
+        self.assertEqual(course.read(path), legacy)
+        self.assertEqual(course.opening("m01")["parent"], "intro")
+        course.check("intro", "mixed")
+        self.write("m01")
+        self.assertTrue(course.current("m01"))
+
+    def test_pending_sample_flag_and_recovery(self):
+        course.start("m11", sample=True)
+        self.write("m11")
+        course.start("m12")
+        anchor = course.note("m12").with_name("opening.json")
+        saved = course.read(anchor)
+        item = json.loads(saved)
+        item["example"] = False
+        anchor.write_text(json.dumps(item), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "признак образца"):
+            course.start("m12")
+        anchor.write_text("{", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "opening.json"):
+            course.check("m12", "record")
+        anchor.write_text(saved, encoding="utf-8")
+        self.write("m12")
+        self.assertTrue(course.current("m12")["example"])
+
+    def test_m05_sample_uses_working_app(self):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            course.start("m05", sample=True)
+        self.assertIn("START", output.getvalue())
+        self.assertNotIn("restore.py", output.getvalue())
 
     def test_explicit_m18_avoids_sample_without_rewriting_history(self):
         with self.assertRaises(ValueError):
